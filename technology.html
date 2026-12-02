@@ -65,24 +65,50 @@
   <section class="reveal-section">
     <div class="container">
       <div class="section-head reveal">
-        <h2>How a system is structured, end to end.</h2>
+        <div>
+          <span class="section-eyebrow">Architecture</span>
+          <h2>How a system is structured, end to end.</h2>
+        </div>
         <p>A general shape — not every project uses every layer. Each layer is only built where the problem actually calls for it.</p>
       </div>
 
-      <div class="arch-vertical reveal">
-        <div class="arch-v-node"><strong>USER</strong><span>Question, document, or request</span></div>
-        <div class="arch-v-connector"></div>
-        <div class="arch-v-node"><strong>WEB / APP INTERFACE</strong><span>Chat, dashboard, or upload</span></div>
-        <div class="arch-v-connector"></div>
-        <div class="arch-v-node"><strong>BACKEND</strong><span>API layer, request handling</span></div>
-        <div class="arch-v-connector"></div>
-        <div class="arch-v-node"><strong>DATA / DATABASE</strong><span>Your documents and records</span></div>
-        <div class="arch-v-connector"></div>
-        <div class="arch-v-node"><strong>AI / ML</strong><span>OCR, retrieval, classification, LLMs</span></div>
-        <div class="arch-v-connector"></div>
-        <div class="arch-v-node"><strong>BUSINESS LOGIC</strong><span>Rules, flags, and decisions specific to you</span></div>
-        <div class="arch-v-connector"></div>
-        <div class="arch-v-node is-accent"><strong>RESULT</strong><span>An answer, a classification, or a flagged item</span></div>
+      <div class="arch-layers reveal" role="img" aria-label="Architecture: a user works through the web or app interface; the backend API handles each request and works with three parts — the data and database, the AI and ML components, and the business logic; together they produce the result, which is returned to the user through the interface.">
+        <div class="arch-layer">
+          <span class="arch-layer-label">Who</span>
+          <div class="arch-layer-nodes"><div class="arch-v-node"><strong>USER</strong><span>Question, document, or request</span></div></div>
+        </div>
+        <div class="arch-link arch-link--down" aria-hidden="true"><span></span><span></span></div>
+        <div class="arch-layer">
+          <span class="arch-layer-label">Interface</span>
+          <div class="arch-layer-nodes"><div class="arch-v-node"><strong>WEB / APP INTERFACE</strong><span>Chat, dashboard, or upload</span></div></div>
+        </div>
+        <div class="arch-link arch-link--down" aria-hidden="true"><span></span><span></span></div>
+        <div class="arch-layer">
+          <span class="arch-layer-label">Application</span>
+          <div class="arch-layer-nodes"><div class="arch-v-node"><strong>BACKEND</strong><span>API layer, request handling</span></div></div>
+        </div>
+        <div class="arch-link arch-link--fan" aria-hidden="true"><span></span><span></span></div>
+        <div class="arch-layer">
+          <span class="arch-layer-label">Data &amp; intelligence</span>
+          <div class="arch-layer-nodes arch-layer-nodes--3">
+            <div class="arch-v-node"><strong>DATA / DATABASE</strong><span>Your documents and records</span></div>
+            <div class="arch-v-node"><strong>AI / ML</strong><span>OCR, retrieval, classification, LLMs</span></div>
+            <div class="arch-v-node"><strong>BUSINESS LOGIC</strong><span>Rules, flags, and decisions specific to you</span></div>
+          </div>
+        </div>
+        <div class="arch-link arch-link--merge" aria-hidden="true"><span></span><span></span></div>
+        <div class="arch-layer">
+          <span class="arch-layer-label">Outcome</span>
+          <div class="arch-layer-nodes"><div class="arch-v-node is-accent"><strong>RESULT</strong><span>An answer, a classification, or a flagged item — returned to the user through the interface</span></div></div>
+        </div>
+      </div>
+      <div class="arch-note reveal">
+        <span></span>
+        <ul>
+          <li><strong>Backend</strong> receives every request from the interface and decides which parts below it are needed.</li>
+          <li><strong>Data, AI/ML and business logic</strong> work together: AI components read from your data, and your rules decide what counts as an answer, a match, or a flag.</li>
+          <li><strong>Result</strong> goes back the same way it came in, so the user sees it in the interface they already used.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -91,7 +117,10 @@
   <section class="technology reveal-section">
     <div class="container">
       <div class="section-head reveal">
-        <h2>The stack behind the work.</h2>
+        <div>
+          <span class="section-eyebrow">Stack</span>
+          <h2>The stack behind the work.</h2>
+        </div>
         <p>The categories of technology Enavio AI works across when engineering a system.</p>
       </div>
 
@@ -112,7 +141,10 @@
   <section class="process reveal-section" id="process">
     <div class="container">
       <div class="section-head reveal">
-        <h2>From problem to system.</h2>
+        <div>
+          <span class="section-eyebrow">Process</span>
+          <h2>From problem to system.</h2>
+        </div>
       </div>
 
       <div class="timeline" id="timeline">

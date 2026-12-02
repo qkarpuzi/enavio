@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="services-page">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -58,11 +58,18 @@
       <span class="page-eyebrow reveal">Services</span>
       <h1 class="reveal">What we build, and how.</h1>
       <p class="page-lede reveal">Not a full-stack AI agency covering everything. Four related capabilities we go deep on — each engineered around an organization's real documents and data, not general AI guesswork.</p>
+
+      <nav class="service-index reveal" aria-label="The four services">
+        <a href="#document-intelligence"><span class="service-num">01</span><strong>Document Intelligence</strong><span class="service-index-line">Read, classify and extract from scans and photos.</span></a>
+        <a href="#ai-assistants"><span class="service-num">02</span><strong>RAG-Grounded AI Assistants</strong><span class="service-index-line">Answers only from your own documents, with sources.</span></a>
+        <a href="#risk-detection"><span class="service-num">03</span><strong>Operational Risk &amp; Anomaly Detection</strong><span class="service-index-line">Cross-reference records and flag what doesn't match.</span></a>
+        <a href="#integration"><span class="service-num">04</span><strong>Integration &amp; Deployment</strong><span class="service-index-line">Fit the system into the tools you already use.</span></a>
+      </nav>
     </div>
   </section>
 
   <!-- ============ SERVICE 01 — DOCUMENT INTELLIGENCE ============ -->
-  <section class="reveal-section">
+  <section class="reveal-section" id="document-intelligence">
     <div class="container">
       <div class="service-detail">
         <div class="service-detail-copy reveal">
@@ -74,7 +81,10 @@
             <li>Auto-sorting inbound documents (invoices, contracts, forms) by type</li>
             <li>Extracting key fields from documents for downstream systems</li>
           </ul>
-          <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry%20%E2%80%94%20Document%20Intelligence" class="case-link">Discuss a document system →</a>
+          <div class="service-proof">
+            <a href="work.html#document-ai" class="case-link">See the case study →</a>
+            <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry%20%E2%80%94%20Document%20Intelligence" class="case-link">Discuss a document system →</a>
+          </div>
         </div>
         <div class="service-detail-visual reveal">
           <div class="mockup-window">
@@ -99,7 +109,7 @@
   </section>
 
   <!-- ============ SERVICE 02 — RAG ASSISTANTS ============ -->
-  <section class="reveal-section">
+  <section class="reveal-section" id="ai-assistants">
     <div class="container">
       <div class="service-detail is-reverse">
         <div class="service-detail-copy reveal">
@@ -111,7 +121,10 @@
             <li>Internal knowledge assistants for procedures and documentation</li>
             <li>Support assistants that cite the exact source document used</li>
           </ul>
-          <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry%20%E2%80%94%20RAG%20AI%20Assistant" class="case-link">Discuss an AI assistant →</a>
+          <div class="service-proof">
+            <a href="assistant.html" class="case-link">See it in a product: Enavio Industrial AI Assistant →</a>
+            <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry%20%E2%80%94%20RAG%20AI%20Assistant" class="case-link">Discuss an AI assistant →</a>
+          </div>
         </div>
         <div class="service-detail-visual reveal">
           <div class="mockup-window">
@@ -138,7 +151,7 @@
   </section>
 
   <!-- ============ SERVICE 03 — RISK & ANOMALY DETECTION ============ -->
-  <section class="reveal-section">
+  <section class="reveal-section" id="risk-detection">
     <div class="container">
       <div class="service-detail">
         <div class="service-detail-copy reveal">
@@ -150,7 +163,10 @@
             <li>Flagging records that don't reconcile across two data sources</li>
             <li>Surfacing at-risk items on a dashboard instead of a spreadsheet</li>
           </ul>
-          <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry%20%E2%80%94%20Risk%20%26%20Anomaly%20Detection" class="case-link">Discuss a risk system →</a>
+          <div class="service-proof">
+            <a href="work.html#constructai" class="case-link">See the project (in progress) →</a>
+            <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry%20%E2%80%94%20Risk%20%26%20Anomaly%20Detection" class="case-link">Discuss a risk system →</a>
+          </div>
         </div>
         <div class="service-detail-visual reveal">
           <div class="mockup-window">
@@ -173,7 +189,7 @@
   </section>
 
   <!-- ============ SERVICE 04 — INTEGRATION & DEPLOYMENT ============ -->
-  <section class="reveal-section">
+  <section class="reveal-section" id="integration">
     <div class="container">
       <div class="service-detail is-reverse">
         <div class="service-detail-copy reveal">
@@ -197,6 +213,25 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ SUPPORTING CAPABILITIES ============ -->
+  <section class="reveal-section" id="capabilities">
+    <div class="container support-caps">
+      <div class="reveal">
+        <span class="section-eyebrow">Supporting capabilities</span>
+        <h2>The technical building blocks behind the four services.</h2>
+        <p>These are not separate offerings. They are the techniques the services above are built from, used where a project calls for them.</p>
+      </div>
+      <ul class="reveal">
+        <li>OCR &amp; Document Classification<span>Reading scans and photos, and sorting them by type</span></li>
+        <li>Retrieval-Augmented Generation<span>Finding the right passages before an answer is written</span></li>
+        <li>Institutional AI Assistants<span>Assistants scoped to one organization's own records</span></li>
+        <li>Structured Data Extraction<span>Turning documents into fields other systems can use</span></li>
+        <li>Risk &amp; Anomaly Detection<span>Comparing records and surfacing mismatches</span></li>
+        <li>Custom Integrations<span>APIs and connections to existing systems</span></li>
+      </ul>
     </div>
   </section>
 

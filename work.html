@@ -58,16 +58,17 @@
       <span class="page-eyebrow reveal">Work</span>
       <h1 class="reveal">Real systems, not concepts.</h1>
       <p class="page-lede reveal">One of these is built and working. The other is still in progress. Both are real projects with real code — nothing here is a hypothetical case study.</p>
+      <p class="page-hero-note reveal">These are engineering projects. Looking for our product? <a href="assistant.html">Enavio Industrial AI Assistant →</a></p>
     </div>
   </section>
 
   <!-- ============ CASE 01 — DOCUMENT AI ============ -->
   <section class="reveal-section" id="document-ai">
     <div class="container">
-      <div class="case-study">
+      <div class="case-study case-study--featured">
         <div class="case-study-head reveal">
           <div>
-            <span class="case-tag">OCR &amp; Document Classification</span>
+            <div class="case-meta"><span class="case-tag">Case study 01 · OCR &amp; Document Classification</span><span class="status">Built and working</span></div>
             <h2>A system that reads and sorts documents on its own</h2>
           </div>
           <div class="case-study-links">
@@ -76,26 +77,33 @@
           </div>
         </div>
 
+        <dl class="case-facts reveal">
+          <div><dt>Problem</dt><dd>Manual document sorting</dd></div>
+          <div><dt>Approach</dt><dd>OCR, then automatic classification</dd></div>
+          <div><dt>Status</dt><dd>Built and working</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/qkarpuzi/document-ai-system" target="_blank" rel="noopener">Public on GitHub →</a></dd></div>
+        </dl>
+
         <div class="case-study-grid">
           <div class="case-study-steps reveal">
             <div class="case-step">
               <span class="case-step-num">01 — The Challenge</span>
-              <h4>Manual document sorting doesn't scale</h4>
+              <h3 class="case-step-title">Manual document sorting doesn't scale</h3>
               <p>Organizations receive a steady stream of scanned documents and photos of paperwork. Sorting and filing them by hand is slow and error-prone.</p>
             </div>
             <div class="case-step">
               <span class="case-step-num">02 — The System</span>
-              <h4>OCR plus automatic classification</h4>
+              <h3 class="case-step-title">OCR plus automatic classification</h3>
               <p>A system that takes a scanned document — or just a photo of one — extracts the text with OCR, and automatically classifies what type of document it is.</p>
             </div>
             <div class="case-step">
               <span class="case-step-num">03 — How It Works</span>
-              <h4>Extract, then classify</h4>
+              <h3 class="case-step-title">Extract, then classify</h3>
               <p>Text is extracted from the image using optical character recognition, then the extracted content is run through a classifier that determines the document type — no manual sorting step required.</p>
             </div>
             <div class="case-step">
               <span class="case-step-num">04 — Technology</span>
-              <h4>Computer vision and classification models</h4>
+              <h3 class="case-step-title">Computer vision and classification models</h3>
               <p>Built on OCR and computer vision for text extraction, with a classification layer for document typing.</p>
               <div class="case-tech-tags">
                 <span>OCR</span>
@@ -105,7 +113,7 @@
             </div>
             <div class="case-step">
               <span class="case-step-num">05 — Status</span>
-              <h4>Built and working</h4>
+              <h3 class="case-step-title">Built and working</h3>
               <p>The system reads and classifies documents, including imperfect scans and photos rather than only clean, flatbed-scanned input. Full code is public on GitHub.</p>
             </div>
           </div>
@@ -138,7 +146,7 @@
       <div class="case-study">
         <div class="case-study-head reveal">
           <div>
-            <span class="case-tag case-tag--progress">In progress · Construction &amp; Risk Management</span>
+            <div class="case-meta"><span class="case-tag">Case study 02 · Construction &amp; Risk Management</span><span class="status status--progress">In progress</span></div>
             <h2>Risk visibility for construction projects</h2>
           </div>
           <div class="case-study-links">
@@ -147,26 +155,33 @@
           </div>
         </div>
 
+        <dl class="case-facts reveal">
+          <div><dt>Problem</dt><dd>Invoices and project data drift apart</dd></div>
+          <div><dt>Approach</dt><dd>Cross-reference and flag, with a chatbot</dd></div>
+          <div><dt>Status</dt><dd>In progress — not a finished product</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/qkarpuzi/constructai" target="_blank" rel="noopener">Public repo, in development →</a></dd></div>
+        </dl>
+
         <div class="case-study-grid">
           <div class="case-study-steps reveal">
             <div class="case-step">
               <span class="case-step-num">01 — The Challenge</span>
-              <h4>Invoices and project data drift apart</h4>
+              <h3 class="case-step-title">Invoices and project data drift apart</h3>
               <p>On construction projects, invoices and project records can quietly stop matching — and projects that were expected to win can start losing ground — without anyone noticing until it's expensive.</p>
             </div>
             <div class="case-step">
               <span class="case-step-num">02 — The System</span>
-              <h4>A dashboard with a chatbot</h4>
+              <h3 class="case-step-title">A dashboard with a chatbot</h3>
               <p>Currently building: a dashboard, paired with a chatbot, that cross-references invoices against project data for construction companies.</p>
             </div>
             <div class="case-step">
               <span class="case-step-num">03 — How It Works</span>
-              <h4>Cross-reference and flag</h4>
+              <h3 class="case-step-title">Cross-reference and flag</h3>
               <p>Invoices are checked against project records. Mismatches are flagged, and projects trending away from expectations are surfaced — instead of being found the hard way, later.</p>
             </div>
             <div class="case-step">
               <span class="case-step-num">04 — Technology</span>
-              <h4>Data cross-referencing and conversational access</h4>
+              <h3 class="case-step-title">Data cross-referencing and conversational access</h3>
               <p>Structured data comparison across invoice and project records, with a chatbot layer for querying the dashboard directly.</p>
               <div class="case-tech-tags">
                 <span>Data Extraction &amp; Structuring</span>
@@ -176,7 +191,7 @@
             </div>
             <div class="case-step">
               <span class="case-step-num">05 — Status</span>
-              <h4>In progress</h4>
+              <h3 class="case-step-title">In progress</h3>
               <p>This system is actively being built. The interface below shows the concept currently in development, not a finished product.</p>
             </div>
           </div>
