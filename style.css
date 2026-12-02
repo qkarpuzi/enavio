@@ -1613,3 +1613,31 @@ section {
   .menu-toggle { display: flex; }
   .nav-cta { margin-left: auto; margin-right: 16px; }
 }
+
+/* ---------- 31. Company / legal details ---------- */
+.footer-company { padding-top: 24px; }
+.footer-company p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+.footer-company a { color: var(--text-muted); transition: color var(--t-fast); }
+.footer-company a:hover { color: var(--text); }
+
+.company-details { margin: 0; display: grid; }
+.company-details dt { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+.company-details dd { margin: 6px 0 0; font-size: 0.98rem; color: var(--text); line-height: 1.5; }
+.company-details a { color: var(--accent); }
+
+/* Legal page: simple stacked list */
+.legal-content .company-details { gap: 18px; margin: 8px 0 8px; }
+
+/* About page: card grid */
+.company-details--card {
+  grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border);
+  border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden;
+}
+.company-details--card > div { background: var(--surface); padding: 22px 24px; }
+.company-details--card .company-details-wide { grid-column: 1 / -1; }
+@media (max-width: 1023px) { .company-details--card { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 599px) { .company-details--card { grid-template-columns: 1fr; } }
+
+/* Contact page: compact list inside the email card */
+.company-details--compact { grid-template-columns: repeat(2, 1fr); gap: 16px 24px; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--border); }
+@media (max-width: 599px) { .company-details--compact { grid-template-columns: 1fr; } }
