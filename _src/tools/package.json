@@ -1,0 +1,24 @@
+{
+  "name": "enavio-site-tools",
+  "private": true,
+  "description": "Tests and picture scripts for the website. The website itself needs nothing installed.",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node check.mjs",
+    "start": "node serve.mjs ../.. 4173 lab"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/poppins": "^6.0.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "html-validate": "^11.30.0",
+    "opentype.js": "^2.0.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "wawoff2": "^2.0.1"
+  }
+}

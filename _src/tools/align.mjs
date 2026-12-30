@@ -1,0 +1,9 @@
+// node align.mjs [WxH]   left edges of text that nearly line up on a page (1 to 7 px apart): usually a mistake
+import { chromium } from 'playwright-core';
+const [w,h]=(process.argv[2]||'1440x900').split('x').map(Number);
+const pages=['','engineering.html','work.html','technology.html','about.html','contact.html','assistant.html','legal.html','404.html'];
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-gpu','--disable-3d-apis']});
+await Promise.all(Array.from({length:4},async()=>{ while(pages.length){ const u=pages.shift(); const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'}); const p=await c.newPage(); await p.goto('http://localhost:4173/'+u,{waitUntil:'load'}); await p.waitForTimeout(500);
+ const r=await p.evaluate(()=>{ const m={}; for(const e of document.querySelectorAll('main h1,main h2,main h3,main p,main dt,main dd,main li,main a.btn,main .link,main figure,main label')){ if(e.closest('svg,[aria-hidden=true],.sr,.lightbox,dialog')) continue; const b=e.getBoundingClientRect(); if(b.width<40||b.height<8) continue; const s=getComputedStyle(e); if(s.visibility==='hidden'||+s.opacity===0) continue; const x=Math.round((b.left+parseFloat(s.paddingLeft))*10)/10; (m[x]??=[]).push(e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:'')+' "'+(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,26)+'" y'+Math.round(b.top+scrollY)); }
+  const xs=Object.keys(m).map(Number).sort((a,b)=>a-b), out=[]; for(let i=1;i<xs.length;i++){ const d=xs[i]-xs[i-1]; if(d>=.6&&d<=7) out.push(xs[i-1]+' ('+m[xs[i-1]].length+': '+m[xs[i-1]].slice(0,2).join('; ')+')  <'+d.toFixed(1)+'>  '+xs[i]+' ('+m[xs[i]].length+': '+m[xs[i]].slice(0,2).join('; ')+')'); } return out; });
+ console.log((u||'index')+'\n   '+(r.join('\n   ')||'nothing')); await c.close(); } })); await b.close();

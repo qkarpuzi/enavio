@@ -1,0 +1,338 @@
+<!--{
+  "title": "Industrial AI Assistant for Service Teams | Enavio AI",
+  "description": "Short answers for service technicians from your company’s own approved manuals and reports, with the exact source passage. Now onboarding pilot partners.",
+  "nav": "assistant", "section": "work", "order": 2, "crumb": "Industrial AI Assistant", "parent": ["Work", "work.html"], "bodyClass": "inner page-as",
+  "og": "assets/og/assistant.jpg", "ogAlt": "The Ask screen of the Enavio Industrial AI Assistant: a verified answer about a pump seal with its numbered sources.",
+  "styles": "<link rel=\"stylesheet\" href=\"/{{asset assistant.css}}\">\n",
+  "scripts": "<script type=\"module\" src=\"/{{asset assistant.js}}\"></script>\n",
+  "preload": "<link rel=\"preload\" as=\"image\" href=\"assets/assistant/02_ask_answer-1600.webp\" imagesrcset=\"assets/assistant/02_ask_answer-800.webp 800w, assets/assistant/02_ask_answer-1600.webp 1600w\" imagesizes=\"(max-width: 819px) 100vw, 88vw\" type=\"image/webp\">\n",
+  "endArt": "end-assistant", "endTitle": "Try it on your own documents.", "endText": "It helps to mention your industry, the machines or equipment involved, and how many technicians would take part.", "endHref": "contact.html?topic=pilot", "endAction": "Request a pilot", "endLink": "work.html#industrial-ai-assistant", "endLinkText": "Read the case study",
+  "schema": { "@type": "SoftwareApplication", "name": "Enavio Industrial AI Assistant", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "url": "https://www.enavioai.com/assistant.html", "description": "Answers technicians’ questions from a company’s own approved documents, with the exact source passage.", "publisher": { "@id": "https://www.enavioai.com/#organization" } }
+}-->
+<section class="ph as-hero" id="overview" aria-labelledby="page-title">
+  <div class="wrap">
+    {{breadcrumbs}}
+    <h1 class="d-h" id="page-title"><span>Answers from your own documents.</span> <span>With the source, every time.</span></h1>
+    <div class="as-intro">
+      <p class="lead">The Enavio Industrial AI Assistant gives your technicians short answers from your approved manuals and service reports, and says so when the documents don’t cover it.</p>
+      <div>
+        <p class="status"><i></i>Onboarding pilot partners</p>
+        <p class="actions"><a class="btn" href="contact.html?topic=pilot"><span>Become a pilot partner</span>{{> bars}}</a><a class="link" href="#how-it-works">See how it works</a></p>
+      </div>
+    </div>
+  </div>
+  <figure class="as-lead">
+    <button type="button" class="as-shot" data-full="assets/assistant/02_ask_answer-1600.webp"><img src="assets/assistant/02_ask_answer-1600.webp" srcset="assets/assistant/02_ask_answer-800.webp 800w, assets/assistant/02_ask_answer-1600.webp 1600w" sizes="(max-width: 819px) 100vw, 88vw" width="1600" height="967" fetchpriority="high" decoding="async" alt="The Ask screen. A technician asked how often to replace the mechanical seal on the PM-200 pump and what torque the gland bolts need. A verified answer, checked by a named manager on a given date, says every 3000 operating hours and 18 Nm in a cross pattern. A warning notes that one source is from a replaced edition, and four numbered sources list the exact passages."></button>
+    <figcaption>The Ask screen with a verified answer. Fictional company and documents.</figcaption>
+  </figure>
+  <ul class="wrap as-facts">
+    <li>Answers only from your approved documents</li>
+    <li>The exact source passage on every answer</li>
+    <li>Runs on a local AI model</li>
+  </ul>
+</section>
+
+<nav class="as-nav" aria-label="On this page" data-spy>
+  <ul class="wrap">
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#deployment">Deployment</a></li>
+    <li><a href="#who">Who it is for</a></li>
+    <li><a href="#pilot">Pilot programme</a></li>
+  </ul>
+</nav>
+
+<section class="as-problem wrap" aria-labelledby="problem-title">
+  <div class="as-problem-in">
+    <div>
+      <h2 class="d-l" id="problem-title">The answer is in the documents. Finding it takes too long.</h2>
+      <p class="lead">Technicians lose time looking for one value or one step in information that is spread across manuals, service reports and old editions.</p>
+    </div>
+    <figure class="editions">
+      <div class="editions-in" role="img" aria-label="Two editions of the same seal replacement procedure. The 2023 edition says every 4000 operating hours, seal kit SK-11 and 22 Nm, and has been replaced. The 2025 edition says every 3000 operating hours, seal kit SK-12 and 18 Nm.">
+        <div class="paper sheet sheet-old"><div class="paper-in">
+          <p class="paper-title">SEAL REPLACEMENT PROCEDURE<br>2023 EDITION</p>
+          <p>Valid for <span class="nb">PM-200</span> pumps, including Pump <span class="nb">P-204</span>.<br>Document date: 2 May 2023</p>
+          <p><b>Interval</b><br>Replace the mechanical seal of the <span class="nb">PM-200</span> every <em>4000 operating hours</em>.</p>
+          <p><b>Parts</b><br>Use seal kit <em>SK-11</em> for the <span class="nb">PM-200</span> seal replacement.</p>
+          <p><b>Procedure</b><br>3. Remove the coupling guard and the seal gland cover.<br>4. Fit the new mechanical seal and wet the O-rings.<br>5. Tighten the seal gland bolts to a torque of <em>22 Nm</em>.</p>
+        </div></div>
+        <div class="paper sheet"><div class="paper-in">
+          <p class="paper-title">SEAL REPLACEMENT PROCEDURE<br>2025 EDITION</p>
+          <p>Valid for <span class="nb">PM-200</span> pumps, including Pump <span class="nb">P-204</span>.<br>Document date: 15 April 2025</p>
+          <p><b>Interval</b><br>Replace the mechanical seal of the <span class="nb">PM-200</span> every <em>3000 operating hours</em>.</p>
+          <p><b>Parts</b><br>Use seal kit <em>SK-12</em> for the <span class="nb">PM-200</span> seal replacement.</p>
+          <p><b>Procedure</b><br>3. Remove the coupling guard and the seal gland cover.<br>4. Fit the new mechanical seal and wet the O-rings.<br>5. Tighten the seal gland bolts to a torque of <em>18 Nm</em>.</p>
+        </div></div>
+      </div>
+      <figcaption>Same pump, same procedure, three different values. Only one sheet is current. From our fictional demo library.</figcaption>
+    </figure>
+  </div>
+  <div class="as-three">
+    <div><h3 class="d-s">Spread across many places</h3><p>Manuals, service reports and checklists sit in different folders, drives and binders. Each search starts from zero.</p></div>
+    <div><h3 class="d-s">Old editions look like new ones</h3><p>A replaced procedure often looks just like the current one. Using the wrong edition means using the wrong interval or value.</p></div>
+    <div><h3 class="d-s">Long documents, short questions</h3><p>At the machine, a technician needs one clear interval, torque or step, not a long PDF to scroll through.</p></div>
+  </div>
+</section>
+
+<section class="as-how" id="how-it-works" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="how-title">Three steps from document to answer.</h2>
+      <p class="lead">The company decides what Enavio may use. Technicians ask. Every answer points back to the passage it came from.</p>
+    </div>
+    <ol class="process-list as-steps">
+      <li><h3 class="d-s">Upload your documents</h3><p>Add your approved manuals, service reports and checklists as Word, PDF, text or Markdown files. Set the type, machine, date and who may see each one.</p><p class="note">Done by an owner, admin or manager</p></li>
+      <li><h3 class="d-s">Ask in plain words</h3><p>Technicians type the question the way they would say it. Typos and short words are fine: “how ofen bearrings PM 200” still works.</p><p class="note">Done by any technician</p></li>
+      <li><h3 class="d-s">Get a sourced answer</h3><p>A short answer written only from your documents, with the exact passage it came from. If the documents don’t cover it, Enavio says so.</p><p class="note">Checked against its sources before it is shown</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="inside" id="inside" aria-labelledby="inside-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="inside-title">Inside one answer.</h2>
+      <p class="lead">One question, followed through the system. The company and its 15 documents are fictional. The steps are the real ones.</p>
+    </div>
+    <div class="inside-in s1 s2 s3 s4 s5 s6" data-inside data-step="6">
+      <div class="stagebox" aria-hidden="true">
+        <p class="stage-q"><span>Johan Berg, technician, asks</span>How often do I replace the mechanical seal on the PM-200, and what torque do the gland bolts need?</p>
+        <ul class="docs">
+          <li>Service Report Pump <span class="nb">P-204</span>, March 2026</li>
+          <li data-hit="4">Service Report Pump <span class="nb">P-204</span>, November 2025</li>
+          <li><span class="nb">NP-310</span> Service Notes</li>
+          <li>Hydraulic Unit Note <span class="nb">HU-12</span></li>
+          <li>Cooling Circuit Checklist <span class="nb">CC-1</span></li>
+          <li><span class="nb">KC-75</span> Compressor Service Intervals</li>
+          <li><span class="nb">HP-60</span> Press Maintenance Table</li>
+          <li>Service Report Pump <span class="nb">P-204</span>, June 2025</li>
+          <li><span class="nb">CU-9</span> Cooling Unit Manual</li>
+          <li data-hit="1">Seal Replacement Procedure, 2025 edition</li>
+          <li data-hit="3">Pump Maintenance Manual <span class="nb">PM-200</span></li>
+          <li>Compressor <span class="nb">C-30</span> Manual Excerpt</li>
+          <li data-closed><b>Managers only</b>Service Prices and Warranty Terms</li>
+          <li data-scan><b>Scan, no text</b>Drawing Pump <span class="nb">P-204</span></li>
+          <li data-hit="2" data-old><b>Replaced</b>Seal Replacement Procedure, 2023 edition</li>
+        </ul>
+        <div class="outs">
+          <div data-out="1"><p class="out-t">14 of 15 documents are open to Johan.</p><p>The other one is for managers. For this question, it doesn’t exist.</p></div>
+          <div data-out="2"><p class="out-t">Four passages match best.</p><p class="chips"><span>replace</span><span>mechanical</span><span>seal</span><span>PM-200</span><span>torque</span><span>gland</span><span>bolts</span></p></div>
+          <div data-out="3"><ol class="ranked"><li>Seal Replacement Procedure, 2025 edition</li><li class="is-old">Seal Replacement Procedure, 2023 edition<b>Replaced</b></li><li>Pump Maintenance Manual PM-200</li><li>Service Report Pump P-204, November 2025</li></ol></div>
+          <div data-out="4"><p class="out-k">Draft</p><p class="out-a">Replace the mechanical seal of the <span class="nb">PM-200</span> every 3000 operating hours.<sup>1</sup> Tighten the seal gland bolts to a torque of 18 Nm in a cross pattern.<sup>1</sup></p></div>
+          <div data-out="5"><div class="compare"><div><p class="out-k">Draft</p><p>Replace the mechanical seal of the <mark>PM-200</mark> every <mark>3000</mark> operating hours. Tighten the seal gland bolts to a torque of <mark>18 Nm</mark> in a cross pattern.</p></div><div><p class="out-k">Passage 1, word for word</p><p>“Replace the mechanical seal of the <mark>PM-200</mark> every <mark>3000</mark> operating hours.” “Tighten the seal gland bolts to a torque of <mark>18 Nm</mark> in a cross pattern.”</p></div></div></div>
+          <div data-out="6"><p class="out-a">Replace the mechanical seal of the <span class="nb">PM-200</span> every 3000 operating hours.<sup>1</sup> Tighten the seal gland bolts to a torque of 18 Nm in a cross pattern.<sup>1</sup></p><p class="out-s"><span>1</span>Seal Replacement Procedure, 2025 edition, passage 1</p></div>
+        </div>
+      </div>
+      <ol class="inside-steps">
+        <li><h3 class="d-s">Check who is asking</h3><p>Company and permissions come first. Johan is a technician, so 14 of the 15 documents are open to him. “Service Prices and Warranty Terms” is for managers only, and it is never searched.</p></li>
+        <li><h3 class="d-s">Search</h3><p>Every passage is compared with the question: exact words, machine codes and near spellings. “P 204” and “P-204” are the same pump. A question about one machine is never answered from another machine’s manual. One document is a scan without text, so it can’t be searched and is marked for someone to look at.</p></li>
+        <li><h3 class="d-s">Set old editions aside</h3><p>Both editions of the seal procedure match. The replaced one is labelled and set aside. It would only be used if nothing current matched.</p></li>
+        <li><h3 class="d-s">Write</h3><p>A local model gets the question and the current passages, nothing else. It writes one to three short sentences and names the passage behind each of them.</p></li>
+        <li><h3 class="d-s">Check every sentence</h3><p>Each number and code has to match the passage exactly, and most of the words have to be there too. Had the draft said 22&nbsp;Nm, that sentence would have been removed. If no sentence passes, or the model isn’t available, the assistant quotes the passage word for word.</p></li>
+        <li><h3 class="d-s">Answer, with the source</h3><p>Johan sees the answer, the passages behind it, and a warning that one of the matching documents has been replaced. If no passage had answered his question, he would have read: “The approved documents do not say.”</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="as-rules" aria-labelledby="rules-title">
+  <div class="wrap">
+    <h2 class="d-l" id="rules-title">Built around three simple rules.</h2>
+    <p class="lead">Enavio is not a general chatbot. It is an assistant for your company’s own approved knowledge.</p>
+    <div class="as-three">
+      <div><h3 class="d-s">Only your documents</h3><p>Answers are written only from the manuals, reports and checklists your company has approved. Nothing from the open internet.</p></div>
+      <div><h3 class="d-s">Always with sources</h3><p>Every answer lists its sources with the exact passage, so anyone can check where it came from in a few seconds.</p></div>
+      <div><h3 class="d-s">Honest when unsure</h3><p>If the documents do not say, the answer is “The approved documents do not say.” No guessing, no filling gaps.</p></div>
+    </div>
+    <figure class="as-refusal"><img src="assets/assistant/17_refusal-1600.webp" srcset="assets/assistant/17_refusal-800.webp 800w, assets/assistant/17_refusal-1600.webp 1600w" sizes="(max-width: 819px) 92vw, 88vw" width="1600" height="234" alt="A question about tomorrow’s weather, answered with: The approved documents do not say. No related text was found in the documents you can access." loading="lazy" decoding="async"></figure>
+    <p class="as-decides d-m">It never makes repair decisions. The person decides.</p>
+  </div>
+</section>
+
+<section class="as-features" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="features-title">One product, from question to verified knowledge.</h2>
+      <p class="lead">Everything below is part of the product today. The screenshots use fictional sample data.</p>
+    </div>
+
+    <div class="tour" id="chapter-answers">
+      <div class="tour-side">
+        <h3 class="d-m">Answers</h3>
+        <div role="tablist" aria-label="Answers" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-sources" aria-controls="p-sources" aria-selected="true">Sourced answers</button>
+          <button type="button" role="tab" id="t-typos" aria-controls="p-typos" aria-selected="false" tabindex="-1">Typos tolerated</button>
+          <button type="button" role="tab" id="t-notfound" aria-controls="p-notfound" aria-selected="false" tabindex="-1">Honest “not found”</button>
+        </div>
+      </div>
+      <div class="tour-main">
+        <div role="tabpanel" id="p-sources" aria-labelledby="t-sources">
+          <button type="button" class="as-shot" data-full="assets/assistant/02_ask_sources-1600.webp"><img src="assets/assistant/02_ask_sources-1600.webp" srcset="assets/assistant/02_ask_sources-800.webp 800w, assets/assistant/02_ask_sources-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="759" loading="lazy" decoding="async" alt="An answer about the PM-200 mechanical seal with a replaced-edition warning and four numbered sources. Each source shows the document title, the passage number and a quote, and one is marked Replaced. Below are the Helpful, Not helpful and Share with team buttons."></button>
+          <div class="tour-text"><h4>Sourced answers</h4><p>Each answer is short and lists the documents and passages it was written from.</p><ul><li>Every source shows the exact passage</li><li>A warning when a source is a replaced, older edition</li><li>Every answer is checked against its sources before it is shown</li></ul></div>
+        </div>
+        <div role="tabpanel" id="p-typos" aria-labelledby="t-typos" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/03_ask_typo-1600.webp"><img src="assets/assistant/03_ask_typo-1600.webp" srcset="assets/assistant/03_ask_typo-800.webp 800w, assets/assistant/03_ask_typo-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A question typed with spelling mistakes about how often to grease the PM-200 bearings. The answer still says every 500 operating hours, with its source."></button>
+          <div class="tour-text"><h4>Typos tolerated</h4><p>Questions don’t have to be perfect. Typos and short words are understood, and part numbers are recognized however they are written.</p></div>
+        </div>
+        <div role="tabpanel" id="p-notfound" aria-labelledby="t-notfound" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/04_ask_not_found-1600.webp"><img src="assets/assistant/04_ask_not_found-1600.webp" srcset="assets/assistant/04_ask_not_found-800.webp 800w, assets/assistant/04_ask_not_found-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A question about the weather. The answer reads: The approved documents do not say. Below it, an earlier question with its answer and sources."></button>
+          <div class="tour-text"><h4>Honest “not found”</h4><p>When your documents don’t contain the answer, Enavio doesn’t invent one.</p><ul><li>Clear reply: “The approved documents do not say.”</li><li>The closest passages are still shown when there are any, so the person can look further</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour" id="chapter-team">
+      <div class="tour-side">
+        <h3 class="d-m">Team knowledge</h3>
+        <div role="tablist" aria-label="Team knowledge" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-notebook" aria-controls="p-notebook" aria-selected="true">Team notebook</button>
+          <button type="button" role="tab" id="t-review" aria-controls="p-review" aria-selected="false" tabindex="-1">Verified answers</button>
+          <button type="button" role="tab" id="t-attention" aria-controls="p-attention" aria-selected="false" tabindex="-1">Needs attention</button>
+          <button type="button" role="tab" id="t-history" aria-controls="p-history" aria-selected="false" tabindex="-1">Question history</button>
+        </div>
+      </div>
+      <div class="tour-main">
+        <div role="tabpanel" id="p-notebook" aria-labelledby="t-notebook">
+          <button type="button" class="as-shot" data-full="assets/assistant/06_notebook-1600.webp"><img src="assets/assistant/06_notebook-1600.webp" srcset="assets/assistant/06_notebook-800.webp 800w, assets/assistant/06_notebook-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Team notebook: answers shared within one company, three of them marked as verified."></button>
+          <div class="tour-text"><h4>Team notebook</h4><p>Good answers become shared knowledge. A technician can share an answer with the team, and the next person finds it already there.</p></div>
+        </div>
+        <div role="tabpanel" id="p-review" aria-labelledby="t-review" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/08_review-1600.webp"><img src="assets/assistant/08_review-1600.webp" srcset="assets/assistant/08_review-800.webp 800w, assets/assistant/08_review-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Review screen for one company question, with a Mark as verified button."></button>
+          <div class="tour-text"><h4>Verified answers</h4><p>A manager reads the answer next to its sources and marks it as verified. From then on, colleagues who ask the same question see it first, with who checked it and when.</p></div>
+        </div>
+        <div role="tabpanel" id="p-attention" aria-labelledby="t-attention" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/07_attention-1600.webp"><img src="assets/assistant/07_attention-1600.webp" srcset="assets/assistant/07_attention-800.webp 800w, assets/assistant/07_attention-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Needs attention list: one question rated Not helpful and the questions the documents did not answer."></button>
+          <div class="tour-text"><h4>Needs attention</h4><p>Unhelpful and unanswered questions are collected in one list. It shows you which documents are missing or unclear.</p></div>
+        </div>
+        <div role="tabpanel" id="p-history" aria-labelledby="t-history" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/05_history-1600.webp"><img src="assets/assistant/05_history-1600.webp" srcset="assets/assistant/05_history-800.webp 800w, assets/assistant/05_history-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="My history: one technician’s own questions, with Useful and Not helpful ratings and Verified and Shared badges."></button>
+          <div class="tour-text"><h4>Question history</h4><p>Each person has a history of their own questions, and can open an old answer, rate it or ask it again.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour" id="chapter-control">
+      <div class="tour-side">
+        <h3 class="d-m">Documents and access</h3>
+        <div role="tablist" aria-label="Documents and access" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-library" aria-controls="p-library" aria-selected="true">Document library</button>
+          <button type="button" role="tab" id="t-detail" aria-controls="p-detail" aria-selected="false" tabindex="-1">Inside a document</button>
+          <button type="button" role="tab" id="t-upload" aria-controls="p-upload" aria-selected="false" tabindex="-1">Upload</button>
+          <button type="button" role="tab" id="t-roles" aria-controls="p-roles" aria-selected="false" tabindex="-1">People and roles</button>
+          <button type="button" role="tab" id="t-sharing" aria-controls="p-sharing" aria-selected="false" tabindex="-1">Sharing settings</button>
+        </div>
+      </div>
+      <div class="tour-main">
+        <div role="tabpanel" id="p-library" aria-labelledby="t-library">
+          <button type="button" class="as-shot" data-full="assets/assistant/09_documents-1600.webp"><img src="assets/assistant/09_documents-1600.webp" srcset="assets/assistant/09_documents-800.webp 800w, assets/assistant/09_documents-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="800" loading="lazy" decoding="async" alt="The Documents library: a table of service reports, manuals and checklists with columns for type, machine, date and visibility."></button>
+          <div class="tour-text"><h4>Document library</h4><p>One library for the approved documents, with the details that matter in service work: type, machine, date and visibility for every document.</p></div>
+        </div>
+        <div role="tabpanel" id="p-detail" aria-labelledby="t-detail" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/10_document_detail-1600.webp"><img src="assets/assistant/10_document_detail-1600.webp" srcset="assets/assistant/10_document_detail-800.webp 800w, assets/assistant/10_document_detail-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The detail page of a cooling unit manual in PDF format, with its passages listed by page."></button>
+          <div class="tour-text"><h4>Inside a document</h4><p>Open a document to see its passages page by page: exactly the text the assistant works with. The original file is one click away.</p></div>
+        </div>
+        <div role="tabpanel" id="p-upload" aria-labelledby="t-upload" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/11_upload-1600.webp"><img src="assets/assistant/11_upload-1600.webp" srcset="assets/assistant/11_upload-800.webp 800w, assets/assistant/11_upload-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="833" loading="lazy" decoding="async" alt="The Upload document form with fields for title, type, machine, date, language, visibility and named people."></button>
+          <div class="tour-text"><h4>Upload</h4><p>Add Word, PDF, text and Markdown files, and mark when a new document replaces an older edition.</p></div>
+        </div>
+        <div role="tabpanel" id="p-roles" aria-labelledby="t-roles" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/12_users-1600.webp"><img src="assets/assistant/12_users-1600.webp" srcset="assets/assistant/12_users-800.webp 800w, assets/assistant/12_users-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Users page: the people in one company with their roles, and an Add user form."></button>
+          <div class="tour-text"><h4>People and roles</h4><p>Decide who can do what, and who can see which document.</p><ul><li>Four roles: owner, admin, manager and worker</li><li>Per-document permissions: all staff or named people</li></ul></div>
+        </div>
+        <div role="tabpanel" id="p-sharing" aria-labelledby="t-sharing" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/13_settings-1600.webp"><img src="assets/assistant/13_settings-1600.webp" srcset="assets/assistant/13_settings-800.webp 800w, assets/assistant/13_settings-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Settings page with three privacy levels for sharing answers, with Team notebook selected."></button>
+          <div class="tour-text"><h4>Sharing settings</h4><p>The company chooses how questions and answers are shared: private, through the team notebook, or open to all staff.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="as-security" id="security" aria-labelledby="security-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="security-title">Your documents stay yours.</h2>
+      <p class="lead">Each company works in its own space, and every answer is limited to what that person is allowed to see.</p>
+    </div>
+    <figure class="apart">
+      <p class="apart-q">How often do I replace the mechanical seal on the PM-200?</p>
+      <div class="apart-in">
+        <div><h3>Asked at Nordhamn Service</h3><p class="apart-a">Replace the mechanical seal of the PM-200 every 3000 operating hours.</p><p class="note">Source: Seal Replacement Procedure, 2025 edition</p></div>
+        <div><h3>Asked at Kallvik Maskin</h3><p class="apart-a">The approved documents do not say.</p><p class="note">Only Kallvik’s own three documents were searched. Nothing hints that another company has the answer.</p></div>
+      </div>
+      <figcaption>The same question at two fictional companies on the same system.</figcaption>
+    </figure>
+    <dl class="as-locks">
+      <div><dt>Company separation</dt><dd>One company can never see another company’s documents, questions or answers. The code checks it, and the database enforces it a second time.</dd></div>
+      <div><dt>Permissions before any search</dt><dd>Document permissions are applied before the search starts. A document a person may not see is never used for their answer.</dd></div>
+      <div><dt>Checked against its sources</dt><dd>Every answer is checked against the passages it cites before it is shown to the person who asked.</dd></div>
+      <div><dt>Local AI model</dt><dd>Enavio runs on a local AI model, so your company documents do not have to leave your company’s machine.</dd></div>
+      <div><dt>Careful sign-in</dt><dd>Owners and admins need a code from their phone as well as a password. Five wrong passwords pause the account for 15 minutes.</dd></div>
+      <div><dt>Activity log</dt><dd>A read-only log of logins and actions, so owners and admins can see who did what and when.</dd></div>
+    </dl>
+    <div class="as-strip">
+      <figure><button type="button" class="as-shot" data-full="assets/assistant/16_separation_ask-1600.webp"><img src="assets/assistant/16_separation_ask-800.webp" srcset="assets/assistant/16_separation_ask-800.webp 800w, assets/assistant/16_separation_ask-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 29vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A worker at a second company asks the first company’s seal question and gets: The approved documents do not say. The closest passages come only from the worker’s own company."></button><figcaption>Another company’s question gets “not found”</figcaption></figure>
+      <figure><button type="button" class="as-shot" data-full="assets/assistant/15_separation-1600.webp"><img src="assets/assistant/15_separation-800.webp" srcset="assets/assistant/15_separation-800.webp 800w, assets/assistant/15_separation-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 29vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The same worker sees only their own company’s three documents and nothing from the first company."></button><figcaption>Only the company’s own documents</figcaption></figure>
+      <figure><button type="button" class="as-shot" data-full="assets/assistant/14_activity-1600.webp"><img src="assets/assistant/14_activity-800.webp" srcset="assets/assistant/14_activity-800.webp 800w, assets/assistant/14_activity-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 29vw" width="1600" height="722" loading="lazy" decoding="async" alt="The Activity log: a read-only table with date and time, user, action and details for each entry."></button><figcaption>The activity log</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="as-deploy wrap" id="deployment" aria-labelledby="deploy-title">
+  <div class="blocks-head">
+    <h2 class="d-l" id="deploy-title">What runs today, and what doesn’t yet.</h2>
+    <p class="lead">You should know both before a pilot starts.</p>
+  </div>
+  <div class="as-now">
+    <div><h3 class="d-s"><i></i>Today</h3>
+      <ul>
+        <li><b>On a machine you control.</b> The assistant and its database are packaged with Docker. The AI model runs next to them, through Ollama.</li>
+        <li><b>In the browser.</b> Technicians don’t install anything.</li>
+        <li><b>Word, PDF, text and Markdown.</b> Documents are uploaded by the people you allow to.</li>
+        <li><b>With or without the model.</b> If it is offline, answers are word-for-word quotes.</li>
+      </ul></div>
+    <div class="is-later"><h3 class="d-s"><i></i>Not yet</h3>
+      <ul>
+        <li><b>Hosted by us or in a public cloud.</b> There is no hosted version today.</li>
+        <li><b>Reading scanned pages.</b> A scan without text is marked “Needs a look”.</li>
+        <li><b>Ready-made connections.</b> If your documents live in another system, connecting it is engineering work we would plan with you.</li>
+        <li><b>Search by meaning.</b> Today’s search works with words, codes and near spellings.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="as-who" id="who" aria-labelledby="as-who-title">
+  <div class="wrap">
+    <h2 class="d-l" id="as-who-title">Made for service and maintenance companies.</h2>
+    <p class="lead">For teams whose technicians work from manuals, service reports and checklists every day.</p>
+    <ul class="sectors"><li>Pumps and hydraulics</li><li>Compressors</li><li>HVAC and refrigeration</li><li>Marine</li><li>Energy</li><li>Facility technology</li></ul>
+  </div>
+</section>
+
+<section class="as-pilot wrap" id="pilot" aria-labelledby="pilot-title">
+  <div class="blocks-head">
+    <h2 class="d-l" id="pilot-title">We are onboarding pilot partners.</h2>
+    <p class="lead">Try Enavio on a small set of your own documents, with a few of your technicians asking real questions from their work.</p>
+  </div>
+  <ol class="process-list as-steps">
+    <li><h3 class="d-s">Pick a small set of documents</h3><p>A handful of approved manuals, service reports and checklists for the machines you work on most.</p></li>
+    <li><h3 class="d-s">Let a few technicians ask</h3><p>They ask the questions they really have on the job, in their own words.</p></li>
+    <li><h3 class="d-s">Look at the results together</h3><p>Every answer shows its sources, so you can see what was answered, what was not, and why.</p></li>
+  </ol>
+  <p class="as-mail" id="assistant-contact">Questions about Enavio or a pilot? Write to Qefser Karpuzi, Founder &amp; AI Engineer: <a class="inline" href="mailto:{{email}}?subject=Enquiry%3A%20Enavio%20Industrial%20AI%20Assistant">{{email}}</a></p>
+</section>
+
+{{> end}}
+
+<dialog class="as-lightbox" id="as-lightbox" aria-label="Enlarged screenshot">
+  <div class="as-lightbox-bar">
+    <span class="as-lightbox-count" aria-live="polite"></span>
+    <button type="button" data-prev aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" data-next aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button type="button" data-close aria-label="Close enlarged screenshot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="as-lightbox-view"></div>
+  <p class="as-lightbox-caption"></p>
+</dialog>

@@ -1,0 +1,26 @@
+{
+  "origin": "https://www.enavioai.com",
+  "name": "Enavio AI",
+  "legalName": "Enavior AI SH.P.K.",
+  "email": "info@enavioai.com",
+  "linkedin": "https://www.linkedin.com/in/qefser-karpuzi-9437a7327/",
+  "year": "2026",
+
+  "form": {
+    "comment": [
+      "Without an access key, the contact form checks the message and opens the visitor's own email app with everything filled in.",
+      "With a key it sends in the background and confirms the delivery on the page.",
+      "To switch: enter info@enavioai.com on https://web3forms.com, paste the key that arrives by email below, run node _src/build.mjs.",
+      "The key is made to be public, so it may be committed. The privacy policy changes its text by itself."
+    ],
+    "accessKey": "",
+    "service": "Web3Forms",
+    "endpoint": "https://api.web3forms.com/submit"
+  },
+
+  "repositories": {
+    "comment": "Set public to true once a repository is really public. The Work page then links to it.",
+    "document-ai-system": { "url": "https://github.com/qkarpuzi/document-ai-system", "public": false },
+    "constructai": { "url": "https://github.com/qkarpuzi/constructai", "public": false }
+  }
+}

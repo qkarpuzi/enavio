@@ -1,0 +1,170 @@
+<!--{
+  "title": "Work: AI Systems We Have Built | Enavio AI",
+  "description": "Case studies from Enavio AI: an industrial AI assistant onboarding pilot partners, a working document classifier and a construction risk platform in development.",
+  "nav": "work", "order": 3, "crumb": "Work", "bodyClass": "inner",
+  "og": "assets/og/work.jpg", "ogAlt": "Screens of the Industrial AI Assistant and ConstructAI, with the words Real systems, not concepts.",
+  "endArt": "end-work", "endAt": "88%", "endSign": true, "endTitle": "Have a problem worth solving?", "endText": "Let’s engineer the intelligence behind it.", "endHref": "contact.html", "endAction": "Start a conversation", "endLink": "engineering.html", "endLinkText": "What we engineer",
+  "schema": [
+    { "@type": "ItemList", "name": "Systems built by Enavio AI", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Industrial AI Assistant", "url": "https://www.enavioai.com/assistant.html" },
+      { "@type": "ListItem", "position": 2, "name": "Document AI System", "url": "https://www.enavioai.com/work.html#document-ai" },
+      { "@type": "ListItem", "position": 3, "name": "ConstructAI", "url": "https://www.enavioai.com/work.html#constructai" }
+    ] }
+  ]
+}-->
+<section class="ph wrap wk" aria-labelledby="page-title">
+  {{breadcrumbs}}
+  <h1 class="d-h" id="page-title">Real systems, not concepts.</h1>
+  <p class="lead">One product going into pilots, one finished engineering project, one still being built. Everything on this page is running software, shown with fictional sample data.</p>
+  <div class="tower" aria-hidden="true">
+    <div class="tower-in">
+      <div class="deck" style="--k:0"><img src="{{asset assets/work/constructai-dashboard-1600.webp}}" srcset="{{asset assets/work/constructai-dashboard-800.webp}} 800w, {{asset assets/work/constructai-dashboard-1600.webp}} 1600w" sizes="(max-width: 1019px) 74vw, 44vw" width="1600" height="867" alt="" decoding="async"></div>
+      <div class="deck" style="--k:1"><img src="{{asset assets/work/document-ai-score-1600.webp}}" srcset="{{asset assets/work/document-ai-score-800.webp}} 800w, {{asset assets/work/document-ai-score-1600.webp}} 1600w" sizes="(max-width: 1019px) 74vw, 44vw" width="1600" height="509" alt="" decoding="async"></div>
+      <div class="deck" style="--k:2"><img src="{{asset assets/assistant/02_ask_answer-1600.webp}}" srcset="{{asset assets/assistant/02_ask_answer-800.webp}} 800w, {{asset assets/assistant/02_ask_answer-1600.webp}} 1600w" sizes="(max-width: 1019px) 74vw, 44vw" width="1600" height="967" alt="" decoding="async"></div>
+      <i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+</section>
+
+<section class="stages wrap" aria-labelledby="stages-title">
+  <h2 class="sr" id="stages-title">Where each system stands</h2>
+  <div class="stages-scale" aria-hidden="true"><span>In development</span><span>Built and working</span><span>With pilot partners</span></div>
+  <ul>
+    <li><a href="#industrial-ai-assistant"><strong>Industrial AI Assistant</strong><span>Answers from approved documents, with the source</span></a><p class="stage"><i style="--v:1"></i><i style="--v:1"></i><i style="--v:.42"></i><span>Onboarding pilot partners</span></p></li>
+    <li><a href="#document-ai"><strong>Document AI System</strong><span>Reads, classifies and files office documents</span></a><p class="stage"><i style="--v:1"></i><i style="--v:1"></i><span>Built and working</span></p></li>
+    <li><a href="#constructai"><strong>ConstructAI</strong><span>Risk visibility for construction projects</span></a><p class="stage"><i style="--v:.72"></i><span>In development</span></p></li>
+  </ul>
+</section>
+
+<article class="case" id="industrial-ai-assistant" aria-labelledby="case-asst">
+  <div class="wrap case-head">
+    <h2 class="d-l" id="case-asst">Industrial AI Assistant</h2>
+    <p class="lead">A technician asks in plain words. The answer comes from the company’s own approved documents, with the exact passage behind it.</p>
+  </div>
+  <figure class="shot-a">
+    <img src="assets/assistant/02_ask_answer-1600.webp" srcset="assets/assistant/02_ask_answer-800.webp 800w, assets/assistant/02_ask_answer-1600.webp 1600w" sizes="(max-width: 819px) 100vw, 82vw" width="1600" height="967" alt="The assistant answering a question about a pump seal, with a verified answer, a warning about a replaced edition and four numbered sources" loading="lazy" decoding="async">
+    <img src="assets/assistant/17_refusal-1600.webp" srcset="assets/assistant/17_refusal-800.webp 800w, assets/assistant/17_refusal-1600.webp 1600w" sizes="(max-width: 819px) 86vw, 46vw" width="1600" height="234" alt="A question about the weather, answered with: The approved documents do not say." loading="lazy" decoding="async">
+    <figcaption>An answer with its sources, and below it a question the documents don’t cover. Fictional company and documents.</figcaption>
+  </figure>
+  <dl class="wrap facts">
+    <div><dt>Status</dt><dd class="status"><i></i>Product, onboarding pilot partners</dd></div>
+    <div><dt>What it is</dt><dd>A web application for industrial service teams</dd></div>
+    <div><dt>Runs on</dt><dd>A machine the company controls, with a local AI model</dd></div>
+    <div><dt>Built with</dt><dd class="tech">Python, Django, PostgreSQL, Ollama with qwen2.5, Docker</dd></div>
+  </dl>
+  <div class="wrap two">
+    <div><h3 class="d-s">The problem</h3><p>The value a technician needs is usually written down somewhere: in a manual, a service report, or two editions of the same procedure. Finding it costs time on site. Picking the old edition can cost more.</p></div>
+    <div><h3 class="d-s">The approach</h3><p>The language model is never the authority. Access rules run before the search, the search runs before the model, and every sentence the model writes is compared with the passage it cites. What the passage doesn’t support is taken out.</p></div>
+  </div>
+  <figure class="wrap draw" aria-labelledby="draw-asst">
+    <figcaption id="draw-asst"><b class="d-s">How an answer is made</b><span class="note">The numbers come from one question in the demo library</span></figcaption>
+    <ol class="sch">
+      <li><div class="n"><b>Question</b><p>“How often do I replace the seal on the PM-200?”</p></div></li>
+      <li><div class="n"><b>Access</b><p>14 of 15 documents are open to this technician. The other one is never searched.</p></div></li>
+      <li><div class="n"><b>Search</b><p>The four best passages, with current editions ranked above replaced ones.</p></div></li>
+      <li><div class="n"><b>Write</b><p>A local model drafts one to three sentences and names the passage for each.</p></div></li>
+      <li><div class="n"><b>Check</b><p>Every number and code has to match the cited passage exactly.</p></div></li>
+      <li><div class="n n-on"><b>Answer</b><p>With its sources</p></div><div class="n"><b>No answer</b><p>“The approved documents do not say.”</p></div></li>
+    </ol>
+  </figure>
+  <div class="wrap case-end">
+    <div class="does"><h3 class="d-s">What it does</h3>
+      <ul><li>Gives short answers with the document and the exact passage</li><li>Warns when a source has been replaced by a newer edition</li><li>Puts answers a manager has verified at the top</li><li>Collects the questions the documents couldn’t answer</li><li>Works with four roles, and visibility set per document</li><li>Keeps each company’s data apart in the database itself</li></ul>
+    </div>
+    <div><h3 class="d-s">How we know it works</h3><p>Every change runs 184 automated tests and a fixed set of 46 questions about the demo documents. One wrong answer and the check fails. The question set uses word-for-word quotes, so its result doesn’t depend on the model’s phrasing.</p></div>
+    <div><h3 class="d-s">What it doesn’t do yet</h3><p>Scanned pages without text are marked for attention, not read. There are no ready-made connections to other systems.</p></div>
+    <p class="actions"><a class="btn" href="assistant.html"><span>See the product</span>{{> bars}}</a></p>
+  </div>
+</article>
+
+<article class="case case-alt" id="document-ai" aria-labelledby="case-doc">
+  <div class="wrap case-head">
+    <h2 class="d-l" id="case-doc">Document AI System</h2>
+    <p class="lead">Give it a scan, a photo or an office file. It reads the text, decides what kind of document it is, finds the dates and amounts, and shows how it decided.</p>
+  </div>
+  <figure class="wrap shot-b">
+    <img class="shot-b-photo" src="assets/work/document-ai-sample-900.webp" width="900" height="1252" alt="A photographed sample invoice in Albanian, slightly skewed, as it was given to the system" loading="lazy" decoding="async">
+    <img class="shot-b-score" src="assets/work/document-ai-score-1600.webp" srcset="assets/work/document-ai-score-800.webp 800w, assets/work/document-ai-score-1600.webp 1600w" sizes="(max-width: 819px) 92vw, 60vw" width="1600" height="509" alt="The result: Finance with a score of 10, against 2 for Legal and 1 each for Databases and Reports, and the four words that decided it" loading="lazy" decoding="async">
+    <img class="shot-b-data" src="assets/work/document-ai-fields-1600.webp" srcset="assets/work/document-ai-fields-800.webp 800w, assets/work/document-ai-fields-1600.webp 1600w" sizes="(max-width: 819px) 92vw, 60vw" width="1600" height="719" alt="The extracted data tab: two dates, an email address, a phone number and three amounts found on the sample invoice" loading="lazy" decoding="async">
+    <figcaption>A sample invoice, the reason it was filed under Finance, and what was found in it. The interface is in Albanian.</figcaption>
+  </figure>
+  <dl class="wrap facts">
+    <div><dt>Status</dt><dd class="status"><i></i>Engineering project, built and working</dd></div>
+    <div><dt>What it is</dt><dd>A web application for sorting and searching office documents</dd></div>
+    <div><dt>Runs on</dt><dd>An ordinary computer, with no outside AI service</dd></div>
+    <div><dt>Built with</dt><dd class="tech">Python, Django, Tesseract OCR, OpenCV, Poppler</dd></div>
+  </dl>
+  <div class="wrap two">
+    <div><h3 class="d-s">The problem</h3><p>Organizations receive a steady stream of scanned documents and photos of paperwork. Sorting and filing them by hand is slow and error-prone, and a file in the wrong folder is as good as lost.</p></div>
+    <div><h3 class="d-s">The approach</h3><p>A classifier people can question. Every category has its own weighted words, each document gets a score for every category, and the screen shows which words decided it. We also trained two statistical models on the few examples we had. They did no better, so the readable version stayed.</p></div>
+  </div>
+  <figure class="wrap draw" aria-labelledby="draw-doc">
+    <figcaption id="draw-doc"><b class="d-s">From upload to filed record</b></figcaption>
+    <ol class="sch sch-5">
+      <li><div class="n"><b>Upload</b><p>Type and size are checked first. Up to 20 MB.</p></div></li>
+      <li><div class="n"><b>Scans, photos, PDF</b><p>A blur check for photos, then OCR in Albanian and English</p></div><div class="n"><b>Word, Excel, PowerPoint</b><p>Text read directly</p></div></li>
+      <li><div class="n"><b>Classify</b><p>14 categories, scored by weighted words</p></div><div class="n"><b>Extract</b><p>Dates, amounts, email addresses, phone numbers</p></div></li>
+      <li><div class="n n-on"><b>Record</b><p>File, text, score and fields, stored together</p></div></li>
+      <li><div class="n"><b>Search</b></div><div class="n"><b>Expiry list</b></div><div class="n"><b>Excel export</b></div></li>
+    </ol>
+  </figure>
+  <div class="wrap case-end">
+    <div class="does"><h3 class="d-s">What it does</h3>
+      <ul><li>Reads PDF, Word, Excel, PowerPoint, PNG and JPG</li><li>Warns when a photo is too blurred to trust</li><li>Shows the score and the words behind every decision</li><li>Lists documents that expire in the next 30 days</li><li>Searches, filters and exports to Excel</li><li>Opens a file only for its owner and administrators</li></ul>
+    </div>
+    <div><h3 class="d-s">What testing taught us</h3><p>One of the tests is pure gibberish. It caught the classifier finding “cv” inside a random string of letters, so matching now works on whole words only. If reading fails, the file is kept and marked unclassified instead of being lost.</p></div>
+    <div><h3 class="d-s">What it doesn’t do yet</h3><p>On a page with several dates it can’t always say which is which. It also still runs on a development database.</p></div>
+  </div>
+</article>
+
+<article class="case" id="constructai" aria-labelledby="case-con">
+  <div class="wrap case-head">
+    <h2 class="d-l" id="case-con">ConstructAI</h2>
+    <p class="lead">Invoices, budgets and deadlines for every construction project in one place, compared continuously, with a reason behind every warning.</p>
+  </div>
+  <figure class="wrap shot-c">
+    <img src="assets/work/constructai-dashboard-1600.webp" srcset="assets/work/constructai-dashboard-800.webp 800w, assets/work/constructai-dashboard-1600.webp 1600w" sizes="(max-width: 1720px) 90vw, 1540px" width="1600" height="867" alt="The ConstructAI dashboard in English: active projects, total budget, total invoiced, open risks and a list of recent projects" loading="lazy" decoding="async">
+    <img src="assets/work/constructai-risks-1600.webp" srcset="assets/work/constructai-risks-800.webp 800w, assets/work/constructai-risks-1600.webp 1600w" sizes="(max-width: 819px) 92vw, 44vw" width="1600" height="1000" alt="The Risk Center in Albanian: one project behind schedule and two over budget, each with a reason and a recommended action" loading="lazy" decoding="async">
+    <img src="assets/work/constructai-invoices-1600.webp" srcset="assets/work/constructai-invoices-800.webp 800w, assets/work/constructai-invoices-1600.webp 1600w" sizes="(max-width: 819px) 92vw, 44vw" width="1600" height="1000" alt="The invoice list in English, with supplier, project, total, payment status and due date" loading="lazy" decoding="async">
+    <figcaption>Dashboard, risk list and invoices. The interface switches between English and Albanian. Fictional projects.</figcaption>
+  </figure>
+  <dl class="wrap facts">
+    <div><dt>Status</dt><dd class="status is-open"><i></i>In development, not a finished product</dd></div>
+    <div><dt>What it is</dt><dd>A web platform for construction companies</dd></div>
+    <div><dt>Runs on</dt><dd>One server, with a local AI model</dd></div>
+    <div><dt>Built with</dt><dd class="tech">Django REST Framework, PostgreSQL with pgvector, Celery, Redis, React, Ollama with qwen2.5</dd></div>
+  </dl>
+  <div class="wrap two">
+    <div><h3 class="d-s">The problem</h3><p>On construction projects, invoices and project records can quietly stop matching. Usually someone notices when it is already expensive.</p></div>
+    <div><h3 class="d-s">The approach</h3><p>What can be calculated is calculated. Whether a project is over budget is arithmetic, so rules decide it, not a model. The language model does the parts rules can’t: reading a supplier’s invoice, and answering questions about the company’s own documents.</p></div>
+  </div>
+  <figure class="wrap draw" aria-labelledby="draw-con">
+    <figcaption id="draw-con"><b class="d-s">How it is put together</b></figcaption>
+    <ol class="tiers">
+      <li><h4>In the browser</h4><div><p><b>Dashboard, projects, suppliers, invoices</b>A React application in English and Albanian</p><p><b>Risk Center and assistant</b>Warnings with reasons, answers with documents</p></div></li>
+      <li><h4>On the server</h4><div><p><b>REST interface</b>Sign-in, five roles, and one company’s data at a time</p><p><b>Risk rules</b>Run again whenever an invoice changes</p></div></li>
+      <li><h4>In the background</h4><div><p><b>Read</b>Text from PDF and Word files</p><p><b>Index</b>Passages searchable by meaning, not only by word</p></div></li>
+      <li><h4>Data and models</h4><div><p><b>PostgreSQL with pgvector</b>Records and passages in one database</p><p><b>Local language model</b>Reads invoices and writes answers on the same machine</p></div></li>
+    </ol>
+  </figure>
+  <div class="wrap rules">
+    <h3 class="d-s">The rules behind the warnings</h3>
+    <table class="tbl">
+      <thead><tr><th scope="col">What is compared</th><th scope="col">Medium risk</th><th scope="col">High risk</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Invoices against budget</th><td data-in="Medium risk">Any amount over budget</td><td data-in="High risk">More than 20% over</td></tr>
+        <tr><th scope="row">Today against the planned completion date</th><td data-in="Medium risk">Past the date</td><td data-in="High risk">More than 14 days past</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Each warning stores the figures it was based on and suggests a next step.</p>
+  </div>
+  <div class="wrap case-end">
+    <div class="does"><h3 class="d-s">What it does</h3>
+      <ul><li>Keeps projects, suppliers, invoices and documents together</li><li>Reads a supplier’s invoice and fills in the form as a draft</li><li>Flags budgets and deadlines, and explains each flag</li><li>Finds passages by meaning, in Albanian or English</li><li>Lists the documents behind every answer</li><li>Keeps each company’s records separate</li></ul>
+    </div>
+    <div><h3 class="d-s">A person decides</h3><p>Fields read from an invoice are only a draft until someone confirms them. A flag never changes a record by itself. It says what doesn’t add up and leaves the decision to the project manager.</p></div>
+    <div><h3 class="d-s">What it doesn’t do yet</h3><p>It is still being built. The assistant writes its answers in Albanian only, and we are still improving how well it answers.</p></div>
+  </div>
+</article>
+
+{{> end}}

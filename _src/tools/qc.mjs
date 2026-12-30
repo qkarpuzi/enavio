@@ -1,0 +1,21 @@
+// node qc.mjs <WxH,...> [touch]   scrolls every page to the end and checks it
+import { chromium } from 'playwright-core';
+const pages=['index','engineering','work','technology','about','assistant','contact','privacy','terms','legal','404'];
+const sizes=process.argv[2].split(',').map(s=>s.split('x').map(Number)), touch=process.argv[3]==='touch';
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
+const jobs=sizes.flatMap(([w,h])=>pages.map(p=>({p,w,h}))); let bad=0,done=0;
+async function run({p,w,h}){ const c=await b.newContext({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch,deviceScaleFactor:1}); const g=await c.newPage(); const log=[];
+ g.on('console',m=>['error','warning'].includes(m.type())&&log.push(m.type()+': '+m.text().slice(0,160))); g.on('pageerror',e=>log.push('PAGEERROR '+e.message)); g.on('requestfailed',r=>log.push('FAILED '+r.url())); g.on('response',r=>r.status()>=400&&log.push(r.status()+' '+r.url()));
+ await g.addInitScript(()=>{window.__cls=0;window.__sh=[];new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__cls+=e.value;if(e.value>.002)window.__sh.push(e.value.toFixed(3)+' '+(e.sources||[]).map(s=>s.node?.className||s.node?.nodeName).join('/'))}}).observe({type:'layout-shift',buffered:true})});
+ await g.goto(`http://localhost:4173/${p}.html`,{waitUntil:'load'}); await g.waitForTimeout(500);
+ const r=await g.evaluate(async()=>{ document.documentElement.style.scrollBehavior='auto'; const H=()=>document.documentElement.scrollHeight; const step=innerHeight*.8; for(let y=0;y<H();y+=step){ scrollTo(0,y); await new Promise(z=>setTimeout(z,70)); } scrollTo(0,H()); await new Promise(z=>setTimeout(z,350)); /* a window without drawing time never asks for the pictures it leaps past, so look at each one that is still missing, also inside sideways strips */ for(const i of document.images){ if(!i.getBoundingClientRect().width||i.complete) continue; const q=i.getBoundingClientRect(), t=Date.now(); if(q.left<innerWidth&&q.right>0) scrollTo(0,q.top+scrollY-innerHeight*.4); else i.scrollIntoView({block:'center'}); while(!i.complete&&Date.now()-t<5000) await new Promise(z=>setTimeout(z,30)); if(!i.complete) i.dataset.late='1'; } const W=document.documentElement.clientWidth, out=[];
+  if(document.documentElement.scrollWidth>W) out.push('OVERFLOW '+document.documentElement.scrollWidth);
+  const clipped=e=>{for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){if(getComputedStyle(a).overflowX!=='visible')return true}return false};
+  for(const e of document.querySelectorAll('main *, footer *')){ const q=e.getBoundingClientRect(); if(q.width&&(q.right>W+1||q.left<-1)&&!clipped(e)&&!e.closest('svg,[aria-hidden=true]')&&getComputedStyle(e).position!=='fixed'&&e.textContent.trim()&&!e.children.length) out.push('TEXT OUT '+e.tagName+'.'+e.className+' '+Math.round(q.left)+'..'+Math.round(q.right)); }
+  for(const i of document.images) if(i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width&&i.getAttribute('src')) out.push('BROKEN '+i.currentSrc);
+  for(const i of document.images) if(i.dataset.late&&!i.complete) out.push('NOT LOADED '+i.src.slice(-50));
+  let last=0; for(const h of document.querySelectorAll('h1,h2,h3,h4,h5')){ const n=+h.tagName[1]; if(n>last+1&&last) out.push('HEADING JUMP h'+last+'->h'+n+' '+h.textContent.slice(0,40)); last=n; }
+  /* text cut by its own box */ for(const e of document.querySelectorAll('main h1,main h2,main h3,main p,main a,main button,main dd,main li')){ const s=getComputedStyle(e); if(e.clientWidth&&e.scrollWidth>e.clientWidth+3&&s.overflowX==='hidden'&&s.position!=='absolute'&&!e.matches('.as-shot')) out.push('CUT '+e.tagName+'.'+e.className); }
+  if(window.__cls>.02) out.push('CLS '+window.__cls.toFixed(3)+' '+window.__sh.slice(0,3).join(' | ')); return out; });
+ const all=[...new Set([...log,...r])].filter(x=>!(p==='404'&&/404/.test(x))); done++; if(all.length){bad++; console.log(`${p} ${w}x${h}\n   `+all.slice(0,8).join('\n   '));} await c.close(); }
+await Promise.all(Array.from({length:4},async()=>{while(jobs.length) await run(jobs.shift())})); await b.close(); console.log(`${done} checks, ${bad} with findings`);

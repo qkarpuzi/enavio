@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--disable-gpu-vsync','--disable-frame-rate-limit','--enable-precise-memory-info']});
+const run=async(name,w,h,dpr,at,q='')=>{ const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr}); const p=await c.newPage();
+ p.on('pageerror',e=>console.log('PAGEERROR',e.message));
+ await p.goto('http://localhost:4173/_lab/stage.html?at='+at+q); await p.waitForFunction(()=>window.ready); await p.evaluate(a=>document.getElementById(a).scrollIntoView({block:'center'}),at); await p.waitForTimeout(700);
+ const r=await p.evaluate(async()=>{ const gl=core.renderer.getContext(); const ext=gl.getExtension('EXT_disjoint_timer_query_webgl2'); let n=0; const cpu=[]; const t0=performance.now();
+  const orig=core.renderer.render.bind(core.renderer); const gpu=[]; const qs=[]; core.renderer.render=(s,c)=>{const a=performance.now(); let q=null; if(ext&&qs.length<40){q=gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT,q);} orig(s,c); if(q){gl.endQuery(ext.TIME_ELAPSED_EXT); qs.push(q);} cpu.push(performance.now()-a); n++;};
+  await new Promise(r=>setTimeout(r,2500)); const t=performance.now()-t0; for(const q of qs){ if(gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE)) gpu.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);} cpu.sort((a,b)=>a-b); gpu.sort((a,b)=>a-b);
+  return {fps:Math.round(n/t*1000),cpuMed:+cpu[cpu.length>>1].toFixed(2),gpuMed:gpu.length?+gpu[gpu.length>>1].toFixed(2):null,px:core.canvas.width+'x'+core.canvas.height,boot:Math.round(window.boot)}; });
+ console.log(name,JSON.stringify(r)); await c.close(); };
+await run('hero 1920x1080@1',1920,1080,1,'hero'); await run('hero 1440x900@2',1440,900,2,'hero'); await run('hero 390x844@3 light',390,844,3,'hero'); await run('open 1920x1080@1',1920,1080,1,'open');
+await b.close();

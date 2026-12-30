@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /presentation/
+
+Sitemap: https://www.enavioai.com/sitemap.xml

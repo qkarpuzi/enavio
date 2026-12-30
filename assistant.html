@@ -1,533 +1,560 @@
 <!DOCTYPE html>
+<!-- Generated from _src/pages/assistant.html. Edit that file, then run: node _src/build.mjs -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Industrial AI Assistant — Enavio AI</title>
-<meta name="description" content="Enavio Industrial AI Assistant gives service and maintenance technicians short answers from your approved manuals and service reports, always with the source, and says so when the documents don't cover it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial AI Assistant for Service Teams | Enavio AI</title>
+<meta name="description" content="Short answers for service technicians from your company’s own approved manuals and reports, with the exact source passage. Now onboarding pilot partners.">
 <link rel="canonical" href="https://www.enavioai.com/assistant.html">
-
-<meta property="og:title" content="Enavio Industrial AI Assistant">
-<meta property="og:description" content="Answers from your own documents. With the source, every time.">
+<meta property="og:site_name" content="Enavio AI">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.enavioai.com/assets/assistant/og-assistant.jpg">
+<meta property="og:title" content="Industrial AI Assistant for Service Teams | Enavio AI">
+<meta property="og:description" content="Short answers for service technicians from your company’s own approved manuals and reports, with the exact source passage. Now onboarding pilot partners.">
+<meta property="og:url" content="https://www.enavioai.com/assistant.html">
+<meta property="og:image" content="https://www.enavioai.com/assets/og/assistant.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Enavio Ask screen showing a verified answer with its sources.">
+<meta property="og:image:alt" content="The Ask screen of the Enavio Industrial AI Assistant: a verified answer about a pump seal with its numbered sources.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.enavioai.com/assets/assistant/og-assistant.jpg">
-<meta property="og:url" content="https://www.enavioai.com/assistant.html">
-
+<meta name="twitter:image" content="https://www.enavioai.com/assets/og/assistant.jpg">
+<meta name="theme-color" content="#080A0D">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0a0b0d">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="assistant.css">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/assistant/02_ask_answer-1600.webp" imagesrcset="assets/assistant/02_ask_answer-800.webp 800w, assets/assistant/02_ask_answer-1600.webp 1600w" imagesizes="(max-width: 819px) 100vw, 88vw" type="image/webp">
+<link rel="stylesheet" href="/style.css?v=9f9895bc">
+<link rel="stylesheet" href="/assistant.css?v=d1647825">
+<noscript><style>.menu-btn,.panel-btn,.menu{display:none!important}.has-panel>a{padding-right:13px!important}.has-panel:hover .panel,.has-panel:focus-within .panel{opacity:1;visibility:visible;transform:none}.still-photo{opacity:1!important}[role=tablist]{display:none!important}[role=tabpanel][hidden]{display:block!important}[role=tabpanel]+[role=tabpanel]{margin-top:48px}@media(max-width:1019px){.has-panel .panel{display:none}.head{position:absolute}.head-in{flex-wrap:wrap;height:auto;padding-block:16px 0;row-gap:8px}.nav{display:block!important;order:3;width:100%;margin:0}.nav>ul{flex-wrap:wrap}.nav>ul>li>a,.has-panel>a{padding:8px 18px 8px 0!important}.ph,.hero{margin-top:60px}}</style></noscript>
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/script.js?v=fd05527e"></script>
+<script type="module" src="/assistant.js?v=be8366ec"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.enavioai.com/#organization",
+   "name": "Enavio AI",
+   "legalName": "Enavior AI SH.P.K.",
+   "url": "https://www.enavioai.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.enavioai.com/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "email": "info@enavioai.com",
+   "description": "Independent AI engineering company. Document intelligence, AI knowledge systems, intelligent analytics and AI integration.",
+   "founder": {
+    "@id": "https://www.enavioai.com/#founder"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lipjan",
+    "addressCountry": "XK"
+   },
+   "identifier": {
+    "@type": "PropertyValue",
+    "name": "NUI",
+    "value": "812460947"
+   },
+   "knowsAbout": [
+    "AI engineering",
+    "Document intelligence",
+    "Retrieval-augmented generation",
+    "Knowledge systems",
+    "AI integration",
+    "Intelligent automation"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.enavioai.com/#website",
+   "url": "https://www.enavioai.com/",
+   "name": "Enavio AI",
+   "publisher": {
+    "@id": "https://www.enavioai.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.enavioai.com/assistant.html#page",
+   "url": "https://www.enavioai.com/assistant.html",
+   "name": "Industrial AI Assistant for Service Teams | Enavio AI",
+   "description": "Short answers for service technicians from your company’s own approved manuals and reports, with the exact source passage. Now onboarding pilot partners.",
+   "isPartOf": {
+    "@id": "https://www.enavioai.com/#website"
+   },
+   "about": {
+    "@id": "https://www.enavioai.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.enavioai.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://www.enavioai.com/work.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Industrial AI Assistant",
+     "item": "https://www.enavioai.com/assistant.html"
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Enavio Industrial AI Assistant",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web browser",
+   "url": "https://www.enavioai.com/assistant.html",
+   "description": "Answers technicians’ questions from a company’s own approved documents, with the exact source passage.",
+   "publisher": {
+    "@id": "https://www.enavioai.com/#organization"
+   }
+  }
+ ]
+}
+</script>
+<script type="speculationrules">{ "prefetch": [{ "where": { "href_matches": "/*.html" }, "eagerness": "moderate" }] }</script>
 </head>
-<body class="as-page">
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<div class="bg-system" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-</div>
-
-<header class="navbar" id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="logo"><img src="assets/logo.png" alt="Enavio AI" width="119" height="26"></a>
-    <nav class="nav-links" id="nav-links" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="assistant.html">Products</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Work</a>
-      <a href="technology.html">Technology</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+<body class="inner page-as">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head" data-head>
+  <div class="head-in">
+    <a class="brand" href="index.html" aria-label="Enavio AI, home"><svg class="wordmark" viewBox="0 0 798 175" width="110" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.1 2.5L176.9 2.5L159.5 41L4.1 41ZM27.8 69.7L143.2 69.7L116.7 108.2L2.6 108.2ZM2.3 131.8L177.2 131.8L177.2 172.2L2.3 172.2ZM285.8 53.9Q299.2 53.9 309.8 59.5Q320.4 65 326.3 75.9Q332.3 86.7 332.3 102.1L332.3 102.1L332.3 168.7L309.1 168.7L309.1 105.6Q309.1 90.4 301.5 82.3Q293.9 74.2 280.7 74.2L280.7 74.2Q267.6 74.2 259.9 82.3Q252.1 90.4 252.1 105.6L252.1 105.6L252.1 168.7L228.7 168.7L228.7 55.8L252.1 55.8L252.1 68.7Q257.9 61.7 266.8 57.8Q275.8 53.9 285.8 53.9L285.8 53.9ZM354.9 111.6Q354.9 94.6 362 81.4Q369.1 68.3 381.3 61Q393.6 53.7 408.4 53.7L408.4 53.7Q421.7 53.7 431.7 59Q441.7 64.2 447.6 72L447.6 72L447.6 55.6L471.3 55.6L471.3 168.7L447.6 168.7L447.6 151.8Q441.7 159.8 431.4 165.2Q421.1 170.5 408 170.5L408 170.5Q393.4 170.5 381.2 163Q369.1 155.5 362 142.1Q354.9 128.6 354.9 111.6L354.9 111.6ZM447.6 112Q447.6 100.3 442.8 91.7Q438 83.1 430.2 78.6Q422.4 74.1 413.3 74.1L413.3 74.1Q404.3 74.1 396.5 78.5Q388.6 82.9 383.8 91.4Q379 99.9 379 111.6L379 111.6Q379 123.3 383.8 132.1Q388.6 141 396.6 145.6Q404.5 150.2 413.3 150.2L413.3 150.2Q422.4 150.2 430.2 145.7Q438 141.2 442.8 132.4Q447.6 123.7 447.6 112L447.6 112ZM521.3 55.7L553.2 147.8L585.1 55.7L609.8 55.7L566.9 168.7L539.1 168.7L496.3 55.7L521.3 55.7ZM640.7 40.7Q634.4 40.7 630.1 36.4Q625.7 32.1 625.7 25.7L625.7 25.7Q625.7 19.4 630.1 15.1Q634.4 10.7 640.7 10.7L640.7 10.7Q646.9 10.7 651.2 15.1Q655.5 19.4 655.5 25.7L655.5 25.7Q655.5 32.1 651.2 36.4Q646.9 40.7 640.7 40.7L640.7 40.7ZM628.8 55.7L652.2 55.7L652.2 168.7L628.8 168.7L628.8 55.7ZM737 170.5Q720.9 170.5 708 163.2Q695.1 155.9 687.7 142.7Q680.3 129.5 680.3 112L680.3 112Q680.3 94.8 687.9 81.4Q695.5 68.1 708.6 60.9Q721.8 53.7 738 53.7L738 53.7Q754.2 53.7 767.4 60.9Q780.5 68.1 788.1 81.4Q795.7 94.8 795.7 112L795.7 112Q795.7 129.3 787.9 142.6Q780.1 155.9 766.7 163.2Q753.2 170.5 737 170.5L737 170.5ZM737 150.2Q746 150.2 753.9 145.9Q761.8 141.6 766.8 132.9Q771.7 124.3 771.7 112L771.7 112Q771.7 99.7 767 91.2Q762.2 82.7 754.4 78.4Q746.6 74.1 737.6 74.1L737.6 74.1Q728.5 74.1 720.8 78.4Q713.1 82.7 708.6 91.2Q704.1 99.7 704.1 112L704.1 112Q704.1 130.3 713.4 140.2Q722.8 150.2 737 150.2L737 150.2Z"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="engineering.html">Engineering</a></li>
+        <li class="has-panel" data-panel>
+          <a href="work.html" data-section="here">Work</a><button type="button" class="panel-btn" aria-expanded="false" aria-controls="work-panel"><span class="sr">Products and projects</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="panel" id="work-panel">
+            <a href="assistant.html" aria-current="page"><strong>Industrial AI Assistant</strong><span>Our product. Answers from approved documents, with the source.</span></a>
+            <a href="work.html#document-ai"><strong>Document AI System</strong><span>Reads, classifies and files office documents.</span></a>
+            <a href="work.html#constructai"><strong>ConstructAI</strong><span>Risk visibility for construction projects. In development.</span></a>
+          </div>
+        </li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
     </nav>
-    <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry" class="btn btn-primary magnetic nav-cta">Start a Project →</a>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="btn btn-s head-cta" href="contact.html"><span>Contact</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Menu</span><i></i><i></i><i></i></button>
   </div>
 </header>
-
-<main id="main">
-
-  <section class="page-hero as-hero" id="overview">
-    <div class="container">
-      <div class="as-hero-copy">
-        <div class="as-lockup reveal">
-          <span class="as-lockup-mark" aria-hidden="true"><img src="assets/logo-mark.svg" width="26" height="25" alt=""></span>
-          <span class="as-lockup-name">Enavio Industrial AI Assistant</span>
-          <span class="status">Onboarding pilot partners</span>
-        </div>
-        <h1 class="reveal">Answers from your own documents. With the source, every time.</h1>
-        <p class="page-lede reveal">Enavio gives your technicians short answers from your approved manuals and service reports, and says so when the documents don't cover it.</p>
-        <div class="hero-actions reveal">
-          <a href="#pilot" class="btn btn-primary magnetic">Become a pilot partner →</a>
-          <a href="#how-it-works" class="btn btn-ghost magnetic">See how it works ↓</a>
-        </div>
-        <ul class="as-facts reveal" aria-label="Key facts">
-          <li>Answers only from your approved documents</li>
-          <li>The exact source passage on every answer</li>
-          <li>Runs on a local AI model</li>
-        </ul>
-      </div>
-      <div class="as-hero-media reveal">
-        <figure class="as-fig">
-            <div class="as-frame"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/02_ask_answer-1600.webp" aria-label="Enlarge screenshot: the Ask screen with a verified answer and its sources">
-                <img src="assets/assistant/02_ask_answer-1600.webp" srcset="assets/assistant/02_ask_answer-800.webp 800w, assets/assistant/02_ask_answer-1600.webp 1600w" sizes="(min-width: 1280px) 1088px, calc(100vw - 48px)" width="1600" height="967" fetchpriority="high" decoding="async" alt="The Ask screen. A technician asked how often to replace the mechanical seal on the PM-200 pump and what torque the gland bolts need. A verified answer, checked by a named manager on a given date, says every 3000 operating hours and 18 Nm in a cross pattern. A warning notes that one source is from a replaced edition, and four numbered sources list the exact passages.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>The Ask screen with a verified answer.</strong> Example with sample documents.</figcaption>
-          </figure>
-      </div>
-    </div>
-  </section>
-
-  <nav class="as-subnav" aria-label="On this page">
-    <div class="container">
-      <a href="#how-it-works">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#security">Security</a>
-      <a href="#who">Who it is for</a>
-      <a href="#pilot" class="as-subnav-cta">Pilot programme →</a>
-    </div>
-  </nav>
-
-  <section aria-labelledby="as-problem">
-    <div class="container">
-      <div class="as-head reveal">
-        <span class="as-eyebrow">The problem</span>
-        <h2 id="as-problem">The answer is in the documents. Finding it takes too long.</h2>
-        <p>Technicians lose time looking for one value or one step in information that is spread across manuals, service reports and old editions.</p>
-      </div>
-      <div class="as-grid-3 reveal">
-        <article class="as-card"><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg></span>
-          <h3>Spread across many places</h3>
-          <p>Manuals, service reports and checklists sit in different folders, drives and binders. Each search starts from zero.</p></article>
-        <article class="as-card"><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v4M12 18h.01"/></svg></span>
-          <h3>Old editions look like new ones</h3>
-          <p>A replaced procedure often looks just like the current one. Using the wrong edition means using the wrong interval or value.</p></article>
-        <article class="as-card"><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>
-          <h3>Long documents, short questions</h3>
-          <p>At the machine, a technician needs one clear interval, torque or step, not a long PDF to scroll through.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="how-it-works" aria-labelledby="as-how">
-    <div class="container">
-      <div class="as-head reveal">
-        <span class="as-eyebrow">How it works</span>
-        <h2 id="as-how">Three steps from document to answer</h2>
-        <p>The company decides what Enavio may use. Technicians ask. Every answer points back to the page it came from.</p>
-      </div>
-      <ol class="as-flow reveal">
-        <li class="as-flow-step">
-          <div class="as-flow-node"><span class="as-flow-num">01</span><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span></div>
-          <h3>Upload your documents</h3>
-          <p>Add your approved manuals, service reports and checklists as Word, PDF, text or Markdown files. Set the type, machine, date and who may see each one.</p>
-          <span class="as-flow-who">Done by an owner, admin or manager</span>
-        </li>
-        <li class="as-flow-step">
-          <div class="as-flow-node"><span class="as-flow-num">02</span><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span></div>
-          <h3>Ask in plain words</h3>
-          <p>Technicians type the question the way they would say it. Typos and short words are fine: <span class="as-quote">“how ofen bearrings PM 200”</span> still works.</p>
-          <span class="as-flow-who">Done by any technician</span>
-        </li>
-        <li class="as-flow-step">
-          <div class="as-flow-node"><span class="as-flow-num">03</span><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></span></div>
-          <h3>Get a sourced answer</h3>
-          <p>A short answer written only from your documents, with the exact passage it came from. If the documents do not cover it, Enavio says so.</p>
-          <span class="as-flow-who">Checked against its sources before it is shown</span>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section aria-labelledby="as-rules">
-    <div class="container">
-      <div class="as-head reveal">
-        <span class="as-eyebrow">Three rules</span>
-        <h2 id="as-rules">Built around three simple rules</h2>
-        <p>Enavio is not a general chatbot. It is an assistant for your company's own approved knowledge.</p>
-      </div>
-      <div class="as-grid-3 reveal">
-        <article class="as-card"><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 1 6 18h13"/></svg></span>
-          <h3>Only your documents</h3>
-          <p>Answers are written only from the manuals, reports and checklists your company has approved. Nothing from the open internet.</p></article>
-        <article class="as-card"><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-          <h3>Always with sources</h3>
-          <p>Every answer lists its sources with the exact passage, so anyone can check where it came from in a few seconds.</p></article>
-        <article class="as-card"><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg></span>
-          <h3>Honest when unsure</h3>
-          <p>If the documents do not say, the answer is <span class="as-quote">“The approved documents do not say.”</span> No guessing, no filling gaps.</p></article>
-      </div>
-      <div class="as-band reveal">
-        <span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-        <p>It never makes repair decisions. <span>The person decides.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" aria-labelledby="as-features">
-    <div class="container">
-      <div class="as-head reveal">
-        <span class="as-eyebrow">Features</span>
-        <h2 id="as-features">One product, from question to verified knowledge</h2>
-        <p>Everything below is part of the product today. The screenshots use fictional sample data.</p>
-      </div>
-
-      <div class="as-overview reveal">
-        <a class="as-overview-col" href="#chapter-answers">
-          <span class="as-chapter-num">01</span>
-          <strong>Answers</strong>
-          <ul><li>Answers from approved documents</li><li>Exact source passages</li><li>Honest “not found”</li><li>Replaced-edition warnings</li></ul>
-        </a>
-        <a class="as-overview-col" href="#chapter-team">
-          <span class="as-chapter-num">02</span>
-          <strong>Team knowledge</strong>
-          <ul><li>Verified answers</li><li>Shared team notebook</li><li>Question history</li><li>Needs attention and review</li></ul>
-        </a>
-        <a class="as-overview-col" href="#chapter-control">
-          <span class="as-chapter-num">03</span>
-          <strong>Documents and access</strong>
-          <ul><li>Document library and upload</li><li>Roles and document permissions</li><li>Company separation</li><li>Activity log and local AI model</li></ul>
-        </a>
-      </div>
-
-      <div class="as-chapter" id="chapter-answers">
-        <div class="as-chapter-head reveal"><span class="as-chapter-num">01</span><h3>Answers</h3></div>
-
-        <div class="as-feature reveal">
-          <div class="as-copy">
-            <h4>Sourced answers</h4>
-            <p>Each answer is short and lists the documents and passages it was written from.</p>
-            <ul class="as-checks"><li>Every source shows the exact passage</li><li>A warning when a source is a replaced, older edition</li><li>Every answer is checked against its sources before it is shown</li></ul>
-          </div>
-          <div class="as-media">
-            <figure class="as-fig">
-            <div class="as-frame"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/02_ask_sources-1600.webp" aria-label="Enlarge screenshot: a sourced answer">
-                <img src="assets/assistant/02_ask_sources-800.webp" srcset="assets/assistant/02_ask_sources-800.webp 800w, assets/assistant/02_ask_sources-1600.webp 1600w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, calc(100vw - 48px)" width="1600" height="759" loading="lazy" decoding="async" alt="An answer about the PM-200 mechanical seal with a replaced-edition warning and four numbered sources. Each source shows the document title, the passage number and a quote, and one is marked Replaced. Below are the Helpful, Not helpful and Share with team buttons.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Answer with sources and a replaced-edition warning.</strong> Example with sample documents.</figcaption>
-          </figure>
-          </div>
-        </div>
-
-        <div class="as-feature as-feature--wide reveal">
-          <div class="as-copy">
-            <div>
-              <h4>Typos tolerated, honest “not found”</h4>
-              <p>Questions do not have to be perfect. And when your documents do not contain the answer, Enavio does not invent one.</p>
-            </div>
-            <ul class="as-checks"><li>Typos and short words are understood</li><li>Clear reply: “The approved documents do not say.”</li><li>The closest passages are still shown, so the person can look further</li></ul>
-          </div>
-          <div class="as-media">
-            <div class="as-pair"><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/03_ask_typo-1600.webp" aria-label="Enlarge screenshot: a question with typos">
-                <img src="assets/assistant/03_ask_typo-800.webp" srcset="assets/assistant/03_ask_typo-800.webp 800w, assets/assistant/03_ask_typo-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="A question typed with spelling mistakes about how often to grease the PM-200 bearings. The answer still says every 500 operating hours, with its source.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>A question with typos.</strong> Example with sample documents.</figcaption>
-          </figure><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/04_ask_not_found-1600.webp" aria-label="Enlarge screenshot: an honest not found answer">
-                <img src="assets/assistant/04_ask_not_found-800.webp" srcset="assets/assistant/04_ask_not_found-800.webp 800w, assets/assistant/04_ask_not_found-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="A question about the weather. The answer reads: The approved documents do not say. The closest passages are listed below.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Honest “not found”.</strong> Example with sample documents.</figcaption>
-          </figure></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="as-chapter" id="chapter-team">
-        <div class="as-chapter-head reveal"><span class="as-chapter-num">02</span><h3>Team knowledge</h3></div>
-
-        <div class="as-feature as-feature--wide reveal">
-          <div class="as-copy">
-            <div>
-              <h4>Verified answers and a team notebook</h4>
-              <p>Good answers become shared knowledge. A manager can verify an answer, and everyone sees who checked it and when.</p>
-            </div>
-            <ul class="as-checks"><li>My history of each person's own questions</li><li>A shared Team notebook of verified answers</li><li>A Needs attention list of unhelpful or unanswered questions</li><li>A Review screen to mark an answer as verified</li></ul>
-          </div>
-          <div class="as-media">
-            <div class="as-pair"><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/06_notebook-1600.webp" aria-label="Enlarge screenshot: the team notebook">
-                <img src="assets/assistant/06_notebook-800.webp" srcset="assets/assistant/06_notebook-800.webp 800w, assets/assistant/06_notebook-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="The Team notebook: answers shared within one company, three of them marked as verified.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Team notebook.</strong> Example with sample documents.</figcaption>
-          </figure><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/05_history-1600.webp" aria-label="Enlarge screenshot: my history">
-                <img src="assets/assistant/05_history-800.webp" srcset="assets/assistant/05_history-800.webp 800w, assets/assistant/05_history-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="My history: one technician’s own questions, with Useful and Not helpful ratings and Verified and Shared badges.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>My history.</strong> Example with sample documents.</figcaption>
-          </figure></div>
-            <div class="as-pair"><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/07_attention-1600.webp" aria-label="Enlarge screenshot: the needs attention list">
-                <img src="assets/assistant/07_attention-800.webp" srcset="assets/assistant/07_attention-800.webp 800w, assets/assistant/07_attention-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="The Needs attention list: one question rated Not helpful and the questions the documents did not answer.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Needs attention.</strong> Example with sample documents.</figcaption>
-          </figure><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/08_review-1600.webp" aria-label="Enlarge screenshot: the review screen">
-                <img src="assets/assistant/08_review-800.webp" srcset="assets/assistant/08_review-800.webp 800w, assets/assistant/08_review-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="The Review screen for one company question, with a Mark as verified button.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Review and verify.</strong> Example with sample documents.</figcaption>
-          </figure></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="as-chapter" id="chapter-control">
-        <div class="as-chapter-head reveal"><span class="as-chapter-num">03</span><h3>Documents and access</h3></div>
-
-        <div class="as-feature reveal">
-          <div class="as-copy">
-            <h4>Documents and upload</h4>
-            <p>One library for the approved documents, with the details that matter in service work.</p>
-            <ul class="as-checks"><li>Type, machine, date and visibility for every document</li><li>Upload Word, PDF, text and Markdown files</li><li>Mark when a new document replaces an older edition</li><li>Open a document to see its passages page by page</li></ul>
-          </div>
-          <div class="as-media">
-            <figure class="as-fig">
-            <div class="as-frame"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/09_documents-1600.webp" aria-label="Enlarge screenshot: the documents library">
-                <img src="assets/assistant/09_documents-800.webp" srcset="assets/assistant/09_documents-800.webp 800w, assets/assistant/09_documents-1600.webp 1600w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, calc(100vw - 48px)" width="1600" height="800" loading="lazy" decoding="async" alt="The Documents library: a table of service reports, manuals and checklists with columns for type, machine, date and visibility.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Documents library.</strong> Example with sample documents.</figcaption>
-          </figure>
-            <div class="as-pair"><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/10_document_detail-1600.webp" aria-label="Enlarge screenshot: a document detail page">
-                <img src="assets/assistant/10_document_detail-800.webp" srcset="assets/assistant/10_document_detail-800.webp 800w, assets/assistant/10_document_detail-1600.webp 1600w" sizes="(min-width: 1280px) 300px, (min-width: 1024px) 26vw, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="The detail page of a cooling unit manual in PDF format, with its passages listed by page.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Document detail.</strong> Example with sample documents.</figcaption>
-          </figure><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/11_upload-1600.webp" aria-label="Enlarge screenshot: the upload form">
-                <img src="assets/assistant/11_upload-800.webp" srcset="assets/assistant/11_upload-800.webp 800w, assets/assistant/11_upload-1600.webp 1600w" sizes="(min-width: 1280px) 300px, (min-width: 1024px) 26vw, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="833" loading="lazy" decoding="async" alt="The Upload document form with fields for title, type, machine, date, language, visibility and named people.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Upload a document.</strong> Example with sample documents.</figcaption>
-          </figure></div>
-          </div>
-        </div>
-
-        <div class="as-feature as-feature--wide reveal">
-          <div class="as-copy">
-            <div>
-              <h4>Roles and permissions</h4>
-              <p>Decide who can do what, and who can see which document.</p>
-            </div>
-            <ul class="as-checks"><li>Four roles: owner, admin, manager and worker</li><li>Per-document permissions: all staff or named people</li><li>Company settings for how answers are shared</li></ul>
-          </div>
-          <div class="as-media">
-            <div class="as-pair"><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/12_users-1600.webp" aria-label="Enlarge screenshot: the users page">
-                <img src="assets/assistant/12_users-800.webp" srcset="assets/assistant/12_users-800.webp 800w, assets/assistant/12_users-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="The Users page: the people in one company with their roles, and an Add user form.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Users and roles.</strong> Example with sample documents.</figcaption>
-          </figure><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/13_settings-1600.webp" aria-label="Enlarge screenshot: the settings page">
-                <img src="assets/assistant/13_settings-800.webp" srcset="assets/assistant/13_settings-800.webp 800w, assets/assistant/13_settings-1600.webp 1600w" sizes="(min-width: 1280px) 540px, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="The Settings page with three privacy levels for sharing answers, with Team notebook selected.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Sharing settings.</strong> Example with sample documents.</figcaption>
-          </figure></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="as-security" id="security" aria-labelledby="as-security">
-    <div class="container">
-      <div class="as-head reveal">
-        <span class="as-eyebrow">Security and trust</span>
-        <h2 id="as-security">Your documents stay yours</h2>
-        <p>Each company works in its own space, and every answer is limited to what that person is allowed to see.</p>
-      </div>
-
-      <div class="as-sec-layout">
-        <ul class="as-controls reveal">
-          <li><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></span><div><h3>Company separation</h3><p>One company can never see another company's documents, questions or answers.</p></div></li>
-          <li><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Permissions before any search</h3><p>Document permissions are applied before the search starts. A document a person may not see is never used for their answer.</p></div></li>
-          <li><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Checked against its sources</h3><p>Every answer is checked against the passages it cites before it is shown to the person who asked.</p></div></li>
-          <li><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><h3>Local AI model</h3><p>Enavio runs on a local AI model, so your company documents do not have to leave your company's machine.</p></div></li>
-          <li><span class="as-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><div><h3>Activity log</h3><p>A read-only log of logins and actions, so owners and admins can see who did what and when.</p></div></li>
-        </ul>
-        <div class="as-media reveal">
-          <figure class="as-fig">
-            <div class="as-frame"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/16_separation_ask-1600.webp" aria-label="Enlarge screenshot: company separation when asking">
-                <img src="assets/assistant/16_separation_ask-800.webp" srcset="assets/assistant/16_separation_ask-800.webp 800w, assets/assistant/16_separation_ask-1600.webp 1600w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="A worker at a second company asks the first company's seal question and gets: The approved documents do not say. The closest passages come only from the worker's own company.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Company separation: another company’s question gets “not found”.</strong> Example with sample documents.</figcaption>
-          </figure>
-          <div class="as-pair"><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/15_separation-1600.webp" aria-label="Enlarge screenshot: company separation in the documents library">
-                <img src="assets/assistant/15_separation-800.webp" srcset="assets/assistant/15_separation-800.webp 800w, assets/assistant/15_separation-1600.webp 1600w" sizes="(min-width: 1280px) 300px, (min-width: 1024px) 26vw, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="1000" loading="lazy" decoding="async" alt="The same worker sees only their own company's three documents and nothing from the first company.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Only the company's own documents.</strong> Example with sample documents.</figcaption>
-          </figure><figure class="as-fig">
-            <div class="as-frame as-frame--crop"><div class="as-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <button type="button" class="as-shot" data-full="assets/assistant/14_activity-1600.webp" aria-label="Enlarge screenshot: the activity log">
-                <img src="assets/assistant/14_activity-800.webp" srcset="assets/assistant/14_activity-800.webp 800w, assets/assistant/14_activity-1600.webp 1600w" sizes="(min-width: 1280px) 300px, (min-width: 1024px) 26vw, (min-width: 600px) 45vw, calc(100vw - 48px)" width="1600" height="722" loading="lazy" decoding="async" alt="The Activity log: a read-only table with date and time, user, action and details for each entry.">
-                <span class="as-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Enlarge</span>
-              </button>
-            </div>
-            <figcaption><strong>Activity log.</strong> Example with sample documents.</figcaption>
-          </figure></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="who" aria-labelledby="as-who">
-    <div class="container as-who">
-      <div class="as-head reveal">
-        <span class="as-eyebrow">Who it is for</span>
-        <h2 id="as-who">Made for service and maintenance companies</h2>
-        <p>For teams whose technicians work from manuals, service reports and checklists every day.</p>
-      </div>
-      <ul class="as-chips reveal" aria-label="Industries">
-        <li>Pumps and hydraulics</li><li>Compressors</li><li>HVAC and refrigeration</li><li>Marine</li><li>Energy</li><li>Facility technology</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="as-pilot" id="pilot" aria-labelledby="as-pilot">
-    <div class="container">
-      <div class="as-pilot-panel reveal">
-        <div class="as-pilot-copy">
-          <span class="as-eyebrow">Pilot programme</span>
-          <h2 id="as-pilot">We are onboarding pilot partners</h2>
-          <p>Try Enavio on a small set of your own documents. Start with a few of your manuals and service reports, and a few of your technicians asking real questions from their work.</p>
-          <ol class="as-pilot-steps">
-            <li><span class="n" aria-hidden="true">1</span><div><h3>Pick a small set of documents</h3><p>A handful of approved manuals, service reports and checklists for the machines you work on most.</p></div></li>
-            <li><span class="n" aria-hidden="true">2</span><div><h3>Let a few technicians ask</h3><p>They ask the questions they really have on the job, in their own words.</p></div></li>
-            <li><span class="n" aria-hidden="true">3</span><div><h3>Look at the results together</h3><p>Every answer shows its sources, so you can see what was answered, what was not, and why.</p></div></li>
-          </ol>
-        </div>
-        <aside class="as-pilot-cta" aria-label="Request a pilot">
-          <h3>Request a pilot</h3>
-          <p>Send us a short email. It helps to mention your industry, the machines or equipment involved, and how many technicians would take part.</p>
-          <a href="mailto:info@enavioai.com?subject=Pilot%20request%3A%20Enavio%20Industrial%20AI%20Assistant" class="btn btn-primary magnetic as-pilot-btn">Request a pilot →</a>
-          <p class="as-pilot-alt">or write to <a href="mailto:info@enavioai.com?subject=Pilot%20request%3A%20Enavio%20Industrial%20AI%20Assistant">info@enavioai.com</a></p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section id="assistant-contact" aria-labelledby="as-contact">
-    <div class="container">
-      <div class="as-head reveal">
-        <span class="as-eyebrow">Contact</span>
-        <h2 id="as-contact">Talk to us</h2>
-        <p>Questions about Enavio or a pilot? Send us an email and we will reply.</p>
-      </div>
-      <div class="as-contact reveal">
-        <article class="as-card"><h3>Qefser Karpuzi</h3><p>Founder &amp; CEO · AI Engineer</p></article>
-        <article class="as-card"><dl>
-          <dt>Email</dt><dd><a href="mailto:info@enavioai.com?subject=Enquiry%3A%20Enavio%20Industrial%20AI%20Assistant">info@enavioai.com</a></dd>
-          <dt>Website</dt><dd><a href="https://www.enavioai.com/">enavioai.com</a></dd>
-        </dl></article>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a href="index.html" class="logo logo--footer"><img src="assets/logo.png" alt="Enavio AI" width="109" height="24" loading="lazy"></a>
-      <p>AI Systems Grounded in Real Data.</p>
-      <p class="founder-credit">Qefser Karpuzi — Founder &amp; CEO</p>
-    </div>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="assistant.html">Products</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Work</a>
-      <a href="technology.html">Technology</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <div class="footer-contact">
-      <a href="https://www.linkedin.com/in/qefser-karpuzi-9437a7327/" target="_blank" rel="noopener">LinkedIn</a>
+<div class="menu" id="menu" data-menu inert>
+  <nav aria-label="Menu">
+    <ul class="menu-main">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="engineering.html">Engineering</a></li>
+      <li><a href="work.html" data-section="here">Work</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="menu-more">
+      <a href="assistant.html" aria-current="page"><strong>Industrial AI Assistant</strong><span>Our product, onboarding pilot partners</span></a>
       <a href="mailto:info@enavioai.com">info@enavioai.com</a>
     </div>
-  </div>
-  <div class="container footer-company">
-    <p>Enavio AI is a trading name of Enavior AI SH.P.K. | NUI 812460947 | Lipjan, Kosovo | <a href="mailto:info@enavioai.com">info@enavioai.com</a></p>
-  </div>
-  <div class="container footer-bottom">
-    <span>© 2026 Enavio AI. All rights reserved.</span>
-    <nav class="footer-legal" aria-label="Legal">
-      <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="legal.html">Legal</a>
-    </nav>
-  </div>
-</footer>
-
-<dialog class="as-lightbox" id="as-lightbox" aria-label="Enlarged screenshot">
-  <div class="as-lightbox-inner">
-    <div class="as-lightbox-bar">
-      <span class="as-lightbox-count" aria-live="polite"></span>
-      <div class="as-lightbox-actions">
-        <button type="button" class="as-lightbox-btn as-lightbox-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" class="as-lightbox-btn as-lightbox-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        <button type="button" class="as-lightbox-btn as-lightbox-close" aria-label="Close enlarged screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </nav>
+</div>
+<main id="main">
+<section class="ph as-hero" id="overview" aria-labelledby="page-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li aria-current="page">Industrial AI Assistant</li></ol></nav>
+    <h1 class="d-h" id="page-title"><span>Answers from your own documents.</span> <span>With the source, every time.</span></h1>
+    <div class="as-intro">
+      <p class="lead">The Enavio Industrial AI Assistant gives your technicians short answers from your approved manuals and service reports, and says so when the documents don’t cover it.</p>
+      <div>
+        <p class="status"><i></i>Onboarding pilot partners</p>
+        <p class="actions"><a class="btn" href="contact.html?topic=pilot"><span>Become a pilot partner</span><svg class="bars" viewBox="0 0 26 25.24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.26 0h25.7l-2.59 5.73H.26z"/><path d="M3.79 10h17.16l-3.94 5.73H.04z"/><path d="M0 19.24h26v6H0z"/></svg></a><a class="link" href="#how-it-works">See how it works</a></p>
       </div>
     </div>
-    <div class="as-lightbox-scroll"><img alt=""></div>
-    <p class="as-lightbox-caption"></p>
   </div>
+  <figure class="as-lead">
+    <button type="button" class="as-shot" data-full="assets/assistant/02_ask_answer-1600.webp"><img src="assets/assistant/02_ask_answer-1600.webp" srcset="assets/assistant/02_ask_answer-800.webp 800w, assets/assistant/02_ask_answer-1600.webp 1600w" sizes="(max-width: 819px) 100vw, 88vw" width="1600" height="967" fetchpriority="high" decoding="async" alt="The Ask screen. A technician asked how often to replace the mechanical seal on the PM-200 pump and what torque the gland bolts need. A verified answer, checked by a named manager on a given date, says every 3000 operating hours and 18 Nm in a cross pattern. A warning notes that one source is from a replaced edition, and four numbered sources list the exact passages."></button>
+    <figcaption>The Ask screen with a verified answer. Fictional company and documents.</figcaption>
+  </figure>
+  <ul class="wrap as-facts">
+    <li>Answers only from your approved documents</li>
+    <li>The exact source passage on every answer</li>
+    <li>Runs on a local AI model</li>
+  </ul>
+</section>
+
+<nav class="as-nav" aria-label="On this page" data-spy>
+  <ul class="wrap">
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#deployment">Deployment</a></li>
+    <li><a href="#who">Who it is for</a></li>
+    <li><a href="#pilot">Pilot programme</a></li>
+  </ul>
+</nav>
+
+<section class="as-problem wrap" aria-labelledby="problem-title">
+  <div class="as-problem-in">
+    <div>
+      <h2 class="d-l" id="problem-title">The answer is in the documents. Finding it takes too long.</h2>
+      <p class="lead">Technicians lose time looking for one value or one step in information that is spread across manuals, service reports and old editions.</p>
+    </div>
+    <figure class="editions">
+      <div class="editions-in" role="img" aria-label="Two editions of the same seal replacement procedure. The 2023 edition says every 4000 operating hours, seal kit SK-11 and 22 Nm, and has been replaced. The 2025 edition says every 3000 operating hours, seal kit SK-12 and 18 Nm.">
+        <div class="paper sheet sheet-old"><div class="paper-in">
+          <p class="paper-title">SEAL REPLACEMENT PROCEDURE<br>2023 EDITION</p>
+          <p>Valid for <span class="nb">PM-200</span> pumps, including Pump <span class="nb">P-204</span>.<br>Document date: 2 May 2023</p>
+          <p><b>Interval</b><br>Replace the mechanical seal of the <span class="nb">PM-200</span> every <em>4000 operating hours</em>.</p>
+          <p><b>Parts</b><br>Use seal kit <em>SK-11</em> for the <span class="nb">PM-200</span> seal replacement.</p>
+          <p><b>Procedure</b><br>3. Remove the coupling guard and the seal gland cover.<br>4. Fit the new mechanical seal and wet the O-rings.<br>5. Tighten the seal gland bolts to a torque of <em>22 Nm</em>.</p>
+        </div></div>
+        <div class="paper sheet"><div class="paper-in">
+          <p class="paper-title">SEAL REPLACEMENT PROCEDURE<br>2025 EDITION</p>
+          <p>Valid for <span class="nb">PM-200</span> pumps, including Pump <span class="nb">P-204</span>.<br>Document date: 15 April 2025</p>
+          <p><b>Interval</b><br>Replace the mechanical seal of the <span class="nb">PM-200</span> every <em>3000 operating hours</em>.</p>
+          <p><b>Parts</b><br>Use seal kit <em>SK-12</em> for the <span class="nb">PM-200</span> seal replacement.</p>
+          <p><b>Procedure</b><br>3. Remove the coupling guard and the seal gland cover.<br>4. Fit the new mechanical seal and wet the O-rings.<br>5. Tighten the seal gland bolts to a torque of <em>18 Nm</em>.</p>
+        </div></div>
+      </div>
+      <figcaption>Same pump, same procedure, three different values. Only one sheet is current. From our fictional demo library.</figcaption>
+    </figure>
+  </div>
+  <div class="as-three">
+    <div><h3 class="d-s">Spread across many places</h3><p>Manuals, service reports and checklists sit in different folders, drives and binders. Each search starts from zero.</p></div>
+    <div><h3 class="d-s">Old editions look like new ones</h3><p>A replaced procedure often looks just like the current one. Using the wrong edition means using the wrong interval or value.</p></div>
+    <div><h3 class="d-s">Long documents, short questions</h3><p>At the machine, a technician needs one clear interval, torque or step, not a long PDF to scroll through.</p></div>
+  </div>
+</section>
+
+<section class="as-how" id="how-it-works" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="how-title">Three steps from document to answer.</h2>
+      <p class="lead">The company decides what Enavio may use. Technicians ask. Every answer points back to the passage it came from.</p>
+    </div>
+    <ol class="process-list as-steps">
+      <li><h3 class="d-s">Upload your documents</h3><p>Add your approved manuals, service reports and checklists as Word, PDF, text or Markdown files. Set the type, machine, date and who may see each one.</p><p class="note">Done by an owner, admin or manager</p></li>
+      <li><h3 class="d-s">Ask in plain words</h3><p>Technicians type the question the way they would say it. Typos and short words are fine: “how ofen bearrings PM 200” still works.</p><p class="note">Done by any technician</p></li>
+      <li><h3 class="d-s">Get a sourced answer</h3><p>A short answer written only from your documents, with the exact passage it came from. If the documents don’t cover it, Enavio says so.</p><p class="note">Checked against its sources before it is shown</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="inside" id="inside" aria-labelledby="inside-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="inside-title">Inside one answer.</h2>
+      <p class="lead">One question, followed through the system. The company and its 15 documents are fictional. The steps are the real ones.</p>
+    </div>
+    <div class="inside-in s1 s2 s3 s4 s5 s6" data-inside data-step="6">
+      <div class="stagebox" aria-hidden="true">
+        <p class="stage-q"><span>Johan Berg, technician, asks</span>How often do I replace the mechanical seal on the PM-200, and what torque do the gland bolts need?</p>
+        <ul class="docs">
+          <li>Service Report Pump <span class="nb">P-204</span>, March 2026</li>
+          <li data-hit="4">Service Report Pump <span class="nb">P-204</span>, November 2025</li>
+          <li><span class="nb">NP-310</span> Service Notes</li>
+          <li>Hydraulic Unit Note <span class="nb">HU-12</span></li>
+          <li>Cooling Circuit Checklist <span class="nb">CC-1</span></li>
+          <li><span class="nb">KC-75</span> Compressor Service Intervals</li>
+          <li><span class="nb">HP-60</span> Press Maintenance Table</li>
+          <li>Service Report Pump <span class="nb">P-204</span>, June 2025</li>
+          <li><span class="nb">CU-9</span> Cooling Unit Manual</li>
+          <li data-hit="1">Seal Replacement Procedure, 2025 edition</li>
+          <li data-hit="3">Pump Maintenance Manual <span class="nb">PM-200</span></li>
+          <li>Compressor <span class="nb">C-30</span> Manual Excerpt</li>
+          <li data-closed><b>Managers only</b>Service Prices and Warranty Terms</li>
+          <li data-scan><b>Scan, no text</b>Drawing Pump <span class="nb">P-204</span></li>
+          <li data-hit="2" data-old><b>Replaced</b>Seal Replacement Procedure, 2023 edition</li>
+        </ul>
+        <div class="outs">
+          <div data-out="1"><p class="out-t">14 of 15 documents are open to Johan.</p><p>The other one is for managers. For this question, it doesn’t exist.</p></div>
+          <div data-out="2"><p class="out-t">Four passages match best.</p><p class="chips"><span>replace</span><span>mechanical</span><span>seal</span><span>PM-200</span><span>torque</span><span>gland</span><span>bolts</span></p></div>
+          <div data-out="3"><ol class="ranked"><li>Seal Replacement Procedure, 2025 edition</li><li class="is-old">Seal Replacement Procedure, 2023 edition<b>Replaced</b></li><li>Pump Maintenance Manual PM-200</li><li>Service Report Pump P-204, November 2025</li></ol></div>
+          <div data-out="4"><p class="out-k">Draft</p><p class="out-a">Replace the mechanical seal of the <span class="nb">PM-200</span> every 3000 operating hours.<sup>1</sup> Tighten the seal gland bolts to a torque of 18 Nm in a cross pattern.<sup>1</sup></p></div>
+          <div data-out="5"><div class="compare"><div><p class="out-k">Draft</p><p>Replace the mechanical seal of the <mark>PM-200</mark> every <mark>3000</mark> operating hours. Tighten the seal gland bolts to a torque of <mark>18 Nm</mark> in a cross pattern.</p></div><div><p class="out-k">Passage 1, word for word</p><p>“Replace the mechanical seal of the <mark>PM-200</mark> every <mark>3000</mark> operating hours.” “Tighten the seal gland bolts to a torque of <mark>18 Nm</mark> in a cross pattern.”</p></div></div></div>
+          <div data-out="6"><p class="out-a">Replace the mechanical seal of the <span class="nb">PM-200</span> every 3000 operating hours.<sup>1</sup> Tighten the seal gland bolts to a torque of 18 Nm in a cross pattern.<sup>1</sup></p><p class="out-s"><span>1</span>Seal Replacement Procedure, 2025 edition, passage 1</p></div>
+        </div>
+      </div>
+      <ol class="inside-steps">
+        <li><h3 class="d-s">Check who is asking</h3><p>Company and permissions come first. Johan is a technician, so 14 of the 15 documents are open to him. “Service Prices and Warranty Terms” is for managers only, and it is never searched.</p></li>
+        <li><h3 class="d-s">Search</h3><p>Every passage is compared with the question: exact words, machine codes and near spellings. “P 204” and “P-204” are the same pump. A question about one machine is never answered from another machine’s manual. One document is a scan without text, so it can’t be searched and is marked for someone to look at.</p></li>
+        <li><h3 class="d-s">Set old editions aside</h3><p>Both editions of the seal procedure match. The replaced one is labelled and set aside. It would only be used if nothing current matched.</p></li>
+        <li><h3 class="d-s">Write</h3><p>A local model gets the question and the current passages, nothing else. It writes one to three short sentences and names the passage behind each of them.</p></li>
+        <li><h3 class="d-s">Check every sentence</h3><p>Each number and code has to match the passage exactly, and most of the words have to be there too. Had the draft said 22&nbsp;Nm, that sentence would have been removed. If no sentence passes, or the model isn’t available, the assistant quotes the passage word for word.</p></li>
+        <li><h3 class="d-s">Answer, with the source</h3><p>Johan sees the answer, the passages behind it, and a warning that one of the matching documents has been replaced. If no passage had answered his question, he would have read: “The approved documents do not say.”</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="as-rules" aria-labelledby="rules-title">
+  <div class="wrap">
+    <h2 class="d-l" id="rules-title">Built around three simple rules.</h2>
+    <p class="lead">Enavio is not a general chatbot. It is an assistant for your company’s own approved knowledge.</p>
+    <div class="as-three">
+      <div><h3 class="d-s">Only your documents</h3><p>Answers are written only from the manuals, reports and checklists your company has approved. Nothing from the open internet.</p></div>
+      <div><h3 class="d-s">Always with sources</h3><p>Every answer lists its sources with the exact passage, so anyone can check where it came from in a few seconds.</p></div>
+      <div><h3 class="d-s">Honest when unsure</h3><p>If the documents do not say, the answer is “The approved documents do not say.” No guessing, no filling gaps.</p></div>
+    </div>
+    <figure class="as-refusal"><img src="assets/assistant/17_refusal-1600.webp" srcset="assets/assistant/17_refusal-800.webp 800w, assets/assistant/17_refusal-1600.webp 1600w" sizes="(max-width: 819px) 92vw, 88vw" width="1600" height="234" alt="A question about tomorrow’s weather, answered with: The approved documents do not say. No related text was found in the documents you can access." loading="lazy" decoding="async"></figure>
+    <p class="as-decides d-m">It never makes repair decisions. The person decides.</p>
+  </div>
+</section>
+
+<section class="as-features" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="features-title">One product, from question to verified knowledge.</h2>
+      <p class="lead">Everything below is part of the product today. The screenshots use fictional sample data.</p>
+    </div>
+
+    <div class="tour" id="chapter-answers">
+      <div class="tour-side">
+        <h3 class="d-m">Answers</h3>
+        <div role="tablist" aria-label="Answers" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-sources" aria-controls="p-sources" aria-selected="true">Sourced answers</button>
+          <button type="button" role="tab" id="t-typos" aria-controls="p-typos" aria-selected="false" tabindex="-1">Typos tolerated</button>
+          <button type="button" role="tab" id="t-notfound" aria-controls="p-notfound" aria-selected="false" tabindex="-1">Honest “not found”</button>
+        </div>
+      </div>
+      <div class="tour-main">
+        <div role="tabpanel" id="p-sources" aria-labelledby="t-sources">
+          <button type="button" class="as-shot" data-full="assets/assistant/02_ask_sources-1600.webp"><img src="assets/assistant/02_ask_sources-1600.webp" srcset="assets/assistant/02_ask_sources-800.webp 800w, assets/assistant/02_ask_sources-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="759" loading="lazy" decoding="async" alt="An answer about the PM-200 mechanical seal with a replaced-edition warning and four numbered sources. Each source shows the document title, the passage number and a quote, and one is marked Replaced. Below are the Helpful, Not helpful and Share with team buttons."></button>
+          <div class="tour-text"><h4>Sourced answers</h4><p>Each answer is short and lists the documents and passages it was written from.</p><ul><li>Every source shows the exact passage</li><li>A warning when a source is a replaced, older edition</li><li>Every answer is checked against its sources before it is shown</li></ul></div>
+        </div>
+        <div role="tabpanel" id="p-typos" aria-labelledby="t-typos" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/03_ask_typo-1600.webp"><img src="assets/assistant/03_ask_typo-1600.webp" srcset="assets/assistant/03_ask_typo-800.webp 800w, assets/assistant/03_ask_typo-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A question typed with spelling mistakes about how often to grease the PM-200 bearings. The answer still says every 500 operating hours, with its source."></button>
+          <div class="tour-text"><h4>Typos tolerated</h4><p>Questions don’t have to be perfect. Typos and short words are understood, and part numbers are recognized however they are written.</p></div>
+        </div>
+        <div role="tabpanel" id="p-notfound" aria-labelledby="t-notfound" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/04_ask_not_found-1600.webp"><img src="assets/assistant/04_ask_not_found-1600.webp" srcset="assets/assistant/04_ask_not_found-800.webp 800w, assets/assistant/04_ask_not_found-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A question about the weather. The answer reads: The approved documents do not say. Below it, an earlier question with its answer and sources."></button>
+          <div class="tour-text"><h4>Honest “not found”</h4><p>When your documents don’t contain the answer, Enavio doesn’t invent one.</p><ul><li>Clear reply: “The approved documents do not say.”</li><li>The closest passages are still shown when there are any, so the person can look further</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour" id="chapter-team">
+      <div class="tour-side">
+        <h3 class="d-m">Team knowledge</h3>
+        <div role="tablist" aria-label="Team knowledge" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-notebook" aria-controls="p-notebook" aria-selected="true">Team notebook</button>
+          <button type="button" role="tab" id="t-review" aria-controls="p-review" aria-selected="false" tabindex="-1">Verified answers</button>
+          <button type="button" role="tab" id="t-attention" aria-controls="p-attention" aria-selected="false" tabindex="-1">Needs attention</button>
+          <button type="button" role="tab" id="t-history" aria-controls="p-history" aria-selected="false" tabindex="-1">Question history</button>
+        </div>
+      </div>
+      <div class="tour-main">
+        <div role="tabpanel" id="p-notebook" aria-labelledby="t-notebook">
+          <button type="button" class="as-shot" data-full="assets/assistant/06_notebook-1600.webp"><img src="assets/assistant/06_notebook-1600.webp" srcset="assets/assistant/06_notebook-800.webp 800w, assets/assistant/06_notebook-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Team notebook: answers shared within one company, three of them marked as verified."></button>
+          <div class="tour-text"><h4>Team notebook</h4><p>Good answers become shared knowledge. A technician can share an answer with the team, and the next person finds it already there.</p></div>
+        </div>
+        <div role="tabpanel" id="p-review" aria-labelledby="t-review" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/08_review-1600.webp"><img src="assets/assistant/08_review-1600.webp" srcset="assets/assistant/08_review-800.webp 800w, assets/assistant/08_review-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Review screen for one company question, with a Mark as verified button."></button>
+          <div class="tour-text"><h4>Verified answers</h4><p>A manager reads the answer next to its sources and marks it as verified. From then on, colleagues who ask the same question see it first, with who checked it and when.</p></div>
+        </div>
+        <div role="tabpanel" id="p-attention" aria-labelledby="t-attention" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/07_attention-1600.webp"><img src="assets/assistant/07_attention-1600.webp" srcset="assets/assistant/07_attention-800.webp 800w, assets/assistant/07_attention-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Needs attention list: one question rated Not helpful and the questions the documents did not answer."></button>
+          <div class="tour-text"><h4>Needs attention</h4><p>Unhelpful and unanswered questions are collected in one list. It shows you which documents are missing or unclear.</p></div>
+        </div>
+        <div role="tabpanel" id="p-history" aria-labelledby="t-history" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/05_history-1600.webp"><img src="assets/assistant/05_history-1600.webp" srcset="assets/assistant/05_history-800.webp 800w, assets/assistant/05_history-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="My history: one technician’s own questions, with Useful and Not helpful ratings and Verified and Shared badges."></button>
+          <div class="tour-text"><h4>Question history</h4><p>Each person has a history of their own questions, and can open an old answer, rate it or ask it again.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour" id="chapter-control">
+      <div class="tour-side">
+        <h3 class="d-m">Documents and access</h3>
+        <div role="tablist" aria-label="Documents and access" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-library" aria-controls="p-library" aria-selected="true">Document library</button>
+          <button type="button" role="tab" id="t-detail" aria-controls="p-detail" aria-selected="false" tabindex="-1">Inside a document</button>
+          <button type="button" role="tab" id="t-upload" aria-controls="p-upload" aria-selected="false" tabindex="-1">Upload</button>
+          <button type="button" role="tab" id="t-roles" aria-controls="p-roles" aria-selected="false" tabindex="-1">People and roles</button>
+          <button type="button" role="tab" id="t-sharing" aria-controls="p-sharing" aria-selected="false" tabindex="-1">Sharing settings</button>
+        </div>
+      </div>
+      <div class="tour-main">
+        <div role="tabpanel" id="p-library" aria-labelledby="t-library">
+          <button type="button" class="as-shot" data-full="assets/assistant/09_documents-1600.webp"><img src="assets/assistant/09_documents-1600.webp" srcset="assets/assistant/09_documents-800.webp 800w, assets/assistant/09_documents-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="800" loading="lazy" decoding="async" alt="The Documents library: a table of service reports, manuals and checklists with columns for type, machine, date and visibility."></button>
+          <div class="tour-text"><h4>Document library</h4><p>One library for the approved documents, with the details that matter in service work: type, machine, date and visibility for every document.</p></div>
+        </div>
+        <div role="tabpanel" id="p-detail" aria-labelledby="t-detail" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/10_document_detail-1600.webp"><img src="assets/assistant/10_document_detail-1600.webp" srcset="assets/assistant/10_document_detail-800.webp 800w, assets/assistant/10_document_detail-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The detail page of a cooling unit manual in PDF format, with its passages listed by page."></button>
+          <div class="tour-text"><h4>Inside a document</h4><p>Open a document to see its passages page by page: exactly the text the assistant works with. The original file is one click away.</p></div>
+        </div>
+        <div role="tabpanel" id="p-upload" aria-labelledby="t-upload" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/11_upload-1600.webp"><img src="assets/assistant/11_upload-1600.webp" srcset="assets/assistant/11_upload-800.webp 800w, assets/assistant/11_upload-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="833" loading="lazy" decoding="async" alt="The Upload document form with fields for title, type, machine, date, language, visibility and named people."></button>
+          <div class="tour-text"><h4>Upload</h4><p>Add Word, PDF, text and Markdown files, and mark when a new document replaces an older edition.</p></div>
+        </div>
+        <div role="tabpanel" id="p-roles" aria-labelledby="t-roles" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/12_users-1600.webp"><img src="assets/assistant/12_users-1600.webp" srcset="assets/assistant/12_users-800.webp 800w, assets/assistant/12_users-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Users page: the people in one company with their roles, and an Add user form."></button>
+          <div class="tour-text"><h4>People and roles</h4><p>Decide who can do what, and who can see which document.</p><ul><li>Four roles: owner, admin, manager and worker</li><li>Per-document permissions: all staff or named people</li></ul></div>
+        </div>
+        <div role="tabpanel" id="p-sharing" aria-labelledby="t-sharing" hidden>
+          <button type="button" class="as-shot" data-full="assets/assistant/13_settings-1600.webp"><img src="assets/assistant/13_settings-1600.webp" srcset="assets/assistant/13_settings-800.webp 800w, assets/assistant/13_settings-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The Settings page with three privacy levels for sharing answers, with Team notebook selected."></button>
+          <div class="tour-text"><h4>Sharing settings</h4><p>The company chooses how questions and answers are shared: private, through the team notebook, or open to all staff.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="as-security" id="security" aria-labelledby="security-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="security-title">Your documents stay yours.</h2>
+      <p class="lead">Each company works in its own space, and every answer is limited to what that person is allowed to see.</p>
+    </div>
+    <figure class="apart">
+      <p class="apart-q">How often do I replace the mechanical seal on the PM-200?</p>
+      <div class="apart-in">
+        <div><h3>Asked at Nordhamn Service</h3><p class="apart-a">Replace the mechanical seal of the PM-200 every 3000 operating hours.</p><p class="note">Source: Seal Replacement Procedure, 2025 edition</p></div>
+        <div><h3>Asked at Kallvik Maskin</h3><p class="apart-a">The approved documents do not say.</p><p class="note">Only Kallvik’s own three documents were searched. Nothing hints that another company has the answer.</p></div>
+      </div>
+      <figcaption>The same question at two fictional companies on the same system.</figcaption>
+    </figure>
+    <dl class="as-locks">
+      <div><dt>Company separation</dt><dd>One company can never see another company’s documents, questions or answers. The code checks it, and the database enforces it a second time.</dd></div>
+      <div><dt>Permissions before any search</dt><dd>Document permissions are applied before the search starts. A document a person may not see is never used for their answer.</dd></div>
+      <div><dt>Checked against its sources</dt><dd>Every answer is checked against the passages it cites before it is shown to the person who asked.</dd></div>
+      <div><dt>Local AI model</dt><dd>Enavio runs on a local AI model, so your company documents do not have to leave your company’s machine.</dd></div>
+      <div><dt>Careful sign-in</dt><dd>Owners and admins need a code from their phone as well as a password. Five wrong passwords pause the account for 15 minutes.</dd></div>
+      <div><dt>Activity log</dt><dd>A read-only log of logins and actions, so owners and admins can see who did what and when.</dd></div>
+    </dl>
+    <div class="as-strip">
+      <figure><button type="button" class="as-shot" data-full="assets/assistant/16_separation_ask-1600.webp"><img src="assets/assistant/16_separation_ask-800.webp" srcset="assets/assistant/16_separation_ask-800.webp 800w, assets/assistant/16_separation_ask-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 29vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A worker at a second company asks the first company’s seal question and gets: The approved documents do not say. The closest passages come only from the worker’s own company."></button><figcaption>Another company’s question gets “not found”</figcaption></figure>
+      <figure><button type="button" class="as-shot" data-full="assets/assistant/15_separation-1600.webp"><img src="assets/assistant/15_separation-800.webp" srcset="assets/assistant/15_separation-800.webp 800w, assets/assistant/15_separation-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 29vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The same worker sees only their own company’s three documents and nothing from the first company."></button><figcaption>Only the company’s own documents</figcaption></figure>
+      <figure><button type="button" class="as-shot" data-full="assets/assistant/14_activity-1600.webp"><img src="assets/assistant/14_activity-800.webp" srcset="assets/assistant/14_activity-800.webp 800w, assets/assistant/14_activity-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 29vw" width="1600" height="722" loading="lazy" decoding="async" alt="The Activity log: a read-only table with date and time, user, action and details for each entry."></button><figcaption>The activity log</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="as-deploy wrap" id="deployment" aria-labelledby="deploy-title">
+  <div class="blocks-head">
+    <h2 class="d-l" id="deploy-title">What runs today, and what doesn’t yet.</h2>
+    <p class="lead">You should know both before a pilot starts.</p>
+  </div>
+  <div class="as-now">
+    <div><h3 class="d-s"><i></i>Today</h3>
+      <ul>
+        <li><b>On a machine you control.</b> The assistant and its database are packaged with Docker. The AI model runs next to them, through Ollama.</li>
+        <li><b>In the browser.</b> Technicians don’t install anything.</li>
+        <li><b>Word, PDF, text and Markdown.</b> Documents are uploaded by the people you allow to.</li>
+        <li><b>With or without the model.</b> If it is offline, answers are word-for-word quotes.</li>
+      </ul></div>
+    <div class="is-later"><h3 class="d-s"><i></i>Not yet</h3>
+      <ul>
+        <li><b>Hosted by us or in a public cloud.</b> There is no hosted version today.</li>
+        <li><b>Reading scanned pages.</b> A scan without text is marked “Needs a look”.</li>
+        <li><b>Ready-made connections.</b> If your documents live in another system, connecting it is engineering work we would plan with you.</li>
+        <li><b>Search by meaning.</b> Today’s search works with words, codes and near spellings.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="as-who" id="who" aria-labelledby="as-who-title">
+  <div class="wrap">
+    <h2 class="d-l" id="as-who-title">Made for service and maintenance companies.</h2>
+    <p class="lead">For teams whose technicians work from manuals, service reports and checklists every day.</p>
+    <ul class="sectors"><li>Pumps and hydraulics</li><li>Compressors</li><li>HVAC and refrigeration</li><li>Marine</li><li>Energy</li><li>Facility technology</li></ul>
+  </div>
+</section>
+
+<section class="as-pilot wrap" id="pilot" aria-labelledby="pilot-title">
+  <div class="blocks-head">
+    <h2 class="d-l" id="pilot-title">We are onboarding pilot partners.</h2>
+    <p class="lead">Try Enavio on a small set of your own documents, with a few of your technicians asking real questions from their work.</p>
+  </div>
+  <ol class="process-list as-steps">
+    <li><h3 class="d-s">Pick a small set of documents</h3><p>A handful of approved manuals, service reports and checklists for the machines you work on most.</p></li>
+    <li><h3 class="d-s">Let a few technicians ask</h3><p>They ask the questions they really have on the job, in their own words.</p></li>
+    <li><h3 class="d-s">Look at the results together</h3><p>Every answer shows its sources, so you can see what was answered, what was not, and why.</p></li>
+  </ol>
+  <p class="as-mail" id="assistant-contact">Questions about Enavio or a pilot? Write to Qefser Karpuzi, Founder &amp; AI Engineer: <a class="inline" href="mailto:info@enavioai.com?subject=Enquiry%3A%20Enavio%20Industrial%20AI%20Assistant">info@enavioai.com</a></p>
+</section>
+
+<section class="end" aria-labelledby="end-title">
+  <div class="end-art" aria-hidden="true"><img src="assets/core/end-assistant-2200.webp?v=bbcb8b5f" srcset="assets/core/end-assistant-1100.webp?v=68463c69 1100w, assets/core/end-assistant-2200.webp?v=bbcb8b5f 2200w" sizes="(max-width: 1019px) 180vw, 100vw" width="2200" height="1100" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap end-in">
+    <h2 class="d-l" id="end-title">Try it on your own documents.</h2>
+    <p class="lead">It helps to mention your industry, the machines or equipment involved, and how many technicians would take part.</p>
+    <p class="actions"><a class="btn" href="contact.html?topic=pilot"><span>Request a pilot</span><svg class="bars" viewBox="0 0 26 25.24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.26 0h25.7l-2.59 5.73H.26z"/><path d="M3.79 10h17.16l-3.94 5.73H.04z"/><path d="M0 19.24h26v6H0z"/></svg></a><a class="link" href="work.html#industrial-ai-assistant">Read the case study</a></p>
+    
+  </div>
+</section>
+
+<dialog class="as-lightbox" id="as-lightbox" aria-label="Enlarged screenshot">
+  <div class="as-lightbox-bar">
+    <span class="as-lightbox-count" aria-live="polite"></span>
+    <button type="button" data-prev aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" data-next aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button type="button" data-close aria-label="Close enlarged screenshot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="as-lightbox-view"></div>
+  <p class="as-lightbox-caption"></p>
 </dialog>
 
-<script src="script.js"></script>
-<script src="assistant.js" defer></script>
+</main>
+<footer class="foot">
+  <div class="wrap foot-top">
+    <div class="foot-id">
+      <a class="brand" href="index.html" aria-label="Enavio AI, home"><svg class="wordmark" viewBox="0 0 798 175" width="110" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.1 2.5L176.9 2.5L159.5 41L4.1 41ZM27.8 69.7L143.2 69.7L116.7 108.2L2.6 108.2ZM2.3 131.8L177.2 131.8L177.2 172.2L2.3 172.2ZM285.8 53.9Q299.2 53.9 309.8 59.5Q320.4 65 326.3 75.9Q332.3 86.7 332.3 102.1L332.3 102.1L332.3 168.7L309.1 168.7L309.1 105.6Q309.1 90.4 301.5 82.3Q293.9 74.2 280.7 74.2L280.7 74.2Q267.6 74.2 259.9 82.3Q252.1 90.4 252.1 105.6L252.1 105.6L252.1 168.7L228.7 168.7L228.7 55.8L252.1 55.8L252.1 68.7Q257.9 61.7 266.8 57.8Q275.8 53.9 285.8 53.9L285.8 53.9ZM354.9 111.6Q354.9 94.6 362 81.4Q369.1 68.3 381.3 61Q393.6 53.7 408.4 53.7L408.4 53.7Q421.7 53.7 431.7 59Q441.7 64.2 447.6 72L447.6 72L447.6 55.6L471.3 55.6L471.3 168.7L447.6 168.7L447.6 151.8Q441.7 159.8 431.4 165.2Q421.1 170.5 408 170.5L408 170.5Q393.4 170.5 381.2 163Q369.1 155.5 362 142.1Q354.9 128.6 354.9 111.6L354.9 111.6ZM447.6 112Q447.6 100.3 442.8 91.7Q438 83.1 430.2 78.6Q422.4 74.1 413.3 74.1L413.3 74.1Q404.3 74.1 396.5 78.5Q388.6 82.9 383.8 91.4Q379 99.9 379 111.6L379 111.6Q379 123.3 383.8 132.1Q388.6 141 396.6 145.6Q404.5 150.2 413.3 150.2L413.3 150.2Q422.4 150.2 430.2 145.7Q438 141.2 442.8 132.4Q447.6 123.7 447.6 112L447.6 112ZM521.3 55.7L553.2 147.8L585.1 55.7L609.8 55.7L566.9 168.7L539.1 168.7L496.3 55.7L521.3 55.7ZM640.7 40.7Q634.4 40.7 630.1 36.4Q625.7 32.1 625.7 25.7L625.7 25.7Q625.7 19.4 630.1 15.1Q634.4 10.7 640.7 10.7L640.7 10.7Q646.9 10.7 651.2 15.1Q655.5 19.4 655.5 25.7L655.5 25.7Q655.5 32.1 651.2 36.4Q646.9 40.7 640.7 40.7L640.7 40.7ZM628.8 55.7L652.2 55.7L652.2 168.7L628.8 168.7L628.8 55.7ZM737 170.5Q720.9 170.5 708 163.2Q695.1 155.9 687.7 142.7Q680.3 129.5 680.3 112L680.3 112Q680.3 94.8 687.9 81.4Q695.5 68.1 708.6 60.9Q721.8 53.7 738 53.7L738 53.7Q754.2 53.7 767.4 60.9Q780.5 68.1 788.1 81.4Q795.7 94.8 795.7 112L795.7 112Q795.7 129.3 787.9 142.6Q780.1 155.9 766.7 163.2Q753.2 170.5 737 170.5L737 170.5ZM737 150.2Q746 150.2 753.9 145.9Q761.8 141.6 766.8 132.9Q771.7 124.3 771.7 112L771.7 112Q771.7 99.7 767 91.2Q762.2 82.7 754.4 78.4Q746.6 74.1 737.6 74.1L737.6 74.1Q728.5 74.1 720.8 78.4Q713.1 82.7 708.6 91.2Q704.1 99.7 704.1 112L704.1 112Q704.1 130.3 713.4 140.2Q722.8 150.2 737 150.2L737 150.2Z"/></svg></a>
+      <p>An independent AI engineering company. We design, build and integrate intelligent systems for businesses that work with real documents and real data.</p>
+      <p class="foot-time" data-clock="Europe/Belgrade" hidden></p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="engineering.html">Engineering</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Systems</h2>
+        <ul>
+          <li><a href="assistant.html">Industrial AI Assistant</a></li>
+          <li><a href="work.html#document-ai">Document AI System</a></li>
+          <li><a href="work.html#constructai">ConstructAI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="contact.html">Start a conversation</a></li>
+          <li><a href="mailto:info@enavioai.com">info@enavioai.com</a></li>
+          <li><a href="https://www.linkedin.com/in/qefser-karpuzi-9437a7327/" rel="me noopener" target="_blank">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap" aria-hidden="true"><div class="foot-mark"></div></div>
+  <div class="wrap foot-end">
+    <p>Enavio AI is a trading name of Enavior AI SH.P.K., Lipjan, Kosovo. NUI 812460947.</p>
+    <p class="foot-law"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a><span>© 2026 Enavio AI</span></p>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,56 @@
+<div class="sys-body" data-layers data-systems>
+      <div class="arch-stage" data-core="open" data-core-open>
+        <i class="arch-frame" data-core-frame><picture class="still still-open still-photo">
+          <source media="(max-width: 819px)" type="image/webp" srcset="{{asset assets/core/open-800.webp}}">
+          <img src="{{asset assets/core/open-1400.webp}}" width="1400" height="1400" alt="" decoding="async" fetchpriority="high">
+        </picture></i>
+      </div>
+      <svg class="arch-lines" aria-hidden="true" focusable="false"></svg>
+      <div class="sys-side">
+        <p class="lead">Serious AI systems require more than a model. They need a structure the model can operate inside, and ours has seven layers. Choose a system to see what each layer is in practice.</p>
+        <div class="sys-pick" role="group" aria-label="Show the layers of">
+          <button type="button" aria-pressed="true" data-system="any"><i></i>Any system</button>
+          <button type="button" aria-pressed="false" data-system="assistant"><i></i>Industrial AI Assistant</button>
+          <button type="button" aria-pressed="false" data-system="document"><i></i>Document AI System</button>
+          <button type="button" aria-pressed="false" data-system="construct"><i></i>ConstructAI</button>
+        </div>
+        <p class="sr" role="status" data-system-note></p>
+      </div>
+      <ol class="sys-list">
+        <li style="--x:71.2%;--y:13.6%"><h2 data-tag>Data sources</h2>
+          <p data-for="any">Where information starts, who owns it, and who may see it.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Approved manuals, procedures and service reports, as Word, PDF or text.</p>
+          <p data-for="document"><b>Document AI System</b>Scans, photos, PDF, Word, Excel and PowerPoint.</p>
+          <p data-for="construct"><b>ConstructAI</b>Supplier invoices, project records, budgets and deadlines.</p></li>
+        <li style="--x:70.9%;--y:24.8%"><h2 data-tag>Data processing</h2>
+          <p data-for="any">Reading, cleaning and structuring, with quality checked before anything moves on.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Text split into passages. “P 204” and “P-204” are read as the same machine.</p>
+          <p data-for="document"><b>Document AI System</b>A blur check, OCR in Albanian and English, direct reading for office files.</p>
+          <p data-for="construct"><b>ConstructAI</b>Text extracted in the background. 1.200,50 and 1,200.50 become one number.</p></li>
+        <li style="--x:72.3%;--y:38.9%"><h2 data-tag>Intelligence and models</h2>
+          <p data-for="any">Reads, classifies, extracts and writes. Plain rules where rules do better.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>qwen2.5 on a local machine, writing one to three sentences at a time.</p>
+          <p data-for="document"><b>Document AI System</b>A weighted-word classifier for 14 categories, patterns for dates and amounts.</p>
+          <p data-for="construct"><b>ConstructAI</b>qwen2.5 reads invoices, a multilingual model prepares text for search.</p></li>
+        <li style="--x:68.4%;--y:53%"><h2 data-tag>Retrieval and reasoning</h2>
+          <p data-for="any">Finds the evidence first, then checks that the answer is supported by it.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Keyword search that forgives typos, then every sentence checked at its source.</p>
+          <p data-for="document" data-off><b>Document AI System</b>Not used. It files documents, it doesn’t answer questions about them.</p>
+          <p data-for="construct"><b>ConstructAI</b>Search by meaning, with budget figures calculated by the database.</p></li>
+        <li style="--x:71.6%;--y:63.1%"><h2 data-tag>Application logic</h2>
+          <p data-for="any">Roles, approvals, validation, and what happens when the system isn’t sure.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Four roles, visibility per document, verified answers, an activity log.</p>
+          <p data-for="document"><b>Document AI System</b>People see their own files, administrators see all. Expiry dates are watched.</p>
+          <p data-for="construct"><b>ConstructAI</b>Five roles, and readable rules for budget and deadline risks.</p></li>
+        <li style="--x:69.7%;--y:72.1%"><h2 data-tag>Integrations</h2>
+          <p data-for="any">Connections to the tools people already use.</p>
+          <p data-for="assistant" data-off><b>Industrial AI Assistant</b>None yet. Documents are uploaded by hand.</p>
+          <p data-for="document"><b>Document AI System</b>Results exported to Excel.</p>
+          <p data-for="construct"><b>ConstructAI</b>A REST interface with token sign-in, used by its own web application.</p></li>
+        <li style="--x:72.8%;--y:82.3%"><h2 data-tag>Deployment and infrastructure</h2>
+          <p data-for="any">Where it runs, how it is tested, and how it stays dependable.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Docker, PostgreSQL with row-level security, tests on every change.</p>
+          <p data-for="document"><b>Document AI System</b>Django on a single machine, with a development database.</p>
+          <p data-for="construct"><b>ConstructAI</b>PostgreSQL, Celery and Redis. Interface and server run separately.</p></li>
+      </ol>
+    </div>

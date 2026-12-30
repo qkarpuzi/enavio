@@ -1,224 +1,356 @@
 <!DOCTYPE html>
+<!-- Generated from _src/pages/technology.html. Edit that file, then run: node _src/build.mjs -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Technology — Enavio AI</title>
-<meta name="description" content="How Enavio AI systems are architected — from data and retrieval through models and reasoning to deployment. The real technology categories behind the work.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology and Architecture of Our AI Systems | Enavio AI</title>
+<meta name="description" content="The seven layers behind the AI systems we build, how one request travels through them, which technologies we use where, and how we test and secure them.">
 <link rel="canonical" href="https://www.enavioai.com/technology.html">
-
-<meta property="og:title" content="Technology — Enavio AI">
-<meta property="og:description" content="How Enavio AI systems are architected — from data and retrieval through models and reasoning to deployment.">
+<meta property="og:site_name" content="Enavio AI">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Technology and Architecture of Our AI Systems | Enavio AI">
+<meta property="og:description" content="The seven layers behind the AI systems we build, how one request travels through them, which technologies we use where, and how we test and secure them.">
 <meta property="og:url" content="https://www.enavioai.com/technology.html">
-
+<meta property="og:image" content="https://www.enavioai.com/assets/og/technology.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Intelligence Core opened into seven layers, with the words Every system needs an architecture.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.enavioai.com/assets/og/technology.jpg">
+<meta name="theme-color" content="#080A0D">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0a0b0d">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=9f9895bc">
+<noscript><style>.menu-btn,.panel-btn,.menu{display:none!important}.has-panel>a{padding-right:13px!important}.has-panel:hover .panel,.has-panel:focus-within .panel{opacity:1;visibility:visible;transform:none}.still-photo{opacity:1!important}[role=tablist]{display:none!important}[role=tabpanel][hidden]{display:block!important}[role=tabpanel]+[role=tabpanel]{margin-top:48px}@media(max-width:1019px){.has-panel .panel{display:none}.head{position:absolute}.head-in{flex-wrap:wrap;height:auto;padding-block:16px 0;row-gap:8px}.nav{display:block!important;order:3;width:100%;margin:0}.nav>ul{flex-wrap:wrap}.nav>ul>li>a,.has-panel>a{padding:8px 18px 8px 0!important}.ph,.hero{margin-top:60px}}</style></noscript>
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="/script.js?v=fd05527e"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.enavioai.com/#organization",
+   "name": "Enavio AI",
+   "legalName": "Enavior AI SH.P.K.",
+   "url": "https://www.enavioai.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.enavioai.com/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "email": "info@enavioai.com",
+   "description": "Independent AI engineering company. Document intelligence, AI knowledge systems, intelligent analytics and AI integration.",
+   "founder": {
+    "@id": "https://www.enavioai.com/#founder"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lipjan",
+    "addressCountry": "XK"
+   },
+   "identifier": {
+    "@type": "PropertyValue",
+    "name": "NUI",
+    "value": "812460947"
+   },
+   "knowsAbout": [
+    "AI engineering",
+    "Document intelligence",
+    "Retrieval-augmented generation",
+    "Knowledge systems",
+    "AI integration",
+    "Intelligent automation"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.enavioai.com/#website",
+   "url": "https://www.enavioai.com/",
+   "name": "Enavio AI",
+   "publisher": {
+    "@id": "https://www.enavioai.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.enavioai.com/technology.html#page",
+   "url": "https://www.enavioai.com/technology.html",
+   "name": "Technology and Architecture of Our AI Systems | Enavio AI",
+   "description": "The seven layers behind the AI systems we build, how one request travels through them, which technologies we use where, and how we test and secure them.",
+   "isPartOf": {
+    "@id": "https://www.enavioai.com/#website"
+   },
+   "about": {
+    "@id": "https://www.enavioai.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.enavioai.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Technology",
+     "item": "https://www.enavioai.com/technology.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script type="speculationrules">{ "prefetch": [{ "where": { "href_matches": "/*.html" }, "eagerness": "moderate" }] }</script>
 </head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<div class="bg-system" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-</div>
-
-<header class="navbar" id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="logo"><img src="assets/logo.png" alt="Enavio AI" width="119" height="26"></a>
-    <nav class="nav-links" id="nav-links" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="assistant.html">Products</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Work</a>
-      <a href="technology.html">Technology</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head" data-head>
+  <div class="head-in">
+    <a class="brand" href="index.html" aria-label="Enavio AI, home"><svg class="wordmark" viewBox="0 0 798 175" width="110" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.1 2.5L176.9 2.5L159.5 41L4.1 41ZM27.8 69.7L143.2 69.7L116.7 108.2L2.6 108.2ZM2.3 131.8L177.2 131.8L177.2 172.2L2.3 172.2ZM285.8 53.9Q299.2 53.9 309.8 59.5Q320.4 65 326.3 75.9Q332.3 86.7 332.3 102.1L332.3 102.1L332.3 168.7L309.1 168.7L309.1 105.6Q309.1 90.4 301.5 82.3Q293.9 74.2 280.7 74.2L280.7 74.2Q267.6 74.2 259.9 82.3Q252.1 90.4 252.1 105.6L252.1 105.6L252.1 168.7L228.7 168.7L228.7 55.8L252.1 55.8L252.1 68.7Q257.9 61.7 266.8 57.8Q275.8 53.9 285.8 53.9L285.8 53.9ZM354.9 111.6Q354.9 94.6 362 81.4Q369.1 68.3 381.3 61Q393.6 53.7 408.4 53.7L408.4 53.7Q421.7 53.7 431.7 59Q441.7 64.2 447.6 72L447.6 72L447.6 55.6L471.3 55.6L471.3 168.7L447.6 168.7L447.6 151.8Q441.7 159.8 431.4 165.2Q421.1 170.5 408 170.5L408 170.5Q393.4 170.5 381.2 163Q369.1 155.5 362 142.1Q354.9 128.6 354.9 111.6L354.9 111.6ZM447.6 112Q447.6 100.3 442.8 91.7Q438 83.1 430.2 78.6Q422.4 74.1 413.3 74.1L413.3 74.1Q404.3 74.1 396.5 78.5Q388.6 82.9 383.8 91.4Q379 99.9 379 111.6L379 111.6Q379 123.3 383.8 132.1Q388.6 141 396.6 145.6Q404.5 150.2 413.3 150.2L413.3 150.2Q422.4 150.2 430.2 145.7Q438 141.2 442.8 132.4Q447.6 123.7 447.6 112L447.6 112ZM521.3 55.7L553.2 147.8L585.1 55.7L609.8 55.7L566.9 168.7L539.1 168.7L496.3 55.7L521.3 55.7ZM640.7 40.7Q634.4 40.7 630.1 36.4Q625.7 32.1 625.7 25.7L625.7 25.7Q625.7 19.4 630.1 15.1Q634.4 10.7 640.7 10.7L640.7 10.7Q646.9 10.7 651.2 15.1Q655.5 19.4 655.5 25.7L655.5 25.7Q655.5 32.1 651.2 36.4Q646.9 40.7 640.7 40.7L640.7 40.7ZM628.8 55.7L652.2 55.7L652.2 168.7L628.8 168.7L628.8 55.7ZM737 170.5Q720.9 170.5 708 163.2Q695.1 155.9 687.7 142.7Q680.3 129.5 680.3 112L680.3 112Q680.3 94.8 687.9 81.4Q695.5 68.1 708.6 60.9Q721.8 53.7 738 53.7L738 53.7Q754.2 53.7 767.4 60.9Q780.5 68.1 788.1 81.4Q795.7 94.8 795.7 112L795.7 112Q795.7 129.3 787.9 142.6Q780.1 155.9 766.7 163.2Q753.2 170.5 737 170.5L737 170.5ZM737 150.2Q746 150.2 753.9 145.9Q761.8 141.6 766.8 132.9Q771.7 124.3 771.7 112L771.7 112Q771.7 99.7 767 91.2Q762.2 82.7 754.4 78.4Q746.6 74.1 737.6 74.1L737.6 74.1Q728.5 74.1 720.8 78.4Q713.1 82.7 708.6 91.2Q704.1 99.7 704.1 112L704.1 112Q704.1 130.3 713.4 140.2Q722.8 150.2 737 150.2L737 150.2Z"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="engineering.html">Engineering</a></li>
+        <li class="has-panel" data-panel>
+          <a href="work.html">Work</a><button type="button" class="panel-btn" aria-expanded="false" aria-controls="work-panel"><span class="sr">Products and projects</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="panel" id="work-panel">
+            <a href="assistant.html"><strong>Industrial AI Assistant</strong><span>Our product. Answers from approved documents, with the source.</span></a>
+            <a href="work.html#document-ai"><strong>Document AI System</strong><span>Reads, classifies and files office documents.</span></a>
+            <a href="work.html#constructai"><strong>ConstructAI</strong><span>Risk visibility for construction projects. In development.</span></a>
+          </div>
+        </li>
+        <li><a href="technology.html" aria-current="page">Technology</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
     </nav>
-    <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry" class="btn btn-primary magnetic nav-cta">Start a Project →</a>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="btn btn-s head-cta" href="contact.html"><span>Contact</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Menu</span><i></i><i></i><i></i></button>
   </div>
 </header>
-
-<main id="main">
-
-  <!-- ============ PAGE HERO ============ -->
-  <section class="page-hero">
-    <div class="container">
-      <span class="page-eyebrow reveal">Technology</span>
-      <h1 class="reveal">Every system needs an architecture.</h1>
-      <p class="page-lede reveal">Serious AI systems require more than a model — they need a structure the model can operate inside. This is the shape that structure takes, and the real technology categories behind it.</p>
-    </div>
-  </section>
-
-  <!-- ============ FULL ARCHITECTURE ============ -->
-  <section class="reveal-section">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <span class="section-eyebrow">Architecture</span>
-          <h2>How a system is structured, end to end.</h2>
-        </div>
-        <p>A general shape — not every project uses every layer. Each layer is only built where the problem actually calls for it.</p>
-      </div>
-
-      <div class="arch-layers reveal" role="img" aria-label="Architecture: a user works through the web or app interface; the backend API handles each request and works with three parts — the data and database, the AI and ML components, and the business logic; together they produce the result, which is returned to the user through the interface.">
-        <div class="arch-layer">
-          <span class="arch-layer-label">Who</span>
-          <div class="arch-layer-nodes"><div class="arch-v-node"><strong>USER</strong><span>Question, document, or request</span></div></div>
-        </div>
-        <div class="arch-link arch-link--down" aria-hidden="true"><span></span><span></span></div>
-        <div class="arch-layer">
-          <span class="arch-layer-label">Interface</span>
-          <div class="arch-layer-nodes"><div class="arch-v-node"><strong>WEB / APP INTERFACE</strong><span>Chat, dashboard, or upload</span></div></div>
-        </div>
-        <div class="arch-link arch-link--down" aria-hidden="true"><span></span><span></span></div>
-        <div class="arch-layer">
-          <span class="arch-layer-label">Application</span>
-          <div class="arch-layer-nodes"><div class="arch-v-node"><strong>BACKEND</strong><span>API layer, request handling</span></div></div>
-        </div>
-        <div class="arch-link arch-link--fan" aria-hidden="true"><span></span><span></span></div>
-        <div class="arch-layer">
-          <span class="arch-layer-label">Data &amp; intelligence</span>
-          <div class="arch-layer-nodes arch-layer-nodes--3">
-            <div class="arch-v-node"><strong>DATA / DATABASE</strong><span>Your documents and records</span></div>
-            <div class="arch-v-node"><strong>AI / ML</strong><span>OCR, retrieval, classification, LLMs</span></div>
-            <div class="arch-v-node"><strong>BUSINESS LOGIC</strong><span>Rules, flags, and decisions specific to you</span></div>
-          </div>
-        </div>
-        <div class="arch-link arch-link--merge" aria-hidden="true"><span></span><span></span></div>
-        <div class="arch-layer">
-          <span class="arch-layer-label">Outcome</span>
-          <div class="arch-layer-nodes"><div class="arch-v-node is-accent"><strong>RESULT</strong><span>An answer, a classification, or a flagged item — returned to the user through the interface</span></div></div>
-        </div>
-      </div>
-      <div class="arch-note reveal">
-        <span></span>
-        <ul>
-          <li><strong>Backend</strong> receives every request from the interface and decides which parts below it are needed.</li>
-          <li><strong>Data, AI/ML and business logic</strong> work together: AI components read from your data, and your rules decide what counts as an answer, a match, or a flag.</li>
-          <li><strong>Result</strong> goes back the same way it came in, so the user sees it in the interface they already used.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TECH CATEGORIES ============ -->
-  <section class="technology reveal-section">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <span class="section-eyebrow">Stack</span>
-          <h2>The stack behind the work.</h2>
-        </div>
-        <p>The categories of technology Enavio AI works across when engineering a system.</p>
-      </div>
-
-      <div class="tech-grid">
-        <span class="tech-item reveal">OCR &amp; Computer Vision</span>
-        <span class="tech-item reveal">Large Language Models</span>
-        <span class="tech-item reveal">Retrieval-Augmented Generation</span>
-        <span class="tech-item reveal">Machine Learning</span>
-        <span class="tech-item reveal">Data Extraction &amp; Structuring</span>
-        <span class="tech-item reveal">APIs &amp; Integrations</span>
-        <span class="tech-item reveal">Cloud Infrastructure</span>
-        <span class="tech-item reveal">Software Engineering</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROCESS ============ -->
-  <section class="process reveal-section" id="process">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <span class="section-eyebrow">Process</span>
-          <h2>From problem to system.</h2>
-        </div>
-      </div>
-
-      <div class="timeline" id="timeline">
-        <div class="timeline-track"><div class="timeline-progress" id="timeline-progress"></div></div>
-
-        <div class="timeline-step reveal">
-          <span class="step-num">01</span>
-          <h3>Discover</h3>
-          <p>Understand the business problem, data, workflows, and constraints.</p>
-        </div>
-        <div class="timeline-step reveal">
-          <span class="step-num">02</span>
-          <h3>Architect</h3>
-          <p>Design the system architecture, AI components, integrations, and infrastructure.</p>
-        </div>
-        <div class="timeline-step reveal">
-          <span class="step-num">03</span>
-          <h3>Engineer</h3>
-          <p>Build, test, evaluate, integrate, and optimize.</p>
-        </div>
-        <div class="timeline-step reveal">
-          <span class="step-num">04</span>
-          <h3>Deploy</h3>
-          <p>Launch, monitor, measure, and continuously improve.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="final-cta final-cta--quiet reveal-section">
-    <div class="container final-cta-inner">
-      <h2 class="reveal">Want to see this applied?</h2>
-      <p class="reveal">Every layer above is drawn from systems we've actually built.</p>
-      <div class="final-cta-actions reveal">
-        <a href="work.html" class="btn btn-primary magnetic">See real projects →</a>
-        <a href="mailto:info@enavioai.com?subject=Enavio%20AI%20Project%20Inquiry" class="btn btn-ghost magnetic">Start a Project →</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a href="index.html" class="logo logo--footer"><img src="assets/logo.png" alt="Enavio AI" width="109" height="24" loading="lazy"></a>
-      <p>AI Systems Grounded in Real Data.</p>
-      <p class="founder-credit">Qefser Karpuzi — Founder &amp; CEO</p>
-    </div>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="assistant.html">Products</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Work</a>
-      <a href="technology.html">Technology</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <div class="footer-contact">
-      <a href="https://www.linkedin.com/in/qefser-karpuzi-9437a7327/" target="_blank" rel="noopener">LinkedIn</a>
+<div class="menu" id="menu" data-menu inert>
+  <nav aria-label="Menu">
+    <ul class="menu-main">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="engineering.html">Engineering</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="technology.html" aria-current="page">Technology</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="menu-more">
+      <a href="assistant.html"><strong>Industrial AI Assistant</strong><span>Our product, onboarding pilot partners</span></a>
       <a href="mailto:info@enavioai.com">info@enavioai.com</a>
     </div>
+  </nav>
+</div>
+<main id="main">
+<section class="ph wrap sys" aria-labelledby="page-title">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Technology</li></ol></nav>
+  <h1 class="d-h" id="page-title">Every system needs an architecture.</h1>
+  <div class="sys-body" data-layers data-systems>
+      <div class="arch-stage" data-core="open" data-core-open>
+        <i class="arch-frame" data-core-frame><picture class="still still-open still-photo">
+          <source media="(max-width: 819px)" type="image/webp" srcset="assets/core/open-800.webp?v=2ffe659b">
+          <img src="assets/core/open-1400.webp?v=17088f88" width="1400" height="1400" alt="" decoding="async" fetchpriority="high">
+        </picture></i>
+      </div>
+      <svg class="arch-lines" aria-hidden="true" focusable="false"></svg>
+      <div class="sys-side">
+        <p class="lead">Serious AI systems require more than a model. They need a structure the model can operate inside, and ours has seven layers. Choose a system to see what each layer is in practice.</p>
+        <div class="sys-pick" role="group" aria-label="Show the layers of">
+          <button type="button" aria-pressed="true" data-system="any"><i></i>Any system</button>
+          <button type="button" aria-pressed="false" data-system="assistant"><i></i>Industrial AI Assistant</button>
+          <button type="button" aria-pressed="false" data-system="document"><i></i>Document AI System</button>
+          <button type="button" aria-pressed="false" data-system="construct"><i></i>ConstructAI</button>
+        </div>
+        <p class="sr" role="status" data-system-note></p>
+      </div>
+      <ol class="sys-list">
+        <li style="--x:71.2%;--y:13.6%"><h2 data-tag>Data sources</h2>
+          <p data-for="any">Where information starts, who owns it, and who may see it.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Approved manuals, procedures and service reports, as Word, PDF or text.</p>
+          <p data-for="document"><b>Document AI System</b>Scans, photos, PDF, Word, Excel and PowerPoint.</p>
+          <p data-for="construct"><b>ConstructAI</b>Supplier invoices, project records, budgets and deadlines.</p></li>
+        <li style="--x:70.9%;--y:24.8%"><h2 data-tag>Data processing</h2>
+          <p data-for="any">Reading, cleaning and structuring, with quality checked before anything moves on.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Text split into passages. “P 204” and “P-204” are read as the same machine.</p>
+          <p data-for="document"><b>Document AI System</b>A blur check, OCR in Albanian and English, direct reading for office files.</p>
+          <p data-for="construct"><b>ConstructAI</b>Text extracted in the background. 1.200,50 and 1,200.50 become one number.</p></li>
+        <li style="--x:72.3%;--y:38.9%"><h2 data-tag>Intelligence and models</h2>
+          <p data-for="any">Reads, classifies, extracts and writes. Plain rules where rules do better.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>qwen2.5 on a local machine, writing one to three sentences at a time.</p>
+          <p data-for="document"><b>Document AI System</b>A weighted-word classifier for 14 categories, patterns for dates and amounts.</p>
+          <p data-for="construct"><b>ConstructAI</b>qwen2.5 reads invoices, a multilingual model prepares text for search.</p></li>
+        <li style="--x:68.4%;--y:53%"><h2 data-tag>Retrieval and reasoning</h2>
+          <p data-for="any">Finds the evidence first, then checks that the answer is supported by it.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Keyword search that forgives typos, then every sentence checked at its source.</p>
+          <p data-for="document" data-off><b>Document AI System</b>Not used. It files documents, it doesn’t answer questions about them.</p>
+          <p data-for="construct"><b>ConstructAI</b>Search by meaning, with budget figures calculated by the database.</p></li>
+        <li style="--x:71.6%;--y:63.1%"><h2 data-tag>Application logic</h2>
+          <p data-for="any">Roles, approvals, validation, and what happens when the system isn’t sure.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Four roles, visibility per document, verified answers, an activity log.</p>
+          <p data-for="document"><b>Document AI System</b>People see their own files, administrators see all. Expiry dates are watched.</p>
+          <p data-for="construct"><b>ConstructAI</b>Five roles, and readable rules for budget and deadline risks.</p></li>
+        <li style="--x:69.7%;--y:72.1%"><h2 data-tag>Integrations</h2>
+          <p data-for="any">Connections to the tools people already use.</p>
+          <p data-for="assistant" data-off><b>Industrial AI Assistant</b>None yet. Documents are uploaded by hand.</p>
+          <p data-for="document"><b>Document AI System</b>Results exported to Excel.</p>
+          <p data-for="construct"><b>ConstructAI</b>A REST interface with token sign-in, used by its own web application.</p></li>
+        <li style="--x:72.8%;--y:82.3%"><h2 data-tag>Deployment and infrastructure</h2>
+          <p data-for="any">Where it runs, how it is tested, and how it stays dependable.</p>
+          <p data-for="assistant"><b>Industrial AI Assistant</b>Docker, PostgreSQL with row-level security, tests on every change.</p>
+          <p data-for="document"><b>Document AI System</b>Django on a single machine, with a development database.</p>
+          <p data-for="construct"><b>ConstructAI</b>PostgreSQL, Celery and Redis. Interface and server run separately.</p></li>
+      </ol>
+    </div>
+</section>
+
+<section class="trace" aria-labelledby="trace-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="trace-title">One request, from question to result.</h2>
+      <p class="lead">The order matters more than the model. Permission comes first, evidence second, and only then does a model write anything.</p>
+    </div>
+    <div class="seq" data-seq>
+      <div class="seq-lanes" aria-hidden="true"><span>Person</span><span>Interface</span><span>Backend</span><span>Rules</span><span>Data</span><span>Model</span></div>
+      <ol>
+        <li style="--a:0;--b:1"><p><b>Ask.</b> Someone types a question or drops in a document.</p><i data-way="Person to interface"></i></li>
+        <li style="--a:1;--b:2"><p><b>Receive.</b> The backend gets every request and decides which of the parts below it needs.</p><i data-way="Interface to backend"></i></li>
+        <li style="--a:2;--b:3"><p><b>Permit.</b> What may this person see and do? Everything after this happens inside those limits.</p><i data-way="Backend to rules"></i></li>
+        <li style="--a:2;--b:4"><p><b>Find.</b> Search your documents and records for evidence.</p><i data-way="Backend to data"></i></li>
+        <li style="--a:2;--b:5"><p><b>Work.</b> The model gets that evidence and nothing else, and drafts, reads or classifies.</p><i data-way="Backend to model"></i></li>
+        <li class="is-back" style="--a:3;--b:5"><p><b>Check.</b> Your rules decide what counts as an answer, a match or a flag.</p><i data-way="Model to rules"></i></li>
+        <li class="is-back" style="--a:0;--b:3"><p><b>Return.</b> The result goes back the way it came, into the interface people already use.</p><i data-way="Rules to person"></i></li>
+      </ol>
+    </div>
   </div>
-  <div class="container footer-company">
-    <p>Enavio AI is a trading name of Enavior AI SH.P.K. | NUI 812460947 | Lipjan, Kosovo | <a href="mailto:info@enavioai.com">info@enavioai.com</a></p>
+</section>
+
+<section class="parts wrap" id="stack" aria-labelledby="parts-title">
+  <div class="blocks-head">
+    <h2 class="d-l" id="parts-title">The parts, and where we use them.</h2>
+    <p class="lead">Not a list of everything we’ve heard of. Each of these does a job in at least one of our own systems.</p>
   </div>
-  <div class="container footer-bottom">
-    <span>© 2026 Enavio AI. All rights reserved.</span>
-    <nav class="footer-legal" aria-label="Legal">
-      <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="legal.html">Legal</a>
+  <table class="matrix parts-table">
+    <thead><tr><th scope="col">Area</th><th scope="col">Part and what it does</th><th scope="col">Assistant</th><th scope="col">Document AI</th><th scope="col">ConstructAI</th></tr></thead>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="4">Artificial intelligence and language models</th><td>qwen2.5 through Ollama<span>Writes answers and reads invoices on a machine you control</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Weighted-word classifier<span>Decides what a document is, and shows why</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+      <tr><td>scikit-learn<span>Trains statistical models, to test them against simple rules</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+      <tr><td>Tesseract OCR and OpenCV<span>Read text in scans and photos, and notice a blurred one</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Retrieval and knowledge systems</th><td>Ranked keyword search<span>Finds passages by exact words, part numbers and near spellings</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+      <tr><td>Multilingual embeddings<span>Find passages by meaning, across Albanian and English</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Source checking<span>Compares every sentence with the passage it cites</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Backend engineering</th><td>Python and Django<span>The application itself: people, permissions, logic, records</span></td><td data-in="Assistant"><i>Used</i></td><td data-in="Document AI"><i>Used</i></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Django REST Framework<span>The interface other software talks to</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Celery and Redis<span>Do slow work in the background, so nobody waits for it</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="2">Frontend engineering</th><td>Server-rendered pages<span>Fast and simple, on any computer in the workshop</span></td><td data-in="Assistant"><i>Used</i></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+      <tr><td>React, Vite and Tailwind CSS<span>For screens with many moving parts</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Data and databases</th><td>PostgreSQL<span>Records, permissions and passages in one dependable place</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Row-level security<span>The database itself keeps one company’s rows from another</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+      <tr><td>pgvector<span>Stores passages in a form that can be searched by meaning</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="2">Infrastructure and deployment</th><td>Docker<span>Runs the same on a laptop, a company server or a cloud machine</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+      <tr><td>Automatic checks on every change<span>Tests, unsafe packages, leaked passwords, the build itself</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Integrations</th><td>File readers<span>PDF and Word everywhere, Excel and PowerPoint where needed</span></td><td data-in="Assistant"><i>Used</i></td><td data-in="Document AI"><i>Used</i></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>REST with token sign-in<span>How another program asks for something, and proves it may</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Excel export<span>Results in the format the office already works in</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="around" aria-labelledby="around-title">
+  <div class="around-top">
+    <img src="assets/core/frame-2200.webp?v=427c6fd5" srcset="assets/core/frame-1100.webp?v=11aa7c99 1100w, assets/core/frame-2200.webp?v=427c6fd5 2200w" sizes="100vw" width="2200" height="1027" alt="" loading="lazy" decoding="async">
+    <div class="wrap"><h2 class="d-l" id="around-title">Most of the work is around the model.</h2></div>
+  </div>
+  <div class="wrap around-list">
+    <div><h3 class="d-s">Architecture</h3><p>It decides what a model may see, what happens to its output, and what people get when it fails. Done well, changing the model later is a setting and not a rewrite.</p></div>
+    <div><h3 class="d-s">Data quality</h3><p>An outdated manual gives a confident wrong answer. So documents are approved, dated, and linked to the edition that replaces them before anyone can ask about them.</p></div>
+    <div><h3 class="d-s">Security</h3><p>Permissions apply before the search, not after it. The model never receives a document the person asking isn’t allowed to open, so it can’t give one away.</p></div>
+    <div><h3 class="d-s">Evaluation</h3><p>We write questions with known answers, including some the system should refuse, and ask them again after every change. “It seems better” is not a result.</p></div>
+    <div><h3 class="d-s">Reliability</h3><p>Things break, so we plan for it. If the model is offline, our assistant quotes the documents word for word. If a file can’t be read, it is kept and marked, not lost.</p></div>
+    <div><h3 class="d-s">Deployment</h3><p>Where the data is allowed to be decides where the system runs. Containers make a laptop, a company server and a cloud machine behave the same way.</p></div>
+  </div>
+  <p class="wrap note around-note">How a project runs, from the first conversation to launch, is on the <a class="inline" href="engineering.html#process">Engineering page</a>.</p>
+</section>
+
+<section class="end" aria-labelledby="end-title">
+  <div class="end-art" aria-hidden="true"><img src="assets/core/end-technology-2200.webp?v=7884c55e" srcset="assets/core/end-technology-1100.webp?v=d521d499 1100w, assets/core/end-technology-2200.webp?v=7884c55e 2200w" sizes="(max-width: 1019px) 180vw, 100vw" width="2200" height="1100" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap end-in">
+    <h2 class="d-l" id="end-title">Want to see this applied?</h2>
+    <p class="lead">Every layer above is drawn from systems we’ve actually built.</p>
+    <p class="actions"><a class="btn" href="work.html"><span>See the work</span><svg class="bars" viewBox="0 0 26 25.24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.26 0h25.7l-2.59 5.73H.26z"/><path d="M3.79 10h17.16l-3.94 5.73H.04z"/><path d="M0 19.24h26v6H0z"/></svg></a><a class="link" href="contact.html">Start a conversation</a></p>
+    <p class="shown end-sign"><i></i>Your message goes to <a class="inline" href="about.html#founder">Qefser Karpuzi</a>, the person who would design and build the system.</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-top">
+    <div class="foot-id">
+      <a class="brand" href="index.html" aria-label="Enavio AI, home"><svg class="wordmark" viewBox="0 0 798 175" width="110" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.1 2.5L176.9 2.5L159.5 41L4.1 41ZM27.8 69.7L143.2 69.7L116.7 108.2L2.6 108.2ZM2.3 131.8L177.2 131.8L177.2 172.2L2.3 172.2ZM285.8 53.9Q299.2 53.9 309.8 59.5Q320.4 65 326.3 75.9Q332.3 86.7 332.3 102.1L332.3 102.1L332.3 168.7L309.1 168.7L309.1 105.6Q309.1 90.4 301.5 82.3Q293.9 74.2 280.7 74.2L280.7 74.2Q267.6 74.2 259.9 82.3Q252.1 90.4 252.1 105.6L252.1 105.6L252.1 168.7L228.7 168.7L228.7 55.8L252.1 55.8L252.1 68.7Q257.9 61.7 266.8 57.8Q275.8 53.9 285.8 53.9L285.8 53.9ZM354.9 111.6Q354.9 94.6 362 81.4Q369.1 68.3 381.3 61Q393.6 53.7 408.4 53.7L408.4 53.7Q421.7 53.7 431.7 59Q441.7 64.2 447.6 72L447.6 72L447.6 55.6L471.3 55.6L471.3 168.7L447.6 168.7L447.6 151.8Q441.7 159.8 431.4 165.2Q421.1 170.5 408 170.5L408 170.5Q393.4 170.5 381.2 163Q369.1 155.5 362 142.1Q354.9 128.6 354.9 111.6L354.9 111.6ZM447.6 112Q447.6 100.3 442.8 91.7Q438 83.1 430.2 78.6Q422.4 74.1 413.3 74.1L413.3 74.1Q404.3 74.1 396.5 78.5Q388.6 82.9 383.8 91.4Q379 99.9 379 111.6L379 111.6Q379 123.3 383.8 132.1Q388.6 141 396.6 145.6Q404.5 150.2 413.3 150.2L413.3 150.2Q422.4 150.2 430.2 145.7Q438 141.2 442.8 132.4Q447.6 123.7 447.6 112L447.6 112ZM521.3 55.7L553.2 147.8L585.1 55.7L609.8 55.7L566.9 168.7L539.1 168.7L496.3 55.7L521.3 55.7ZM640.7 40.7Q634.4 40.7 630.1 36.4Q625.7 32.1 625.7 25.7L625.7 25.7Q625.7 19.4 630.1 15.1Q634.4 10.7 640.7 10.7L640.7 10.7Q646.9 10.7 651.2 15.1Q655.5 19.4 655.5 25.7L655.5 25.7Q655.5 32.1 651.2 36.4Q646.9 40.7 640.7 40.7L640.7 40.7ZM628.8 55.7L652.2 55.7L652.2 168.7L628.8 168.7L628.8 55.7ZM737 170.5Q720.9 170.5 708 163.2Q695.1 155.9 687.7 142.7Q680.3 129.5 680.3 112L680.3 112Q680.3 94.8 687.9 81.4Q695.5 68.1 708.6 60.9Q721.8 53.7 738 53.7L738 53.7Q754.2 53.7 767.4 60.9Q780.5 68.1 788.1 81.4Q795.7 94.8 795.7 112L795.7 112Q795.7 129.3 787.9 142.6Q780.1 155.9 766.7 163.2Q753.2 170.5 737 170.5L737 170.5ZM737 150.2Q746 150.2 753.9 145.9Q761.8 141.6 766.8 132.9Q771.7 124.3 771.7 112L771.7 112Q771.7 99.7 767 91.2Q762.2 82.7 754.4 78.4Q746.6 74.1 737.6 74.1L737.6 74.1Q728.5 74.1 720.8 78.4Q713.1 82.7 708.6 91.2Q704.1 99.7 704.1 112L704.1 112Q704.1 130.3 713.4 140.2Q722.8 150.2 737 150.2L737 150.2Z"/></svg></a>
+      <p>An independent AI engineering company. We design, build and integrate intelligent systems for businesses that work with real documents and real data.</p>
+      <p class="foot-time" data-clock="Europe/Belgrade" hidden></p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="engineering.html">Engineering</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Systems</h2>
+        <ul>
+          <li><a href="assistant.html">Industrial AI Assistant</a></li>
+          <li><a href="work.html#document-ai">Document AI System</a></li>
+          <li><a href="work.html#constructai">ConstructAI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="contact.html">Start a conversation</a></li>
+          <li><a href="mailto:info@enavioai.com">info@enavioai.com</a></li>
+          <li><a href="https://www.linkedin.com/in/qefser-karpuzi-9437a7327/" rel="me noopener" target="_blank">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
     </nav>
   </div>
+  <div class="wrap" aria-hidden="true"><div class="foot-mark"></div></div>
+  <div class="wrap foot-end">
+    <p>Enavio AI is a trading name of Enavior AI SH.P.K., Lipjan, Kosovo. NUI 812460947.</p>
+    <p class="foot-law"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a><span>© 2026 Enavio AI</span></p>
+  </div>
 </footer>
-
-<script src="script.js"></script>
 </body>
 </html>

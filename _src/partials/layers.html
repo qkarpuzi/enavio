@@ -1,0 +1,36 @@
+<div class="arch-body" data-layers>
+      <div class="arch-stage" data-core="open">
+        <i class="arch-frame" data-core-frame>{{> still-open}}</i>
+      </div>
+      <svg class="arch-lines" aria-hidden="true" focusable="false"></svg>
+      <ol class="arch-list">
+        <li style="--x:71.2%;--y:13.6%">
+          <h3><button type="button" aria-expanded="false" aria-controls="layer-sources"><i></i><span>Data sources</span></button></h3>
+          <div class="arch-text" id="layer-sources"><div><p class="arch-name" aria-hidden="true">Data sources</p><p>Where information starts: PDFs, scans, office files, databases, messages from other software. The first question is what arrives, who owns it and who may see it.</p></div></div>
+        </li>
+        <li style="--x:70.9%;--y:24.8%">
+          <h3><button type="button" aria-expanded="false" aria-controls="layer-processing"><i></i><span>Data processing</span></button></h3>
+          <div class="arch-text" id="layer-processing"><div><p class="arch-name" aria-hidden="true">Data processing</p><p>Reading, cleaning and structuring. OCR for scans, parsing for files, long documents split into passages, quality checked before anything moves on. A weak step here shows up later as a wrong answer.</p></div></div>
+        </li>
+        <li style="--x:72.3%;--y:38.9%">
+          <h3><button type="button" aria-expanded="false" aria-controls="layer-models"><i></i><span>Intelligence and models</span></button></h3>
+          <div class="arch-text" id="layer-models"><div><p class="arch-name" aria-hidden="true">Intelligence and models</p><p>The part that reads, classifies, extracts and writes. We use the smallest model that does the job reliably, run it locally when data should stay in-house, and use plain rules where rules do better.</p></div></div>
+        </li>
+        <li style="--x:68.4%;--y:53%">
+          <h3><button type="button" aria-expanded="false" aria-controls="layer-retrieval"><i></i><span>Retrieval and reasoning</span></button></h3>
+          <div class="arch-text" id="layer-retrieval"><div><p class="arch-name" aria-hidden="true">Retrieval and reasoning</p><p>Finding the evidence before writing the answer. Search inside approved content, permissions applied first, and a check that every statement is supported by a passage that was found.</p></div></div>
+        </li>
+        <li style="--x:71.6%;--y:63.1%">
+          <h3><button type="button" aria-expanded="false" aria-controls="layer-logic"><i></i><span>Application logic</span></button></h3>
+          <div class="arch-text" id="layer-logic"><div><p class="arch-name" aria-hidden="true">Application logic</p><p>The rules of the business: roles, approvals, validation, a record of who did what, and what happens when the system isn’t sure. This is what turns a model into something people can rely on.</p></div></div>
+        </li>
+        <li style="--x:69.7%;--y:72.1%">
+          <h3><button type="button" aria-expanded="false" aria-controls="layer-integrations"><i></i><span>Integrations</span></button></h3>
+          <div class="arch-text" id="layer-integrations"><div><p class="arch-name" aria-hidden="true">Integrations</p><p>The connections to everything around it: APIs, background jobs, imports and exports. Results should land in the tools people already use, not in one more place to check.</p></div></div>
+        </li>
+        <li style="--x:72.8%;--y:82.3%">
+          <h3><button type="button" aria-expanded="false" aria-controls="layer-infrastructure"><i></i><span>Deployment and infrastructure</span></button></h3>
+          <div class="arch-text" id="layer-infrastructure"><div><p class="arch-name" aria-hidden="true">Deployment and infrastructure</p><p>Where it runs and how it stays dependable: containers, databases, and tests that run on every change. On your own machine, your own server, or in the cloud, depending on where the data is allowed to be.</p></div></div>
+        </li>
+      </ol>
+    </div>

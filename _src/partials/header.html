@@ -1,0 +1,39 @@
+<header class="head" data-head>
+  <div class="head-in">
+    <a class="brand" href="index.html" aria-label="Enavio AI, home">{{> wordmark}}</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html"{{on-home}}>Home</a></li>
+        <li><a href="engineering.html"{{on-engineering}}>Engineering</a></li>
+        <li class="has-panel" data-panel>
+          <a href="work.html"{{on-work}}>Work</a><button type="button" class="panel-btn" aria-expanded="false" aria-controls="work-panel"><span class="sr">Products and projects</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <div class="panel" id="work-panel">
+            <a href="assistant.html"{{on-assistant}}><strong>Industrial AI Assistant</strong><span>Our product. Answers from approved documents, with the source.</span></a>
+            <a href="work.html#document-ai"><strong>Document AI System</strong><span>Reads, classifies and files office documents.</span></a>
+            <a href="work.html#constructai"><strong>ConstructAI</strong><span>Risk visibility for construction projects. In development.</span></a>
+          </div>
+        </li>
+        <li><a href="technology.html"{{on-technology}}>Technology</a></li>
+        <li><a href="about.html"{{on-about}}>About</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-s head-cta" href="contact.html"{{on-contact}}><span>Contact</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Menu</span><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" data-menu inert>
+  <nav aria-label="Menu">
+    <ul class="menu-main">
+      <li><a href="index.html"{{on-home}}>Home</a></li>
+      <li><a href="engineering.html"{{on-engineering}}>Engineering</a></li>
+      <li><a href="work.html"{{on-work}}>Work</a></li>
+      <li><a href="technology.html"{{on-technology}}>Technology</a></li>
+      <li><a href="about.html"{{on-about}}>About</a></li>
+      <li><a href="contact.html"{{on-contact}}>Contact</a></li>
+    </ul>
+    <div class="menu-more">
+      <a href="assistant.html"{{on-assistant}}><strong>Industrial AI Assistant</strong><span>Our product, onboarding pilot partners</span></a>
+      <a href="mailto:{{email}}">{{email}}</a>
+    </div>
+  </nav>
+</div>

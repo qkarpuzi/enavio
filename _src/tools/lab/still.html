@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:"Plex Mono";src:url(/assets/fonts/plex-mono.woff2)}html,body{margin:0;background:#080A0D}.core-canvas{position:absolute;inset:0;width:100%;height:100%}[data-core]{position:relative}[data-core-frame]{position:absolute;display:block}</style><body>
+<script type="module">
+import { createCore, tierFor } from '/assets/js/core/stage.js';
+window.shoot=async(o)=>{ document.querySelectorAll('[data-core]').forEach(e=>e.remove()); const h=document.createElement('div'); h.dataset.core=o.view; h.style.cssText=`width:${o.w}px;height:${o.h}px`; h.innerHTML=`<i data-core-frame style="left:${o.x}px;top:${o.y}px;width:${o.s}px;height:${o.s}px"></i>`; document.body.append(h);
+ const core=await createCore({still:true,tier:{...tierFor(1920),ratio:2,pixels:4e7,shadow:4096,segments:128}}); core.attach(h); const c=core.snapshot({clock:0,progress:o.p}); const url=c.toDataURL('image/png'); const a=[]; for(let i=0;i<7;i++){const q=core.anchor(i,1,{});a.push([+((q.x-o.x)/o.s*100).toFixed(1),+((q.y-o.y)/o.s*100).toFixed(1)]);} const size=[c.width,c.height]; core.dispose(); return {url,a,size}; };
+window.ready=true;
+</script>

@@ -1,0 +1,95 @@
+<!--{
+  "title": "Technology and Architecture of Our AI Systems | Enavio AI",
+  "description": "The seven layers behind the AI systems we build, how one request travels through them, which technologies we use where, and how we test and secure them.",
+  "nav": "technology", "order": 4, "crumb": "Technology", "bodyClass": "inner",
+  "og": "assets/og/technology.jpg", "ogAlt": "The Intelligence Core opened into seven layers, with the words Every system needs an architecture.",
+  "endArt": "end-technology", "endSign": true, "endTitle": "Want to see this applied?", "endText": "Every layer above is drawn from systems we’ve actually built.", "endHref": "work.html", "endAction": "See the work", "endLink": "contact.html", "endLinkText": "Start a conversation"
+}-->
+<section class="ph wrap sys" aria-labelledby="page-title">
+  {{breadcrumbs}}
+  <h1 class="d-h" id="page-title">Every system needs an architecture.</h1>
+  {{> systems}}
+</section>
+
+<section class="trace" aria-labelledby="trace-title">
+  <div class="wrap">
+    <div class="blocks-head">
+      <h2 class="d-l" id="trace-title">One request, from question to result.</h2>
+      <p class="lead">The order matters more than the model. Permission comes first, evidence second, and only then does a model write anything.</p>
+    </div>
+    <div class="seq" data-seq>
+      <div class="seq-lanes" aria-hidden="true"><span>Person</span><span>Interface</span><span>Backend</span><span>Rules</span><span>Data</span><span>Model</span></div>
+      <ol>
+        <li style="--a:0;--b:1"><p><b>Ask.</b> Someone types a question or drops in a document.</p><i data-way="Person to interface"></i></li>
+        <li style="--a:1;--b:2"><p><b>Receive.</b> The backend gets every request and decides which of the parts below it needs.</p><i data-way="Interface to backend"></i></li>
+        <li style="--a:2;--b:3"><p><b>Permit.</b> What may this person see and do? Everything after this happens inside those limits.</p><i data-way="Backend to rules"></i></li>
+        <li style="--a:2;--b:4"><p><b>Find.</b> Search your documents and records for evidence.</p><i data-way="Backend to data"></i></li>
+        <li style="--a:2;--b:5"><p><b>Work.</b> The model gets that evidence and nothing else, and drafts, reads or classifies.</p><i data-way="Backend to model"></i></li>
+        <li class="is-back" style="--a:3;--b:5"><p><b>Check.</b> Your rules decide what counts as an answer, a match or a flag.</p><i data-way="Model to rules"></i></li>
+        <li class="is-back" style="--a:0;--b:3"><p><b>Return.</b> The result goes back the way it came, into the interface people already use.</p><i data-way="Rules to person"></i></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="parts wrap" id="stack" aria-labelledby="parts-title">
+  <div class="blocks-head">
+    <h2 class="d-l" id="parts-title">The parts, and where we use them.</h2>
+    <p class="lead">Not a list of everything we’ve heard of. Each of these does a job in at least one of our own systems.</p>
+  </div>
+  <table class="matrix parts-table">
+    <thead><tr><th scope="col">Area</th><th scope="col">Part and what it does</th><th scope="col">Assistant</th><th scope="col">Document AI</th><th scope="col">ConstructAI</th></tr></thead>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="4">Artificial intelligence and language models</th><td>qwen2.5 through Ollama<span>Writes answers and reads invoices on a machine you control</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Weighted-word classifier<span>Decides what a document is, and shows why</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+      <tr><td>scikit-learn<span>Trains statistical models, to test them against simple rules</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+      <tr><td>Tesseract OCR and OpenCV<span>Read text in scans and photos, and notice a blurred one</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Retrieval and knowledge systems</th><td>Ranked keyword search<span>Finds passages by exact words, part numbers and near spellings</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+      <tr><td>Multilingual embeddings<span>Find passages by meaning, across Albanian and English</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Source checking<span>Compares every sentence with the passage it cites</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Backend engineering</th><td>Python and Django<span>The application itself: people, permissions, logic, records</span></td><td data-in="Assistant"><i>Used</i></td><td data-in="Document AI"><i>Used</i></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Django REST Framework<span>The interface other software talks to</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Celery and Redis<span>Do slow work in the background, so nobody waits for it</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="2">Frontend engineering</th><td>Server-rendered pages<span>Fast and simple, on any computer in the workshop</span></td><td data-in="Assistant"><i>Used</i></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+      <tr><td>React, Vite and Tailwind CSS<span>For screens with many moving parts</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Data and databases</th><td>PostgreSQL<span>Records, permissions and passages in one dependable place</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Row-level security<span>The database itself keeps one company’s rows from another</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+      <tr><td>pgvector<span>Stores passages in a form that can be searched by meaning</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="2">Infrastructure and deployment</th><td>Docker<span>Runs the same on a laptop, a company server or a cloud machine</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+      <tr><td>Automatic checks on every change<span>Tests, unsafe packages, leaked passwords, the build itself</span></td><td data-in="Assistant"><i>Used</i></td><td></td><td></td></tr>
+    </tbody>
+    <tbody>
+      <tr><th scope="rowgroup" rowspan="3">Integrations</th><td>File readers<span>PDF and Word everywhere, Excel and PowerPoint where needed</span></td><td data-in="Assistant"><i>Used</i></td><td data-in="Document AI"><i>Used</i></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>REST with token sign-in<span>How another program asks for something, and proves it may</span></td><td></td><td></td><td data-in="ConstructAI"><i>Used</i></td></tr>
+      <tr><td>Excel export<span>Results in the format the office already works in</span></td><td></td><td data-in="Document AI"><i>Used</i></td><td></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="around" aria-labelledby="around-title">
+  <div class="around-top">
+    <img src="{{asset assets/core/frame-2200.webp}}" srcset="{{asset assets/core/frame-1100.webp}} 1100w, {{asset assets/core/frame-2200.webp}} 2200w" sizes="100vw" width="2200" height="1027" alt="" loading="lazy" decoding="async">
+    <div class="wrap"><h2 class="d-l" id="around-title">Most of the work is around the model.</h2></div>
+  </div>
+  <div class="wrap around-list">
+    <div><h3 class="d-s">Architecture</h3><p>It decides what a model may see, what happens to its output, and what people get when it fails. Done well, changing the model later is a setting and not a rewrite.</p></div>
+    <div><h3 class="d-s">Data quality</h3><p>An outdated manual gives a confident wrong answer. So documents are approved, dated, and linked to the edition that replaces them before anyone can ask about them.</p></div>
+    <div><h3 class="d-s">Security</h3><p>Permissions apply before the search, not after it. The model never receives a document the person asking isn’t allowed to open, so it can’t give one away.</p></div>
+    <div><h3 class="d-s">Evaluation</h3><p>We write questions with known answers, including some the system should refuse, and ask them again after every change. “It seems better” is not a result.</p></div>
+    <div><h3 class="d-s">Reliability</h3><p>Things break, so we plan for it. If the model is offline, our assistant quotes the documents word for word. If a file can’t be read, it is kept and marked, not lost.</p></div>
+    <div><h3 class="d-s">Deployment</h3><p>Where the data is allowed to be decides where the system runs. Containers make a laptop, a company server and a cloud machine behave the same way.</p></div>
+  </div>
+  <p class="wrap note around-note">How a project runs, from the first conversation to launch, is on the <a class="inline" href="engineering.html#process">Engineering page</a>.</p>
+</section>
+
+{{> end}}

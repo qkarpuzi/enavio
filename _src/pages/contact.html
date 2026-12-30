@@ -1,0 +1,106 @@
+<!--{
+  "title": "Contact: Discuss an AI Engineering Project | Enavio AI",
+  "description": "Tell Enavio AI what needs to be engineered: document intelligence, an AI knowledge system, analytics or AI integration. Write by form or email.",
+  "nav": "contact", "order": 7, "crumb": "Contact", "pageType": "ContactPage", "bodyClass": "inner page-contact",
+  "og": "assets/og/contact.jpg", "ogAlt": "The words Let’s discuss what needs to be engineered above the intake plate of the Intelligence Core.",
+  "preload": "<link rel=\"preload\" as=\"image\" href=\"{{asset assets/core/intake-2200.webp}}\" imagesrcset=\"{{asset assets/core/intake-1100.webp}} 1100w, {{asset assets/core/intake-2200.webp}} 2200w\" imagesizes=\"(max-width: 819px) 120vw, 84vw\" type=\"image/webp\" media=\"(min-width: 820px)\">\n"
+}-->
+<section class="ct" aria-labelledby="page-title">
+  <div class="ct-art" aria-hidden="true"><img src="{{asset assets/core/intake-2200.webp}}" srcset="{{asset assets/core/intake-1100.webp}} 1100w, {{asset assets/core/intake-2200.webp}} 2200w" sizes="(max-width: 819px) 120vw, 84vw" width="2200" height="1320" alt="" decoding="async"></div>
+  <div class="wrap ct-in">
+    <div class="ct-text">
+      {{breadcrumbs}}
+      <h1 class="d-l" id="page-title">Let’s discuss what needs to be engineered.</h1>
+      <p class="lead">Whether you’re exploring an AI initiative, modernizing an existing system, or facing a complex operational challenge, we’d like to understand the problem.</p>
+      <p class="ct-mail"><span>Or write to us directly</span><a href="mailto:{{email}}">{{email}}</a></p>
+    </div>
+
+    <div class="ct-sheet" data-form>
+      <form class="ask" id="inquiry" method="post" accept-charset="utf-8" {{#if formKey}}action="{{formEndpoint}}" data-endpoint="{{formEndpoint}}" data-key="{{formKey}}"{{else}}action="mailto:{{email}}?subject=Enavio%20AI%20inquiry" enctype="text/plain"{{/if}} data-email="{{email}}" aria-labelledby="form-title">
+        <div class="ask-head"><h2 id="form-title">Project inquiry</h2><span data-today></span></div>
+
+        <fieldset class="ask-topic" data-field="inquiry">
+          <legend>What is it about?</legend>
+          <div class="ask-options">
+            <label><input type="radio" name="inquiry" value="Document intelligence" data-topic="document-intelligence" required><span>Document intelligence</span></label>
+            <label><input type="radio" name="inquiry" value="AI integration" data-topic="integration"><span>AI integration</span></label>
+            <label><input type="radio" name="inquiry" value="AI knowledge system" data-topic="knowledge-systems"><span>AI knowledge system</span></label>
+            <label><input type="radio" name="inquiry" value="Analytics and risk" data-topic="intelligent-analytics"><span>Analytics and risk</span></label>
+            <label><input type="radio" name="inquiry" value="Industrial AI Assistant pilot" data-topic="pilot"><span>Industrial AI Assistant pilot</span></label>
+            <label><input type="radio" name="inquiry" value="Something else" data-topic="other"><span>Something else</span></label>
+          </div>
+          <p class="ask-error" id="inquiry-error" hidden></p>
+        </fieldset>
+
+        <div class="ask-field" data-field="message">
+          <label for="f-message">What needs to be solved?</label>
+          <p class="ask-hint" id="message-hint">The documents, the questions people keep asking, the records that don’t reconcile. A few sentences are enough.</p>
+          <textarea id="f-message" name="message" rows="5" maxlength="5000" required aria-describedby="message-hint"></textarea>
+          <p class="ask-error" id="message-error" hidden></p>
+        </div>
+
+        <div class="ask-pair">
+          <div class="ask-field" data-field="name">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+            <p class="ask-error" id="name-error" hidden></p>
+          </div>
+          <div class="ask-field" data-field="company">
+            <label for="f-company">Company <span>(optional)</span></label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
+          </div>
+        </div>
+        <div class="ask-field" data-field="email">
+          <label for="f-email">Business email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="200" required>
+          <p class="ask-error" id="email-error" hidden></p>
+        </div>
+
+        {{#if formKey}}<div class="ask-trap" aria-hidden="true"><label for="f-check">Leave this empty</label><input id="f-check" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="access_key" value="{{formKey}}">
+        <input type="hidden" name="subject" value="Enavio AI inquiry from the website">
+        <input type="hidden" name="redirect" value="{{origin}}/message-sent.html">
+        {{/if}}<div class="ask-fail" role="alert" data-fail hidden></div>
+
+        <div class="ask-send">
+          {{#if formKey}}<button type="submit" class="btn"><span data-label>Send message</span>{{> bars}}</button>
+          <p>Delivered to our mailbox by {{formService}} and used only to answer you. <a href="privacy.html">Privacy</a></p>{{else}}<button type="submit" class="btn"><span data-label>Open in your email app</span>{{> bars}}</button>
+          <p>Your message is filled in there, and you press Send. This website stores nothing. <a href="privacy.html">Privacy</a></p>{{/if}}
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="ct-next wrap" aria-labelledby="next-title">
+  <h2 class="d-m" id="next-title">What happens after you write</h2>
+  <ol class="process-list ct-steps">
+    <li><h3 class="d-s">An engineer reads it</h3><p>Your message goes to Qefser Karpuzi, the person who would design and build the system.</p></li>
+    <li><h3 class="d-s">You get a reply by email</h3><p>With questions about the problem, or a suggestion for a call to go through it.</p></li>
+    <li><h3 class="d-s">We talk about scope and fit</h3><p>What the system needs to do, whether it is feasible, and whether we are the right people for it. No sales pitch.</p></li>
+  </ol>
+</section>
+
+<section class="ct-pilot" aria-labelledby="pilot-title">
+  <div class="wrap ct-pilot-in">
+    <h2 class="d-m" id="pilot-title">Interested in the Industrial AI Assistant?</h2>
+    <div>
+      <p class="lead">We are onboarding pilot partners: a small set of your own documents and a few technicians asking real questions.</p>
+      <p class="actions"><a class="link" href="contact.html?topic=pilot#inquiry" data-pick="pilot">Request a pilot</a><a class="link" href="assistant.html">About the product</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="reg wrap" aria-labelledby="reg-title">
+  <div class="reg-head">
+    <h2 class="d-m" id="reg-title">Company details</h2>
+    <p>Enavio AI is a trading name of {{legalName}}, a company registered in Kosovo.</p>
+  </div>
+  <dl>
+    <div><dt>Legal name</dt><dd>{{legalName}}</dd></div>
+    <div><dt>Registration number (NUI)</dt><dd>812460947</dd></div>
+    <div><dt>Location</dt><dd>Lipjan, Kosovo</dd></div>
+    <div><dt>Email</dt><dd><a class="inline" href="mailto:{{email}}">{{email}}</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a class="inline" href="{{linkedin}}" rel="me noopener" target="_blank">Qefser Karpuzi<span class="sr"> (opens in a new tab)</span></a></dd></div>
+  </dl>
+</section>

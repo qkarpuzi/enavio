@@ -1,0 +1,10 @@
+// node unseen.mjs   walks every page on short, zoomed and ordinary screens and lists text that is still invisible after it was on screen
+import { chromium } from 'playwright-core';
+const pages=['','engineering.html','work.html','technology.html','about.html','contact.html','assistant.html'], sizes=[[740,360],[320,256],[390,844],[1440,900]], jobs=sizes.flatMap(s=>pages.map(p=>[p,...s]));
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--disable-gpu','--disable-3d-apis']}); let bad=0;
+await Promise.all(Array.from({length:7},async()=>{ while(jobs.length){ const [u,w,h]=jobs.shift(); const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<800,isMobile:w<800}); const p=await c.newPage(); await p.goto('http://localhost:4173/'+u,{waitUntil:'load'}); await p.waitForTimeout(300);
+ const r=await p.evaluate(async()=>{ document.documentElement.style.scrollBehavior='auto'; const H=()=>document.documentElement.scrollHeight; for(let y=0;y<H();y+=innerHeight*.45){ scrollTo(0,y); await new Promise(r=>setTimeout(r,45)); } await new Promise(r=>setTimeout(r,2600));
+  const out=[]; const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT); for(let n;n=w.nextNode();){ const t=n.data.trim(); if(t.length<2) continue; const e=n.parentElement; if(e.closest('li')?.querySelector('[aria-expanded=false]')||e.closest('[hidden],dialog,.sr,script,style,svg,[aria-hidden=true],.lightbox,noscript')||!e.getClientRects().length) continue; let o=1; for(let a=e;a;a=a.parentElement) o*=+getComputedStyle(a).opacity; const s=getComputedStyle(e); if(o<.45||s.visibility==='hidden') out.push(e.tagName.toLowerCase()+'.'+(e.className||e.parentElement.className)+' "'+t.slice(0,28)+'" '+o.toFixed(2)); }
+  return out; });
+ bad+=r.length; console.log(`${(u||'index').padEnd(18)} ${w}x${h}`.padEnd(30),r.length?r.length+' INVISIBLE: '+r.slice(0,5).join('; '):'ok'); await c.close(); } }));
+console.log(bad?bad+' texts stay invisible':'nothing stays invisible'); await b.close();

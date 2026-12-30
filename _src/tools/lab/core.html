@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:"Plex Mono";src:url(/assets/fonts/plex-mono.woff2)}html,body{margin:0;background:#080A0D}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import * as T from '/assets/vendor/three.r188.min.js';
+import { buildModel } from '/assets/js/core/model.js';
+import { STUDIO } from '/assets/js/core/materials.js';
+import { studio, disposeScene, lightRig, tabletop } from '/assets/js/core/studio.js';
+const c=document.getElementById('c');
+const r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});
+const TM={aces:T.ACESFilmicToneMapping,agx:T.AgXToneMapping,neutral:T.NeutralToneMapping};
+r.shadowMap.enabled=true; r.shadowMap.type=T.PCFShadowMap;
+const scene=new T.Scene();
+const pm=new T.PMREMGenerator(r); const st=studio(); scene.environment=pm.fromScene(st,0.008,0.1,60).texture; disposeScene(st);
+const model=await buildModel({anisotropy:true,segments:128,maxAnisotropy:16,lettering:1});
+const pivot=new T.Group(); pivot.add(model.root); scene.add(pivot);
+const rig=lightRig(scene,{shadow:4096}); const table=tabletop(5.2); scene.add(table);
+const cam=new T.PerspectiveCamera(20,1,0.1,60);
+window.pose=(o)=>{ if(o.banks||o.amb){ scene.environment.dispose(); const st=studio(o.banks||undefined,o.amb||0.022); scene.environment=pm.fromScene(st,o.sigma||0.008,0.1,60).texture; disposeScene(st);} 
+ if(o.col) model.layers.forEach(L=>{for(const k in o.col) L.mat[k].color.setHex(o.col[k]);});
+ if(o.rough) model.layers.forEach(L=>{for(const k in o.rough) L.mat[k].roughness=o.rough[k];});
+ if(o.key!=null) rig.key.intensity=o.key; if(o.keyPos) rig.key.position.set(...o.keyPos); if(o.side!=null) rig.side.intensity=o.side; if(o.inner!=null) rig.inner.forEach(l=>l.intensity=o.inner); if(o.tableCol) table.material.color.setHex(o.tableCol); scene.environmentIntensity=o.env??1; const w=o.w||1000,h=o.h||1000; r.setPixelRatio(o.dpr||1); r.setSize(w,h); r.toneMapping=TM[o.tm||'aces']; r.toneMappingExposure=o.exp||1; cam.aspect=w/h; cam.fov=o.fov||20;
+ STUDIO.uDrift.value=o.drift||0; STUDIO.uAlike.value=o.alike||0; scene.environmentRotation.y=o.drift||0; STUDIO.uFocus.value.set(o.d||9.2,o.fall??0.35);
+ STUDIO.uFront.value=o.front==null?1e6:o.front*w*(o.dpr||1); model.draw(o.front!=null); model.shaft.material.uniforms.uPower.value=o.power??1; if(o.pos){ model.explode=-1; model.place(o.pos.map(v=>-v)); } else { model.explode=-1; model.setExplode(o.e||0); } if(o.lit) model.layers.forEach((L,i)=>L.uniforms.uLight.value=o.lit[i]); model.update(o.t||0); pivot.rotation.y=(o.yaw??32)*Math.PI/180;
+ rig.inner[0].position.set(0,model.layers[2].y,0); rig.inner[1].position.set(0,model.layers[4].y-0.1,0);
+ table.visible=!!o.table; table.position.y=model.bottom-0.05; model.mirror?.(!!o.table);
+ const el=(o.el??20)*Math.PI/180, d=o.d||9.2; const ty=o.ty||0;
+ cam.position.set(0,Math.sin(el)*d+ty,Math.cos(el)*d); cam.up.set(0,1,0); if(el>1.5) cam.up.set(0,0,-1); if(o.roll) cam.up.set(1,0,0); cam.lookAt(0,ty,0);
+ cam.setViewOffset(w,h,(o.sx||0)*w,(o.sy||0)*h,w,h); cam.updateProjectionMatrix();
+ model.layers.forEach((L,i)=>{L.uniforms.uDim.value=(o.dim==null||i===o.dim)?0:1;L.uniforms.uActive.value=i===o.dim?1:0});
+ r.shadowMap.needsUpdate=true; r.render(scene,cam); return {tris:r.info.render.triangles,calls:r.info.render.calls,programs:r.info.programs.length}; };
+window.ready=true;
+</script>

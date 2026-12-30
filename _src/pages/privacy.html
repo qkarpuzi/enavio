@@ -1,0 +1,45 @@
+<!--{
+  "title": "Privacy Policy | Enavio AI",
+  "description": "What information the Enavio AI website collects, how it is used, and how to have it deleted.",
+  "nav": "", "order": 20, "crumb": "Privacy", "bodyClass": "inner"
+}-->
+<article class="wrap doc" aria-labelledby="page-title">
+  <header class="doc-head">
+    {{breadcrumbs}}
+    <h1 class="d-l" id="page-title">Privacy Policy</h1>
+    <p>Last updated: December 2026</p>
+  </header>
+  <section>
+    <h2>In short</h2>
+    <div>
+      <p>Enavio AI (“we”, “us”) respects your privacy. This site has no sign-in, no tracking cookies and no analytics. We only receive what you choose to send us, and we use it to answer you.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What we collect</h2>
+    <div>
+      {{#if formKey}}<p><strong>The contact form.</strong> When you press “Send message”, we receive the type of inquiry, your message, your name, your email address and, if you add it, your company. The website has no database of its own. The form is passed on by {{formService}}, a service that turns it into an email to our mailbox and can keep a copy for a limited time. Until you press the button, nothing you type leaves your browser.</p>{{else}}<p><strong>The contact form.</strong> The form on our contact page writes an email for you. It opens your own email app with the message filled in, and nothing is sent until you press Send there. What you type is not transmitted to or stored by this website.</p>{{/if}}
+      <p><strong>Email.</strong> If you write to us, we receive your message, your email address and anything else you include, like with any other email.</p>
+      <p><strong>Hosting logs.</strong> The website is hosted on GitHub Pages. Like other hosts, GitHub keeps server logs, including IP addresses, for security.</p>
+      <p>We do not use tracking cookies, advertising trackers or third-party analytics. Fonts, images and scripts are served from this website itself.</p>
+    </div>
+  </section>
+  <section>
+    <h2>How we use it</h2>
+    <div>
+      <p>We use what you send only to respond to your inquiry and to discuss a possible project. We do not sell, rent or share your information with third parties for marketing purposes.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Your rights</h2>
+    <div>
+      <p>You can ask us at any time to delete the information you’ve sent us. Write to <a class="inline" href="mailto:{{email}}">{{email}}</a>.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <div>
+      <p>Questions about this policy can be sent to <a class="inline" href="mailto:{{email}}">{{email}}</a>. The company behind this website is named on the <a class="inline" href="legal.html">Legal page</a>.</p>
+    </div>
+  </section>
+</article>

@@ -1,508 +1,251 @@
 /* ==========================================================
-   ENAVIO AI — script.js
-   Modules:
-   - navbar scroll state
-   - mobile menu
-   - founder bio "Read more" toggle
-   - scroll reveal (IntersectionObserver)
-   - hero particle network (mouse-reactive)
-   - final CTA ambient canvas
-   - timeline scroll progress
-   - magnetic buttons
+   Enavio AI: site behaviour (ES module)
+   Every page works without this file. It adds the menu, the
+   live Core and the small demonstrations, and loads each part
+   only on pages that have it.
    ========================================================== */
 
-(function () {
-  "use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const root = document.documentElement;
 
-  var prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  var isTouchDevice = window.matchMedia("(hover: none)").matches;
+/* ---------- Header ---------- */
 
-  /* ---------- Navbar scroll state ---------- */
+const head = $("[data-head]");
+const onScroll = () => head.classList.toggle("is-solid", window.scrollY > 24);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-  function initNavbarScroll() {
-    var navbar = document.getElementById("navbar");
-    if (!navbar) return;
+for (const item of $$("[data-panel]")) {
+  const btn = $(".panel-btn", item);
+  const set = (open) => btn.setAttribute("aria-expanded", String(open));
+  const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+  let timer;
+  btn.addEventListener("click", () => set(!isOpen()));
+  item.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(() => set(true), 90); } });
+  item.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(() => set(false), 220); } });
+  item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget)) set(false); });
+  item.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { set(false); btn.focus(); } });
+  document.addEventListener("pointerdown", (e) => { if (!item.contains(e.target)) set(false); });
+}
 
-    function update() {
-      navbar.classList.toggle("scrolled", window.scrollY > 24);
-    }
+/* ---------- Menu on small screens ---------- */
 
+const menu = $("[data-menu]"), menuBtn = $("[data-menu-btn]");
+if (menu && menuBtn) {
+  $$(".menu-main li", menu).forEach((li, i) => li.style.setProperty("--i", i));
+  $(".menu-more", menu).style.setProperty("--i", 6);
+  const outside = $$("main, .foot, .skip");
+  const set = (open) => {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("is-open", open);
+    menu.inert = !open;
+    root.classList.toggle("menu-open", open);
+    root.style.overflow = open ? "hidden" : "";
+    outside.forEach((el) => { el.inert = open; });
+  };
+  const isOpen = () => menuBtn.getAttribute("aria-expanded") === "true";
+  menuBtn.addEventListener("click", () => set(!isOpen()));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { set(false); menuBtn.focus(); } });
+  matchMedia("(min-width: 1020px)").addEventListener("change", (e) => { if (e.matches && isOpen()) set(false); });
+}
+
+/* ---------- Things that react once they are on screen ---------- */
+
+const seen = new IntersectionObserver((entries) => {
+  // a third of it is showing or, where it is taller than the screen allows, it fills a good part of the screen
+  for (const e of entries) if (e.intersectionRatio >= 0.35 || e.intersectionRect.height > innerHeight * 0.4) { seen.unobserve(e.target); e.target.dispatchEvent(new Event("seen")); }
+}, { threshold: Array.from({ length: 15 }, (_, i) => i / 40) });
+// with reduced motion there is nothing to wait for: everything stands in its final state from the start
+const whenSeen = (el, fn) => { if (reduced.matches) return fn(); el.addEventListener("seen", fn, { once: true }); seen.observe(el); };
+
+for (const el of $$("[data-budget]")) {
+  $$("li", el).forEach((li, i) => li.style.setProperty("--i", i));
+  whenSeen(el, () => el.classList.add("is-seen"));
+}
+
+for (const el of $$("[data-seq]")) {
+  $$("li", el).forEach((li, i) => li.style.setProperty("--i", i));
+  whenSeen(el, () => el.classList.add("is-seen"));
+}
+
+/* Section headings are lit once, the way the headline is. They are readable before, during and after;
+   afterwards the effect is taken off again, so the text is ordinary text. */
+if (!reduced.matches) for (const h of $$("main h2.d-l")) {
+  if ($("[data-lit]", h) || h.getBoundingClientRect().top < innerHeight) continue;
+  h.classList.add("is-dim");
+  h.addEventListener("animationend", (e) => { if (e.target === h) h.classList.remove("is-dim", "is-lit"); });
+  whenSeen(h, () => h.classList.add("is-lit"));
+}
+
+/* Lines only run while their diagram is visible */
+const running = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-seen", e.isIntersecting)));
+$$("[data-schem]").forEach((el) => running.observe(el));
+
+/* A statement that lights up as it reaches the middle of the screen */
+const lit = $$("[data-lit]");
+for (const el of lit) if (el.dataset.lit === "words") { // word by word, a few at a time
+  const words = el.textContent.trim().split(/\s+/);
+  el.style.setProperty("--n", words.length + 4);
+  el.replaceChildren(...words.flatMap((w, i) => {
+    const s = document.createElement("span");
+    s.textContent = w;
+    s.style.setProperty("--i", i);
+    return i ? [" ", s] : [s];
+  }));
+}
+if (lit.length) {
+  if (reduced.matches) lit.forEach((el) => el.style.setProperty("--p", 1));
+  else {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      for (const el of lit) {
+        const r = el.getBoundingClientRect(), vh = innerHeight;
+        el.style.setProperty("--p", Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (vh * 0.42 + r.height * 0.4))).toFixed(3));
+      }
+    };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", update);
     update();
-    window.addEventListener("scroll", update, { passive: true });
   }
-
-  /* ---------- Active nav link ---------- */
-
-  function initActiveNav() {
-    var links = document.querySelectorAll(".nav-links a");
-    if (!links.length) return;
-
-    var current = (location.pathname.split("/").pop() || "index.html");
-
-    links.forEach(function (link) {
-      var href = link.getAttribute("href").split("/").pop();
-      if (href === current || (href === "index.html" && current === "")) {
-        link.classList.add("active");
-      }
-    });
-  }
-
-  /* ---------- Mobile menu ---------- */
-
-  function initMobileMenu() {
-    var toggle = document.getElementById("menu-toggle");
-    var nav = document.getElementById("nav-links");
-    if (!toggle || !nav) return;
-
-    toggle.addEventListener("click", function () {
-      var isOpen = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  /* ---------- Founder bio "Read more" ---------- */
-
-  function initFounderToggle() {
-    var toggle = document.querySelector(".founder-toggle");
-    if (!toggle) return;
-    var panel = document.getElementById(toggle.getAttribute("aria-controls"));
-    if (!panel) return;
-
-    toggle.addEventListener("click", function () {
-      var isOpen = toggle.getAttribute("aria-expanded") !== "true";
-      panel.classList.toggle("is-open", isOpen);
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.textContent = isOpen ? "Show less" : "Read more";
-    });
-  }
-
-  /* ---------- Scroll reveal ---------- */
-
-  function initScrollReveal() {
-    var targets = document.querySelectorAll(".reveal");
-    if (!targets.length) return;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      targets.forEach(function (el) { el.classList.add("in-view"); });
-      return;
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
-    );
-
-    targets.forEach(function (el) { observer.observe(el); });
-  }
-
-  /* ---------- Generic particle network renderer ---------- */
-
-  function createNetwork(canvas, options) {
-    if (!canvas || prefersReducedMotion) return null;
-
-    var ctx = canvas.getContext("2d");
-    var particles = [];
-    var width, height;
-    var isMobile = window.innerWidth < 768;
-    var count = isMobile ? options.mobileCount : options.count;
-    var connectDist = isMobile ? options.mobileConnect : options.connect;
-    var animationId = null;
-    var mouse = { x: null, y: null, active: false };
-
-    function resize() {
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    }
-
-    function seed() {
-      particles = [];
-      for (var i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22
-        });
-      }
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (options.mouseReact && mouse.active) {
-          var dx = mouse.x - p.x;
-          var dy = mouse.y - p.y;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 140) {
-            p.x -= dx * 0.0015;
-            p.y -= dy * 0.0015;
-          }
-        }
-
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(242, 241, 237, 0.45)";
-        ctx.fill();
-      }
-
-      for (var a = 0; a < particles.length; a++) {
-        for (var b = a + 1; b < particles.length; b++) {
-          var ddx = particles[a].x - particles[b].x;
-          var ddy = particles[a].y - particles[b].y;
-          var dist = Math.sqrt(ddx * ddx + ddy * ddy);
-
-          if (dist < connectDist) {
-            var opacity = (1 - dist / connectDist) * 0.3;
-            ctx.beginPath();
-            ctx.moveTo(particles[a].x, particles[a].y);
-            ctx.lineTo(particles[b].x, particles[b].y);
-            ctx.strokeStyle = "rgba(79, 209, 232, " + opacity + ")";
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationId = requestAnimationFrame(draw);
-    }
-
-    function start() {
-      if (!animationId) draw();
-    }
-
-    function stop() {
-      cancelAnimationFrame(animationId);
-      animationId = null;
-    }
-
-    resize();
-    seed();
-    start();
-
-    window.addEventListener(
-      "resize",
-      function () {
-        resize();
-        seed();
-      },
-      { passive: true }
-    );
-
-    if (options.mouseReact && !isTouchDevice) {
-      canvas.parentElement.addEventListener("mousemove", function (e) {
-        var rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-        mouse.active = true;
-      });
-      canvas.parentElement.addEventListener("mouseleave", function () {
-        mouse.active = false;
-      });
-    }
-
-    return { start: start, stop: stop, canvas: canvas };
-  }
-
-  function initNetworks() {
-    if (prefersReducedMotion) return;
-
-    var ctaCanvas = document.getElementById("cta-canvas");
-    var ctaNet = createNetwork(ctaCanvas, {
-      count: 30,
-      mobileCount: 14,
-      connect: 120,
-      mobileConnect: 90,
-      mouseReact: false
-    });
-
-    // pause off-screen networks to save CPU
-    if ("IntersectionObserver" in window && ctaNet) {
-      var section = ctaNet.canvas.closest("section");
-      if (section) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              ctaNet.start();
-            } else {
-              ctaNet.stop();
-            }
-          });
-        });
-        obs.observe(section);
-      }
-    }
-  }
-
-  /* ---------- 3D node-network orb (hero) ---------- */
-  /* Real 3D points rotated in space and perspective-projected
-     to 2D each frame — an abstract network structure, not a
-     flat particle field. Distance/connections computed in 3D. */
-
-  function createNodeOrb(canvas) {
-    if (!canvas) return;
-
-    var ctx = canvas.getContext("2d");
-    var width, height, cx, cy;
-    var isMobile = window.innerWidth < 768;
-    var nodeCount = isMobile ? 26 : 44;
-    var radius = 1;
-    var connectDist = 0.85;
-    var fov = 2.6;
-
-    var nodes = [];
-    var rotY = 0;
-    var rotX = 0.25;
-    var targetRotY = 0;
-    var targetRotX = 0.25;
-    var animationId = null;
-    var active = true;
-
-    // Fibonacci sphere distribution — evenly spaced points on a sphere
-    function seed() {
-      nodes = [];
-      var offset = 2 / nodeCount;
-      var increment = Math.PI * (3 - Math.sqrt(5));
-
-      for (var i = 0; i < nodeCount; i++) {
-        var y = i * offset - 1 + offset / 2;
-        var r = Math.sqrt(Math.max(0, 1 - y * y));
-        var phi = i * increment;
-
-        nodes.push({
-          x: Math.cos(phi) * r * radius,
-          y: y * radius,
-          z: Math.sin(phi) * r * radius
-        });
-      }
-    }
-
-    function resize() {
-      width = canvas.width = canvas.offsetWidth * window.devicePixelRatio;
-      height = canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-      cx = width / 2;
-      cy = height / 2;
-    }
-
-    function project(p) {
-      // rotate around Y axis
-      var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      var x1 = p.x * cosY - p.z * sinY;
-      var z1 = p.x * sinY + p.z * cosY;
-
-      // rotate around X axis
-      var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-      var y1 = p.y * cosX - z1 * sinX;
-      var z2 = p.y * sinX + z1 * cosX;
-
-      var scale = fov / (fov + z2);
-      var scaleUnit = Math.min(width, height) * 0.34;
-
-      return {
-        x: cx + x1 * scaleUnit * scale,
-        y: cy + y1 * scaleUnit * scale,
-        z: z2,
-        scale: scale
-      };
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-
-      var projected = nodes.map(project);
-
-      // connecting lines — computed from original 3D distance
-      for (var a = 0; a < nodes.length; a++) {
-        for (var b = a + 1; b < nodes.length; b++) {
-          var dx = nodes[a].x - nodes[b].x;
-          var dy = nodes[a].y - nodes[b].y;
-          var dz = nodes[a].z - nodes[b].z;
-          var dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-          if (dist < connectDist) {
-            var pa = projected[a], pb = projected[b];
-            var depthAvg = (pa.scale + pb.scale) / 2;
-            var opacity = (1 - dist / connectDist) * 0.5 * depthAvg;
-
-            ctx.beginPath();
-            ctx.moveTo(pa.x, pa.y);
-            ctx.lineTo(pb.x, pb.y);
-            ctx.strokeStyle = "rgba(79, 209, 232, " + opacity.toFixed(3) + ")";
-            ctx.lineWidth = Math.max(0.6, depthAvg) * window.devicePixelRatio;
-            ctx.stroke();
-          }
-        }
-      }
-
-      // nodes — sorted back-to-front so near ones draw on top
-      projected
-        .slice()
-        .sort(function (p1, p2) { return p1.z - p2.z; })
-        .forEach(function (p) {
-          var r = Math.max(1.4, 3.2 * p.scale) * window.devicePixelRatio;
-          var opacity = 0.35 + p.scale * 0.5;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(242, 241, 237, " + Math.min(opacity, 1).toFixed(3) + ")";
-          ctx.fill();
-        });
-
-      // slow autorotation, gently eased toward mouse-influenced target
-      targetRotY += 0.0016;
-      rotY += (targetRotY - rotY) * 0.05;
-      rotX += (targetRotX - rotX) * 0.05;
-
-      if (active) animationId = requestAnimationFrame(draw);
-    }
-
-    function start() {
-      active = true;
-      if (!animationId) draw();
-    }
-
-    function stop() {
-      active = false;
-      cancelAnimationFrame(animationId);
-      animationId = null;
-    }
-
-    resize();
-    seed();
-    start();
-
-    window.addEventListener(
-      "resize",
-      function () {
-        isMobile = window.innerWidth < 768;
-        resize();
-      },
-      { passive: true }
-    );
-
-    // subtle mouse-driven tilt — the orb leans toward the cursor
-    if (!isTouchDevice) {
-      canvas.parentElement.addEventListener("mousemove", function (e) {
-        var rect = canvas.getBoundingClientRect();
-        var nx = (e.clientX - rect.left) / rect.width - 0.5;
-        var ny = (e.clientY - rect.top) / rect.height - 0.5;
-        targetRotX = 0.25 + ny * 0.5;
-        targetRotY += nx * 0.002;
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) start();
-          else stop();
-        });
-      });
-      obs.observe(canvas.closest(".hero"));
-    }
-  }
-
-  // Exposed so brain-scene.js can fall back to this procedural orb
-  // if WebGL is unavailable or the 3D model fails to load.
-  window.EnavioFallbackOrb = createNodeOrb;
-
-  function initNodeOrb() {
-    var canvas = document.getElementById("node-orb");
-    if (!canvas) return;
-
-    // Reduced motion: draw one cheap static frame and stop —
-    // the animated brain scene never loads in this case either.
-    if (prefersReducedMotion) {
-      var ctx = canvas.getContext("2d");
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-      ctx.strokeStyle = "rgba(79, 209, 232, 0.3)";
-      ctx.beginPath();
-      ctx.arc(canvas.width / 2, canvas.height / 2, canvas.width * 0.3, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // Otherwise: leave the canvas for brain-scene.js to render into.
-  }
-
-  /* ---------- Timeline scroll progress ---------- */
-
-  function initTimeline() {
-    var timeline = document.getElementById("timeline");
-    var progress = document.getElementById("timeline-progress");
-    if (!timeline || !progress) return;
-
-    function update() {
-      var rect = timeline.getBoundingClientRect();
-      var viewportH = window.innerHeight;
-
-      var total = rect.height + viewportH * 0.6;
-      var scrolled = viewportH * 0.8 - rect.top;
-      var pct = Math.min(Math.max(scrolled / total, 0), 1);
-
-      progress.style.width = (pct * 100).toFixed(1) + "%";
-    }
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-  }
-
-  /* ---------- Magnetic buttons ---------- */
-
-  function initMagneticButtons() {
-    if (prefersReducedMotion || isTouchDevice) return;
-
-    var buttons = document.querySelectorAll(".magnetic");
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("mousemove", function (e) {
-        var rect = btn.getBoundingClientRect();
-        var x = e.clientX - rect.left - rect.width / 2;
-        var y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = "translate(" + x * 0.18 + "px, " + y * 0.35 + "px)";
-      });
-
-      btn.addEventListener("mouseleave", function () {
-        btn.style.transform = "translate(0, 0)";
-      });
-    });
-  }
-
-  /* ---------- Init ---------- */
-
-  document.addEventListener("DOMContentLoaded", function () {
-    initNavbarScroll();
-    initActiveNav();
-    initMobileMenu();
-    initFounderToggle();
-    initScrollReveal();
-    initNetworks();
-    initNodeOrb();
-    initTimeline();
-    initMagneticButtons();
+}
+
+/* ---------- Document demonstration: each value points to its place on the page ---------- */
+
+for (const demo of $$("[data-docdemo]")) {
+  const line = $(".docdemo-line", demo), path = $("path", line);
+  const buttons = $$("[data-field]", demo);
+  let held = null;
+  buttons.forEach((b, i) => {
+    b.closest("li").style.setProperty("--i", i);
+    $(`[data-box="${b.dataset.field}"]`, demo).style.setProperty("--i", i);
   });
-})();
+  $(".record-check", demo).style.setProperty("--i", buttons.length);
+  const show = (b) => {
+    buttons.forEach((o) => {
+      o.classList.toggle("is-on", o === b);
+      $(`[data-box="${o.dataset.field}"]`, demo).classList.toggle("is-on", o === b);
+    });
+    line.classList.toggle("is-on", Boolean(b));
+    if (!b) return;
+    const o = demo.getBoundingClientRect(), a = $(`[data-box="${b.dataset.field}"]`, demo).getBoundingClientRect(), t = b.getBoundingClientRect();
+    const x1 = a.right - o.left + 7, y1 = a.top + a.height / 2 - o.top, x2 = t.left - o.left - 6, y2 = t.top + t.height / 2 - o.top;
+    const k = Math.min(Math.abs(y2 - y1), Math.max(0, (x2 - x1) * 0.6)), m = x2 - k;
+    path.setAttribute("d", `M${x1} ${y1}H${m}L${x2 - Math.max(0, k - Math.abs(y2 - y1))} ${y1 + Math.sign(y2 - y1) * k}V${y2}`);
+  };
+  for (const b of buttons) {
+    b.addEventListener("pointerenter", () => show(b));
+    b.addEventListener("focus", () => show(b));
+    b.addEventListener("click", () => { held = held === b ? null : b; show(held); });
+    b.addEventListener("pointerleave", () => show(held));
+    b.addEventListener("blur", () => show(held));
+  }
+  whenSeen(demo, () => { demo.classList.add("is-read"); setTimeout(() => demo.classList.add("is-done"), 1600); });
+}
+
+/* ---------- Tabs ---------- */
+
+for (const list of $$('[role="tablist"]')) {
+  const tabs = $$('[role="tab"]', list);
+  const pick = (t, focus) => {
+    tabs.forEach((o) => {
+      const on = o === t;
+      o.setAttribute("aria-selected", String(on));
+      o.tabIndex = on ? 0 : -1;
+      document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      pick(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+}
+
+/* ---------- The time where we work, for people in another time zone ---------- */
+
+for (const el of $$("[data-clock]")) {
+  const zone = el.dataset.clock, at = (z) => { // minutes a zone is ahead of UTC right now
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: z, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(now).map((x) => [x.type, +x.value]));
+    return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - now) / 6e4);
+  };
+  let now = new Date();
+  const tell = () => {
+    now = new Date();
+    const hours = Math.abs(at(zone) - at(undefined)) / 60, ahead = at(zone) > at(undefined);
+    const time = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit" }).format(now);
+    const gap = Math.round(hours * 4) / 4;
+    el.textContent = `It is ${time} in Lipjan${gap >= 0.25 ? `, ${gap} ${gap === 1 ? "hour" : "hours"} ${ahead ? "ahead of" : "behind"} you` : ""}.`;
+  };
+  try { tell(); el.hidden = false; setInterval(tell, 2e4); } catch { /* without time zones the line stays away */ }
+}
+
+/* ---------- Parts that load on demand ---------- */
+
+for (const el of $$("[data-form]")) import("./assets/js/contact.js").then((m) => m.start(el));
+
+/* ---------- The Core ---------- */
+
+const stages = $$("[data-core]");
+const axes = []; // objects on their side; without the live Core they stay a drawing
+const explorers = $$("[data-layers]").map((el) => import("./assets/js/layers.js").then((m) => m.start(el, reduced.matches)));
+
+function capable() {
+  const c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return false;
+  if (navigator.deviceMemory && navigator.deviceMemory < 2) return false;
+  return Boolean(window.WebGL2RenderingContext);
+}
+
+/* The graphics context comes before the 3D code: a browser that has none, or only a slow
+   imitation, keeps the stills and downloads nothing. */
+function surface() {
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("webgl2", { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
+  return context && { canvas, context };
+}
+
+async function runCore() {
+  let core = null, loading = null, failed = false;
+  const area = new Map();
+  const fail = () => { failed = true; axes.forEach((a) => a.then((x) => x.stop())); };
+  const load = () => (loading ||= (async () => {
+    const on = surface();
+    if (!on) { fail(); return; }
+    const { createCore } = await import("./assets/js/core/stage.js");
+    core = await createCore({ still: reduced.matches, on });
+    if (!core) { fail(); return; }
+    (await Promise.all(explorers)).forEach((x) => x.connect(core));
+  })().catch(fail));
+  stages.forEach((s) => s.addEventListener("core:lost", fail));
+
+  const pick = async () => {
+    const best = stages.filter((s) => area.get(s) > 0).sort((a, b) => area.get(b) - area.get(a))[0];
+    if (!best) { core?.detach(); return; }
+    if (!core) await load();
+    if (failed || !core) return;
+    if (area.get(best) > 0) core.attach(best);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => area.set(e.target, e.isIntersecting ? e.intersectionRect.height + 1 : 0));
+    pick();
+  }, { rootMargin: "25% 0px", threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+  stages.forEach((s) => io.observe(s));
+}
+
+/* The stills are complete pictures. The live version waits until the page itself is done.
+   With reduced motion it only loads where a visitor can change the view. */
+if (stages.length && capable() && (!reduced.matches || $("[data-layers]"))) {
+  if (reduced.matches) stages.splice(0, stages.length, ...stages.filter((s) => s.dataset.core === "open"));
+  else for (const el of $$("[data-axis]")) axes.push(import("./assets/js/axis.js").then((m) => m.start(el)));
+  const go = () => ("requestIdleCallback" in window ? requestIdleCallback(runCore, { timeout: 1500 }) : setTimeout(runCore, 200));
+  if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+}
