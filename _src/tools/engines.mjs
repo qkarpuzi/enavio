@@ -2,7 +2,7 @@
 // needs PLAYWRIGHT_BROWSERS_PATH and `playwright-core install webkit firefox`
 import * as pw from 'playwright-core';
 const kind=process.argv[2], shots=process.argv[3]==='shots', b=await pw.default[kind].launch({headless:true}); let bad=0;
-const pages=['','engineering.html','work.html','technology.html','about.html','contact.html','assistant.html','legal.html','404.html'], jobs=[[1440,900],[390,844],[820,1180]].flatMap(s=>pages.map(p=>[p,...s]));
+const pages=['','engineering.html','work.html','technology.html','about.html','contact.html','assistant.html','privacy.html','terms.html','legal.html','404.html'], jobs=[[1440,900],[390,844],[820,1180]].flatMap(s=>pages.map(p=>[p,...s]));
 await Promise.all(Array.from({length:4},async()=>{ while(jobs.length){ const [u,w,h]=jobs.shift(), phone=w<900, name=`${kind}-${(u||'index').replace('.html','')}-${w}`;
  const c=await b.newContext({viewport:{width:w,height:h},hasTouch:phone,...(kind==='webkit'&&phone?{isMobile:true}:{})}); const p=await c.newPage(), log=[]; p.on('pageerror',e=>log.push('ERROR '+e.message.slice(0,160))); p.on('console',m=>m.type()==='error'&&log.push('console: '+m.text().slice(0,160)));
  try{ await p.goto('http://localhost:4173/'+u,{waitUntil:'load'}); await p.waitForTimeout(900); if(shots) await p.screenshot({path:`shots/${name}.png`});

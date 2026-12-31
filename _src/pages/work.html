@@ -71,7 +71,7 @@
     <div class="does"><h3 class="d-s">What it does</h3>
       <ul><li>Gives short answers with the document and the exact passage</li><li>Warns when a source has been replaced by a newer edition</li><li>Puts answers a manager has verified at the top</li><li>Collects the questions the documents couldn’t answer</li><li>Works with four roles, and visibility set per document</li><li>Keeps each company’s data apart in the database itself</li></ul>
     </div>
-    <div><h3 class="d-s">How we know it works</h3><p>Every change runs 184 automated tests and a fixed set of 46 questions about the demo documents. One wrong answer and the check fails. The question set uses word-for-word quotes, so its result doesn’t depend on the model’s phrasing.</p></div>
+    <div><h3 class="d-s">How we know it works</h3><p>Every change runs 186 automated tests and a fixed set of 46 questions about the demo documents. One wrong answer and the check fails. The question set uses word-for-word quotes, so its result doesn’t depend on the model’s phrasing.</p></div>
     <div><h3 class="d-s">What it doesn’t do yet</h3><p>Scanned pages without text are marked for attention, not read. There are no ready-made connections to other systems.</p></div>
     <p class="actions"><a class="btn" href="assistant.html"><span>See the product</span>{{> bars}}</a></p>
   </div>
@@ -113,14 +113,14 @@
       <ul><li>Reads PDF, Word, Excel, PowerPoint, PNG and JPG</li><li>Warns when a photo is too blurred to trust</li><li>Shows the score and the words behind every decision</li><li>Lists documents that expire in the next 30 days</li><li>Searches, filters and exports to Excel</li><li>Opens a file only for its owner and administrators</li></ul>
     </div>
     <div><h3 class="d-s">What testing taught us</h3><p>One of the tests is pure gibberish. It caught the classifier finding “cv” inside a random string of letters, so matching now works on whole words only. If reading fails, the file is kept and marked unclassified instead of being lost.</p></div>
-    <div><h3 class="d-s">What it doesn’t do yet</h3><p>On a page with several dates it can’t always say which is which. It also still runs on a development database.</p></div>
+    <div><h3 class="d-s">What it doesn’t do yet</h3><p>Albanian words change their endings, and it doesn’t recognize every form, so a short text can stay unclassified. On a page with several dates it can’t always say which is which. It also still runs on a development database.</p></div>
   </div>
 </article>
 
 <article class="case" id="constructai" aria-labelledby="case-con">
   <div class="wrap case-head">
     <h2 class="d-l" id="case-con">ConstructAI</h2>
-    <p class="lead">Invoices, budgets and deadlines for every construction project in one place, compared continuously, with a reason behind every warning.</p>
+    <p class="lead">Invoices, budgets and deadlines for every construction project in one place, checked again whenever an invoice changes, with a reason behind every warning.</p>
   </div>
   <figure class="wrap shot-c">
     <img src="assets/work/constructai-dashboard-1600.webp" srcset="assets/work/constructai-dashboard-800.webp 800w, assets/work/constructai-dashboard-1600.webp 1600w" sizes="(max-width: 1720px) 90vw, 1540px" width="1600" height="867" alt="The ConstructAI dashboard in English: active projects, total budget, total invoiced, open risks and a list of recent projects" loading="lazy" decoding="async">

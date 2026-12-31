@@ -17,6 +17,9 @@ const onScroll = () => head.classList.toggle("is-solid", window.scrollY > 24);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+/* Whoever opens a link to a section is there at once. After that, links within the page glide. */
+addEventListener("load", () => setTimeout(() => root.classList.add("is-loaded"), 100));
+
 for (const item of $$("[data-panel]")) {
   const btn = $(".panel-btn", item);
   const set = (open) => btn.setAttribute("aria-expanded", String(open));
@@ -195,9 +198,10 @@ for (const el of $$("[data-form]")) import("./assets/js/contact.js").then((m) =>
 /* ---------- The Core ---------- */
 
 const stages = $$("[data-core]");
-const axes = []; // objects on their side; without the live Core they stay a drawing
+const axes = []; // objects on their side; without the live Core they stay a drawing and nothing is held
 const explorers = $$("[data-layers]").map((el) => import("./assets/js/layers.js").then((m) => m.start(el, reduced.matches)));
 
+/* The home page asks the same before its first layout, see [data-axis] there */
 function capable() {
   const c = navigator.connection;
   if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return false;
@@ -213,10 +217,17 @@ function surface() {
   return context && { canvas, context };
 }
 
+/* Without a live object nothing is held, and the section gets shorter. A visitor who is already further down stays where they are. */
+function release(el) {
+  const y = scrollY, before = el.offsetHeight, past = y > 0 && el.getBoundingClientRect().bottom < innerHeight / 2;
+  el.classList.remove("is-run");
+  if (past) scrollTo({ top: y + el.offsetHeight - before, behavior: "instant" });
+}
+
 async function runCore() {
   let core = null, loading = null, failed = false;
   const area = new Map();
-  const fail = () => { failed = true; axes.forEach((a) => a.then((x) => x.stop())); };
+  const fail = () => { failed = true; axes.splice(0).forEach(async ([el, axis]) => { (await axis)?.stop(); release(el); }); };
   const load = () => (loading ||= (async () => {
     const on = surface();
     if (!on) { fail(); return; }
@@ -245,7 +256,7 @@ async function runCore() {
    With reduced motion it only loads where a visitor can change the view. */
 if (stages.length && capable() && (!reduced.matches || $("[data-layers]"))) {
   if (reduced.matches) stages.splice(0, stages.length, ...stages.filter((s) => s.dataset.core === "open"));
-  else for (const el of $$("[data-axis]")) axes.push(import("./assets/js/axis.js").then((m) => m.start(el)));
+  else for (const el of $$("[data-axis].is-run")) axes.push([el, import("./assets/js/axis.js").then((m) => m.start(el)).catch(() => release(el))]); // the page itself sets the class, before its first layout
   const go = () => ("requestIdleCallback" in window ? requestIdleCallback(runCore, { timeout: 1500 }) : setTimeout(runCore, 200));
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 }

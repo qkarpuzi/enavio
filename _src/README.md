@@ -22,7 +22,7 @@ Styles and scripts are edited directly. Run the build afterwards as well, so bro
 
 ## Common changes
 
-**Founder photograph.** Save it as `assets/founder/portrait.jpg` (or `.webp`, `.png`) and build. It replaces the reserved image on the home and About pages. Portrait format 4:5, about 1400 × 1750 pixels, works best.
+**Founder photograph.** The original stays in `personal_picture/`, which git ignores. `node portrait.mjs save` in `_src/tools/` develops it for the website and writes two sizes to `assets/founder/`. On the person the script only changes light and colour (exposure, white balance, a little less saturation), and it darkens the room to the colour of the page. Its outline was traced by hand on this one file of 580 × 836 pixels, so a new photograph, or the same one in a larger size, has to be traced again: the script stops and says so. The home and About pages use the same picture in different crops, `.founder-portrait` and `.who-photo` in `style.css`.
 
 **Contact form.** Today it opens the visitor's email app with the message filled in. To send in the background, request a free key for info@enavioai.com at https://web3forms.com, paste it as `accessKey` in `site.json` and build. The form, its confirmation and the privacy policy change by themselves.
 
@@ -44,7 +44,7 @@ Needs Google Chrome. The website itself needs nothing installed.
     npm install
     npm run check
 
-This builds the site, validates the HTML and runs the main tests: links, form, menu, keyboard, accessibility, screen sizes, the section on the model, pages that arrive slowly, reduced motion, pages without JavaScript, and the Core with and without 3D. It takes about three minutes and prints one line per test. The first line of each script in `_src/tools/` says what it does. A few are useful on their own, with the preview running:
+This builds the site, validates the HTML and runs the main tests: links, arriving at a section, form, menu, keyboard, accessibility, screen sizes, the section on the model, pages that arrive slowly, reduced motion, pages without JavaScript, and the Core with and without 3D. It takes about three and a half minutes and prints one line per test. The first line of each script in `_src/tools/` says what it does. A few are useful on their own, with the preview running:
 
 | Script | What it shows |
 | --- | --- |
@@ -53,6 +53,7 @@ This builds the site, validates the HTML and runs the main tests: links, form, m
 | `axis.mjs` | The section on the model step by step, at any size |
 | `plates.mjs` | Whether every plate of the Core is whole. Run it after changing `model.js` |
 | `arrive.mjs` | What moves while a page is still arriving on a weak connection |
+| `sections.mjs` | Whether links to a section, Back and reload end in the right place, also with `webkit` or `firefox` |
 | `engines.mjs` | Every page in Safari's engine and in Firefox (first: `npx playwright-core install webkit firefox`) |
 | `print.mjs` | What a page looks like on paper |
 | `profile.mjs`, `trace.mjs` | Where the start-up time goes |
@@ -70,7 +71,7 @@ This builds the site, validates the HTML and runs the main tests: links, form, m
 | `information.js` | The lights that run down the shaft and end at a connector |
 | `stage.js` | Where the canvas sits, scroll, pointer, frame rate, fallbacks. `VIEWS` holds the camera for each place: `hero`, `axis`, `open`, `plan` |
 
-In the view `axis` the object lies on its side, half drawing and half metal. `stage.front` (0 to 1) says how far it is made: left of the front the materials are metal, right of it only the edges are drawn. `assets/js/axis.js` moves the front with the page and writes the same number to `--f`, which the ruler and the names read, so all three always agree.
+In the view `axis` the object lies on its side, half drawing and half metal. `stage.front` (0 to 1) says how far it is made: left of the front the materials are metal, right of it only the edges are drawn. `assets/js/axis.js` moves the front with the page and writes the same number to `--f`, which the ruler and the names read, so all three always agree. While the front moves, the section is held in place, which makes it taller. A few lines in `_src/pages/index.html` decide that before the first layout (class `is-run`), so that links to later sections, Back and reload find a page of the right length. Their conditions have to match `capable()` in `script.js`.
 
 ### When you change the shape
 
@@ -81,7 +82,6 @@ The rods stand at `ROD` in `model.js`, and every plate has holes for them. A hol
 Needed after any change to the shape, material or light. Run in `_src/tools/` in Git Bash with the preview running (`npm start`), then build. `save` writes the files into `assets/`; without it the pictures only go to `shots/`.
 
     node stills.mjs                 all views, or for example: node stills.mjs axis
-    node macro.mjs '[{"name":"m1","e":0.3,"el":18,"yaw":24,"d":5,"fov":15,"ty":-1.38,"sx":1.0,"table":1,"env":1.25,"drift":0.15}]' save
     node layershots.mjs '[{"name":"l1","file":"layer-processing","e":0.7,"el":26,"yaw":40,"d":5.0,"fov":16,"ty":0.92,"sx":0.06},{"name":"l2","file":"layer-retrieval","e":0.95,"el":38,"yaw":14,"d":5.4,"fov":15,"ty":-0.8,"sx":-0.02},{"name":"l3","file":"layer-models","e":0.85,"el":40,"yaw":36,"d":4.9,"fov":15,"ty":0.08,"sx":-0.1},{"name":"l4","file":"layer-integrations","e":0.75,"el":14,"yaw":26,"d":4.6,"fov":15,"ty":-1.42,"sx":0.12}]' save
     node wideshot.mjs '[{"name":"w8","file":"frame","e":0.9,"el":10,"yaw":41,"d":6.6,"fov":13,"ty":-0.9,"t":3,"sx":-0.23,"pw":1200,"ph":560,"dpr":2},{"name":"mark","file":"mark","e":0.3,"el":45,"yaw":17,"d":5,"fov":11.6,"ty":1.1,"t":3,"sx":-0.14,"sy":0.0,"pw":1200,"ph":545,"env":0.7,"key":60,"exp":0.95,"drift":-0.5,"sizes":[[2200,80],[1100,78]]},{"name":"intake","file":"intake","e":0.15,"el":17,"yaw":24,"d":6,"fov":13,"ty":1.55,"t":3,"sx":0,"sy":0,"pw":1200,"ph":720,"env":0.75,"key":60,"exp":0.95,"sizes":[[2200,80],[1100,78]]}]' save
     node og.mjs save

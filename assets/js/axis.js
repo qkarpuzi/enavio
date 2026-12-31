@@ -1,7 +1,8 @@
 /* The object on its side.
    One number, the front, runs along it from 0 to 1 with the page. Left of it the parts are
    machined, right of it they are still drawn. The 3D view reads it from the stage, the ruler
-   and the names read it from --f, so all of them always agree. */
+   and the names read it from --f, so all of them always agree. The page itself holds the
+   section (.is-run); without a live object script.js lets go of it and calls stop(). */
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
@@ -58,7 +59,6 @@ export function start(el) {
   };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
 
-  el.classList.add("is-run");
   const sized = new ResizeObserver(() => { hold(); wake(); });
   sized.observe(pin);
   addEventListener("scroll", wake, { passive: true });
@@ -66,12 +66,10 @@ export function start(el) {
   hold();
   wake();
   return {
-    /* Without the live object the drawing stays a drawing, and nothing is held */
     stop() {
       removeEventListener("scroll", wake); removeEventListener("resize", hold);
       sized.disconnect();
       cancelAnimationFrame(raf);
-      el.classList.remove("is-run");
       el.style.removeProperty("--f");
     }
   };

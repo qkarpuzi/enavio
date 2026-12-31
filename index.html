@@ -26,10 +26,10 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9f9895bc">
+<link rel="stylesheet" href="/style.css?v=4073df8d">
 <noscript><style>.menu-btn,.panel-btn,.menu{display:none!important}.has-panel>a{padding-right:13px!important}.has-panel:hover .panel,.has-panel:focus-within .panel{opacity:1;visibility:visible;transform:none}.still-photo{opacity:1!important}[role=tablist]{display:none!important}[role=tabpanel][hidden]{display:block!important}[role=tabpanel]+[role=tabpanel]{margin-top:48px}@media(max-width:1019px){.has-panel .panel{display:none}.head{position:absolute}.head-in{flex-wrap:wrap;height:auto;padding-block:16px 0;row-gap:8px}.nav{display:block!important;order:3;width:100%;margin:0}.nav>ul{flex-wrap:wrap}.nav>ul>li>a,.has-panel>a{padding:8px 18px 8px 0!important}.ph,.hero{margin-top:60px}}</style></noscript>
 <script>document.documentElement.classList.add("js")</script>
-<script type="module" src="/script.js?v=fd05527e"></script>
+<script type="module" src="/script.js?v=a4fbee3b"></script>
 <meta name="google-site-verification" content="RXtr1REJ3oC37vB8MQ4BF3Bz-dHKr0kdeK3txIhAyCk">
 <script type="application/ld+json">
 {
@@ -90,6 +90,7 @@
     "@id": "https://www.enavioai.com/#organization"
    },
    "url": "https://www.enavioai.com/about.html#founder",
+   "image": "https://www.enavioai.com/assets/founder/qefser-karpuzi-1160.webp",
    "sameAs": [
     "https://www.linkedin.com/in/qefser-karpuzi-9437a7327/"
    ]
@@ -175,6 +176,13 @@
 
 <section class="phil" aria-labelledby="phil-title">
   <div class="axis" data-axis>
+    <script>
+      /* Held in place, this section is taller. That is settled here, before the first layout, because Back, reload and links
+         to later sections rely on the length of the page. The same conditions as capable() in script.js, and motion allowed. */
+      (function (el, line) {
+        if (window.WebGL2RenderingContext && !(navigator.deviceMemory < 2) && !line.saveData && !/2g/.test(line.effectiveType) && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.classList.add("is-run");
+      })(document.currentScript.parentNode, navigator.connection || {});
+    </script>
     <div class="axis-pin">
       <div class="wrap phil-in">
         <h2 class="d-l" id="phil-title"><span class="quiet">Beyond artificial intelligence.</span> <span class="lit" data-lit>Into applied intelligence.</span></h2>
@@ -208,7 +216,7 @@
   <article class="cap cap-doc wrap" aria-labelledby="cap-doc">
     <div class="cap-copy">
       <h3 class="d-m" id="cap-doc">Document Intelligence</h3>
-      <p>Invoices, contracts, scans and photos go in. Classified, structured records come out: text read with OCR, fields extracted, values checked against each other and traceable to the spot on the page they came from.</p>
+      <p>Invoices, contracts, scans and photos go in. Classified, structured records come out: the text read with OCR, the dates and amounts pulled out, the reason for the category shown, and the original one click away.</p>
       <p><a class="link" href="engineering.html#document-intelligence">How we engineer it</a></p>
     </div>
     <div class="docdemo" data-docdemo>
@@ -389,7 +397,7 @@
     <div class="job-copy">
       <h3 class="d-m" id="job-c">ConstructAI</h3>
       <p class="status is-open"><i></i>In development</p>
-      <p>On construction projects, invoices and budgets drift apart quietly. ConstructAI compares them continuously, flags overruns and delays with the reason attached, and answers questions about a company’s own projects.</p>
+      <p>On construction projects, invoices and budgets drift apart quietly. ConstructAI compares them every time an invoice changes, flags overruns and delays with the reason attached, and answers questions about a company’s own projects.</p>
       <p class="tech">Django REST, PostgreSQL with pgvector, Celery, React</p>
       <p><a class="link" href="work.html#constructai">Read the case study</a></p>
     </div>
@@ -450,7 +458,7 @@
   <div class="wrap founder-in">
     <h2 class="founder-line" id="founder-title">Behind every engineered system is a way of thinking.</h2>
     <p class="founder-name">Qefser <span>Karpuzi</span></p>
-    <figure class="founder-portrait"><img class="portrait-still" src="assets/founder/reserved-1120.webp?v=acfa68e2" srcset="assets/founder/reserved-640.webp?v=72607b98 640w, assets/founder/reserved-1120.webp?v=acfa68e2 1120w" sizes="(max-width: 819px) 78vw, 34vw" width="1120" height="1400" alt="The base of the Intelligence Core, with the Enavio mark engraved in its edge like a maker’s signature" loading="lazy" decoding="async"></figure>
+    <figure class="founder-portrait"><img src="assets/founder/qefser-karpuzi-1160.webp?v=d9a68743" srcset="assets/founder/qefser-karpuzi-700.webp?v=a298ed4a 700w, assets/founder/qefser-karpuzi-1160.webp?v=d9a68743 1160w" sizes="(max-width: 599px) 141vw, (max-width: 1019px) 68vw, (max-width: 1948px) 55vw, 1062px" width="1160" height="1460" alt="Qefser Karpuzi, arms crossed, looking down in concentration. A narrow line of daylight falls behind him" loading="lazy" decoding="async"></figure>
     <div class="founder-copy">
       <p class="founder-role">Founder &amp; AI Engineer</p>
       <p class="lead">Qefser Karpuzi is the founder of Enavio AI, working at the intersection of artificial intelligence and software engineering. His focus is on building intelligent systems that solve practical problems, work with real-world data, and integrate into the way businesses operate.</p>

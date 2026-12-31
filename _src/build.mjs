@@ -70,7 +70,7 @@ const organization = {
 };
 const person = {
   "@type": "Person", "@id": ID.person, name: "Qefser Karpuzi", jobTitle: "Founder & AI Engineer", worksFor: { "@id": ID.org },
-  url: site.origin + "/about.html#founder", sameAs: [site.linkedin]
+  url: site.origin + "/about.html#founder", image: site.origin + "/assets/founder/qefser-karpuzi-1160.webp", sameAs: [site.linkedin]
 };
 const website = { "@type": "WebSite", "@id": ID.site, url: site.origin + "/", name: site.name, publisher: { "@id": ID.org }, inLanguage: "en" };
 
@@ -102,14 +102,6 @@ function endPicture(page) {
   return `<div class="end-art" aria-hidden="true"${page.endAt ? ` style="--at: ${page.endAt}"` : ""}><img src="${large}" srcset="${small} 1100w, ${large} 2200w" sizes="(max-width: 1019px) 180vw, 100vw" width="2200" height="1100" alt="" loading="lazy" decoding="async"></div>`;
 }
 
-/* A photograph dropped into assets/founder/ replaces the nameplate everywhere. */
-function portrait() {
-  const file = ["jpg", "jpeg", "webp", "png", "avif"].map((e) => `assets/founder/portrait.${e}`).find((p) => existsSync(join(ROOT, p)));
-  return file
-    ? `<img class="portrait-photo" src="${version(file)}" alt="Portrait of Qefser Karpuzi" loading="lazy" decoding="async">`
-    : render(partials.portrait, {});
-}
-
 /* ---------- Pages ---------- */
 
 const pages = readdirSync(join(SRC, "pages")).filter((f) => f.endsWith(".html")).map((file) => {
@@ -124,12 +116,12 @@ for (const [name, repo] of Object.entries(site.repositories)) if (repo && repo.u
 
 for (const page of pages) {
   const data = {
-    ...flags, email: site.email, linkedin: site.linkedin, year: site.year, legalName: site.legalName, origin: site.origin,
+    ...flags, email: site.email, linkedin: site.linkedin, year: String(new Date().getFullYear()), legalName: site.legalName, origin: site.origin,
     formKey: site.form.accessKey, formEndpoint: site.form.endpoint, formService: site.form.service,
     file: page.file, bodyClass: "", scripts: "", preload: "", styles: "", robots: "", ...page,
     fullTitle: attr(page.title), metaDescription: attr(page.description || ""), canonical: url(page.canonicalFile || page.file),
     ogImage: site.origin + "/" + (page.og || "assets/og/home.jpg"), ogAlt: attr(page.ogAlt || "The Intelligence Core, a machined tower of seven layers, beside the words Intelligence, engineered."),
-    jsonld: page.bare ? "" : structuredData(page), breadcrumbs: breadcrumbs(page), portrait: portrait(), endPicture: endPicture(page)
+    jsonld: page.bare ? "" : structuredData(page), breadcrumbs: breadcrumbs(page), endPicture: endPicture(page)
   };
   for (const key of ["preload", "styles", "scripts"]) data[key] = render(data[key], data);
   for (const key of ["home", "engineering", "work", "technology", "about", "contact", "assistant"]) data[`on-${key}`] = page.nav === key ? ' aria-current="page"' : page.section === key ? ' data-section="here"' : "";
@@ -163,7 +155,7 @@ for (const [file, html] of built) {
   for (const [, set] of html.matchAll(/\ssrcset="([^"]+)"/g)) for (const part of set.split(",")) { const p = part.trim().split(" ")[0].split("?")[0]; if (!existsSync(join(ROOT, p))) problems.push(`${file}: ${p} does not exist`); }
   for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt="/.test(img)) problems.push(`${file}: image without alt text: ${img.slice(0, 90)}`);
-    if (!/\swidth="/.test(img) && !/portrait-photo/.test(img)) problems.push(`${file}: image without size: ${img.slice(0, 90)}`);
+    if (!/\swidth="/.test(img)) problems.push(`${file}: image without size: ${img.slice(0, 90)}`);
   }
   if ((html.match(/<h1\b/g) || []).length !== 1 && !pages.find((p) => p.file === file).bare) problems.push(`${file}: needs exactly one h1`);
 }

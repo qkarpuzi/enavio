@@ -14,7 +14,7 @@
 <section class="ph ph-split wrap" aria-labelledby="page-title">
   {{breadcrumbs}}
   <h1 class="d-h" id="page-title">Systems that show their work.</h1>
-  <p class="lead">Four related capabilities we go deep on, each built around an organization’s own documents and data. For every one: what it is, the problems it solves, how it works inside, and what makes it reliable.</p>
+  <p class="lead">Four related capabilities we go deep on, each built around an organization’s own documents and data. For every one: what it is, the problems it solves, how it works inside, and what makes it reliable. What already runs today is on the <a class="inline" href="work.html">Work page</a>.</p>
   <nav class="index" aria-label="Capabilities on this page">
     <ul>
       <li><a href="#document-intelligence"><strong>Document Intelligence</strong><span>Read, classify and extract from scans, photos and files</span></a></li>
@@ -40,7 +40,7 @@
         </div>
         <div class="row row-wide"><h3>How it works</h3>
           <ol class="steps">
-            <li><p><b>Check the page.</b> Blurred or unreadable images are flagged here, not guessed at.</p><p class="state">scan_0142.jpg<br><i class="ok">readable</i></p></li>
+            <li><p><b>Check the page.</b> Blurred photos are flagged here, before anyone relies on the result.</p><p class="state">scan_0142.jpg<br><i class="ok">readable</i></p></li>
             <li><p><b>Read it.</b> OCR for scans and photos, direct parsing for PDF, Word, Excel and PowerPoint.</p><p class="state">INVOICE Example Supplies Ltd Invoice no. 2026-0418 …</p></li>
             <li><p><b>Classify it.</b> The type is decided from the content, with a score that shows why.</p><div class="state state-bars"><span style="--v:1">Invoice<b>10</b></span><span style="--v:.2">Contract<b>2</b></span><span style="--v:.1">Report<b>1</b></span></div></li>
             <li><p><b>Extract the fields.</b> Names, dates and amounts are found in the text and stored under the right field.</p><p class="state">issued 2026-10-14<br>due 2026-11-13<br>total 726.88 EUR</p></li>
@@ -50,7 +50,7 @@
         </div>
         <div class="row"><h3>Built from</h3><p class="tech">Tesseract OCR, OpenCV, PDF and Office parsers, rule-based and statistical classifiers, local language models, PostgreSQL</p></div>
         <div class="row"><h3>Where it applies</h3><p>Incoming invoices and forms, contracts with end dates that matter, personnel and legal files, and paper archives that should be searchable.</p></div>
-        <div class="row row-strong"><h3>Why it’s reliable</h3><p>Every value stays linked to the page it came from, so checking takes a glance. What the system can’t read or can’t place goes to a person. And we test on blurry photos and inconsistent layouts, because that is what arrives.</p></div>
+        <div class="row row-strong"><h3>Why it’s reliable</h3><p>The original stays one click away from the record, so checking takes a moment. What the system can’t read or can’t place goes to a person. And we test on blurry photos and inconsistent layouts, because that is what arrives.</p></div>
       </div>
       <figure class="proof">
         <a href="work.html#document-ai"><img src="assets/work/document-ai-score-1600.webp" srcset="assets/work/document-ai-score-800.webp 800w, assets/work/document-ai-score-1600.webp 1600w" sizes="(max-width: 1019px) 92vw, 52vw" width="1600" height="509" alt="The classification screen of our Document AI System. A sample invoice scored 10 for Finance, 2 for Legal and 1 each for two other categories, with the four words that decided it" loading="lazy" decoding="async"></a>
@@ -113,7 +113,7 @@
     </figure>
     <div class="disc-main">
       <h2 class="d-l" id="disc-data">Intelligent Analytics</h2>
-      <p class="lead">Systems that compare operational records continuously and point out what doesn’t add up: a budget being overrun, two records that disagree, a deadline that has quietly passed.</p>
+      <p class="lead">Systems that compare operational records as they change and point out what doesn’t add up: a budget being overrun, two records that disagree, a deadline that has quietly passed.</p>
       <div class="rows">
         <div class="row"><h3>Problems it solves</h3>
           <ul class="lines"><li>Overruns discovered in a spreadsheet, weeks too late</li><li>Two systems that should agree and don’t</li><li>Reports full of numbers that never say what to do next</li></ul>
@@ -139,7 +139,7 @@
             </figure>
           </div>
         </div>
-        <div class="row"><h3>Built from</h3><p class="tech">PostgreSQL, readable rule sets, scikit-learn, scheduled background checks with Celery and Redis, React dashboards</p></div>
+        <div class="row"><h3>Built from</h3><p class="tech">PostgreSQL, readable rule sets, scikit-learn, background checks with Celery and Redis, React dashboards</p></div>
         <div class="row"><h3>Where it applies</h3><p>Construction budgets and supplier invoices, contracts and certificates about to expire, purchasing, and any two data sources that are supposed to reconcile.</p></div>
         <div class="row row-strong"><h3>Why it’s reliable</h3><p>Rules come first because you can read them, question them and change them. A learned model has to beat them on your own data before it replaces one.</p></div>
       </div>

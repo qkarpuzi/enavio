@@ -1,3 +1,4 @@
+// node macro.mjs '<json>' [save]   close-ups of the Core. Made the picture that stood in for the founder's photograph (assets/founder/reserved-*.webp); no page uses it any more
 import { chromium } from 'playwright-core'; import sharp from 'sharp';
 const S='shots/', O='../../assets/founder/';
 const jobs=JSON.parse(process.argv[2]); const save=process.argv[3]==='save';
