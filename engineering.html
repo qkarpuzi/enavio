@@ -26,7 +26,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4073df8d">
+<link rel="expect" href="#document-intelligence" blocking="render">
+<link rel="stylesheet" href="/style.css?v=a9eba072">
 <noscript><style>.menu-btn,.panel-btn,.menu{display:none!important}.has-panel>a{padding-right:13px!important}.has-panel:hover .panel,.has-panel:focus-within .panel{opacity:1;visibility:visible;transform:none}.still-photo{opacity:1!important}[role=tablist]{display:none!important}[role=tabpanel][hidden]{display:block!important}[role=tabpanel]+[role=tabpanel]{margin-top:48px}@media(max-width:1019px){.has-panel .panel{display:none}.head{position:absolute}.head-in{flex-wrap:wrap;height:auto;padding-block:16px 0;row-gap:8px}.nav{display:block!important;order:3;width:100%;margin:0}.nav>ul{flex-wrap:wrap}.nav>ul>li>a,.has-panel>a{padding:8px 18px 8px 0!important}.ph,.hero{margin-top:60px}}</style></noscript>
 <script>document.documentElement.classList.add("js")</script>
 <script type="module" src="/script.js?v=a4fbee3b"></script>
@@ -224,7 +225,7 @@
         <div class="row row-wide"><h3>How it works</h3>
           <ol class="steps">
             <li><p><b>Check the page.</b> Blurred photos are flagged here, before anyone relies on the result.</p><p class="state">scan_0142.jpg<br><i class="ok">readable</i></p></li>
-            <li><p><b>Read it.</b> OCR for scans and photos, direct parsing for PDF, Word, Excel and PowerPoint.</p><p class="state">INVOICE Example Supplies Ltd Invoice no. 2026-0418 …</p></li>
+            <li><p><b>Read it.</b> OCR for scans and photos, direct parsing for PDF, Word, Excel and PowerPoint.</p><p class="state">INVOICE Example Supplies Ltd Invoice no. <span class="nb">2026-0418</span> …</p></li>
             <li><p><b>Classify it.</b> The type is decided from the content, with a score that shows why.</p><div class="state state-bars"><span style="--v:1">Invoice<b>10</b></span><span style="--v:.2">Contract<b>2</b></span><span style="--v:.1">Report<b>1</b></span></div></li>
             <li><p><b>Extract the fields.</b> Names, dates and amounts are found in the text and stored under the right field.</p><p class="state">issued 2026-10-14<br>due 2026-11-13<br>total 726.88 EUR</p></li>
             <li><p><b>Validate.</b> Values are checked against each other before anyone relies on them.</p><p class="state">616.00 + 110.88<br>= 726.88 <i class="ok">matches</i></p></li>

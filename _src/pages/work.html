@@ -1,7 +1,7 @@
 <!--{
   "title": "Work: AI Systems We Have Built | Enavio AI",
   "description": "Case studies from Enavio AI: an industrial AI assistant onboarding pilot partners, a working document classifier and a construction risk platform in development.",
-  "nav": "work", "order": 3, "crumb": "Work", "bodyClass": "inner",
+  "nav": "work", "order": 3, "openingEnds": "stages", "crumb": "Work", "bodyClass": "inner",
   "og": "assets/og/work.jpg", "ogAlt": "Screens of the Industrial AI Assistant and ConstructAI, with the words Real systems, not concepts.",
   "endArt": "end-work", "endAt": "88%", "endSign": true, "endTitle": "Have a problem worth solving?", "endText": "Let’s engineer the intelligence behind it.", "endHref": "contact.html", "endAction": "Start a conversation", "endLink": "engineering.html", "endLinkText": "What we engineer",
   "schema": [
@@ -15,7 +15,7 @@
 <section class="ph wrap wk" aria-labelledby="page-title">
   {{breadcrumbs}}
   <h1 class="d-h" id="page-title">Real systems, not concepts.</h1>
-  <p class="lead">One product going into pilots, one finished engineering project, one still being built. Everything on this page is running software, shown with fictional sample data.</p>
+  <p class="lead">One product going into pilots, one working engineering project, one still being built. All three are running software, shown with fictional sample data.</p>
   <div class="tower" aria-hidden="true">
     <div class="tower-in">
       <div class="deck" style="--k:0"><img src="{{asset assets/work/constructai-dashboard-1600.webp}}" srcset="{{asset assets/work/constructai-dashboard-800.webp}} 800w, {{asset assets/work/constructai-dashboard-1600.webp}} 1600w" sizes="(max-width: 1019px) 74vw, 44vw" width="1600" height="867" alt="" decoding="async"></div>
@@ -26,7 +26,7 @@
   </div>
 </section>
 
-<section class="stages wrap" aria-labelledby="stages-title">
+<section class="stages wrap" id="stages" aria-labelledby="stages-title">
   <h2 class="sr" id="stages-title">Where each system stands</h2>
   <div class="stages-scale" aria-hidden="true"><span>In development</span><span>Built and working</span><span>With pilot partners</span></div>
   <ul>
@@ -34,6 +34,7 @@
     <li><a href="#document-ai"><strong>Document AI System</strong><span>Reads, classifies and files office documents</span></a><p class="stage"><i style="--v:1"></i><i style="--v:1"></i><span>Built and working</span></p></li>
     <li><a href="#constructai"><strong>ConstructAI</strong><span>Risk visibility for construction projects</span></a><p class="stage"><i style="--v:.72"></i><span>In development</span></p></li>
   </ul>
+  <p class="stages-also">Also on this page, and separate from Enavio: <a class="inline" href="#independent">two university projects</a> its founder works on, both still in progress.</p>
 </section>
 
 <article class="case" id="industrial-ai-assistant" aria-labelledby="case-asst">
@@ -166,5 +167,86 @@
     <div><h3 class="d-s">What it doesn’t do yet</h3><p>It is still being built. The assistant writes its answers in Albanian only, and we are still improving how well it answers.</p></div>
   </div>
 </article>
+
+<section class="unis" id="independent" aria-labelledby="unis-title">
+  <div class="unis-open">
+    <div class="wrap case-head">
+      <h2 class="d-l" id="unis-title">Independent &amp; Collaborative Engineering</h2>
+      <div class="unis-intro">
+        <p class="lead">Beyond Enavio, I also lead and contribute to engineering projects exploring applied artificial intelligence, optimization and complex institutional systems.</p>
+        <p class="unis-by"><a class="link" href="about.html#founder">Qefser Karpuzi</a></p>
+        <p class="unis-note">These projects are independent university collaborations and are not Enavio AI commercial products or client engagements.</p>
+      </div>
+    </div>
+  </div>
+
+  <article class="uni" id="aab-assistant" aria-labelledby="uni-aab">
+    <div class="wrap case-head">
+      <div>
+        <p class="uni-label">University Collaboration · <a class="inline" href="https://aab-edu.net/" target="_blank" rel="noopener">AAB College<span class="sr"> (opens in a new tab)</span></a></p>
+        <h3 class="d-m" id="uni-aab">AAB AI Assistant</h3>
+      </div>
+      <p class="lead">An AI-powered conversational assistant developed for AAB College, designed to make institutional information more accessible through natural language interaction.</p>
+    </div>
+    <dl class="wrap facts">
+      <div><dt>My role</dt><dd><strong>Lead Developer</strong></dd></div>
+      <div><dt>Status</dt><dd class="status is-open"><i></i>In development, not public yet</dd></div>
+      <div><dt>Language</dt><dd>Albanian, with or without ë and ç</dd></div>
+      <div><dt>Built with</dt><dd class="tech">Python, Django, PostgreSQL</dd></div>
+    </dl>
+    <figure class="wrap draw" aria-labelledby="draw-aab">
+      <figcaption id="draw-aab"><b class="d-s">How it finds an answer</b></figcaption>
+      <ol class="sch sch-4">
+        <li><div class="n"><b>Question</b><p lang="sq">“Ku ndodhet biblioteka?”</p><p>Where is the library?</p></div></li>
+        <li><div class="n"><b>Understand</b><p>Is it about a place, a study program or something else? If it can mean two things, the assistant asks back.</p></div></li>
+        <li><div class="n"><b>Rooms and offices</b></div><div class="n"><b>Study programs and courses</b></div><div class="n"><b>Frequently asked questions</b></div><div class="n"><b>The college’s public website</b></div></li>
+        <li><div class="n n-on"><b>Answer</b><p>With a link to the page, when it comes from the website</p></div><div class="n"><b>No answer</b><p>It says so, and the question is kept for the staff</p></div></li>
+      </ol>
+    </figure>
+    <div class="wrap two">
+      <div><h4 class="d-s">What makes it hard</h4><p>Most language tools are made for English. Albanian words change their endings, and people type short questions the way they speak. Much of the work goes into understanding those.</p></div>
+      <div><h4 class="d-s">What it doesn’t do yet</h4><p>It isn’t part of the college’s public website yet, and it answers in Albanian only. How often it finds the right answer is still being measured and improved.</p></div>
+    </div>
+  </article>
+
+  <article class="uni" id="timetabling" aria-labelledby="uni-tt">
+    <div class="wrap case-head">
+      <div>
+        <p class="uni-label">University Collaboration · <a class="inline" href="https://aab-edu.net/" target="_blank" rel="noopener">AAB College<span class="sr"> (opens in a new tab)</span></a></p>
+        <h3 class="d-m" id="uni-tt">University Timetabling Optimization</h3>
+      </div>
+      <p class="lead">An optimization system addressing the university course timetabling problem, exploring how complex scheduling requirements and institutional constraints can be translated into feasible and efficient schedules.</p>
+    </div>
+    <dl class="wrap facts">
+      <div><dt>My role</dt><dd><strong>Group Lead — Optimization Algorithm</strong></dd></div>
+      <div><dt>Status</dt><dd class="status is-open"><i></i>Research and design</dd></div>
+      <div><dt>The task</dt><dd>Give every lecture a day, a time and a room</dd></div>
+      <div><dt>Background reading</dt><dd><a class="inline" href="https://doi.org/10.1007/s10479-010-0707-0" target="_blank" rel="noopener">Bonutti et al., 2012<span class="sr"> (opens in a new tab)</span></a>, a published benchmark for this problem</dd></div>
+    </dl>
+    <figure class="wrap draw fit" aria-labelledby="draw-tt">
+      <figcaption id="draw-tt"><b class="d-s">Where can one lecture go?</b><span class="note">An invented example: one course, 20&nbsp;possible times</span></figcaption>
+      <div class="week" aria-hidden="true">
+        <b></b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b>
+        <b>08:00</b><i data-by="lecturer"></i><i data-by="lecturer"></i><i data-by="students"></i><i data-by="students"></i><i data-by="students"></i>
+        <b>10:00</b><i data-by="lecturer"></i><i data-by="students"></i><i data-by="students"></i><i></i><i data-by="students"></i>
+        <b>12:00</b><i data-by="rooms"></i><i></i><i data-by="rooms"></i><i data-by="rooms"></i><i></i>
+        <b>14:00</b><i data-by="rooms"></i><i data-by="rooms"></i><i></i><i data-by="lecturer"></i><i data-by="lecturer"></i>
+      </div>
+      <div class="week-key">
+        <ul>
+          <li><i data-by="lecturer"></i><b>5</b><span>The lecturer isn’t available</span></li>
+          <li><i data-by="students"></i><b>6</b><span>The students have another lecture</span></li>
+          <li><i data-by="rooms"></i><b>5</b><span>No room that is large enough is free</span></li>
+          <li><i></i><b>4</b><span>Still possible</span></li>
+        </ul>
+        <p>Once this lecture is placed, its lecturer, its students and one room are busy at that time. So every choice changes the others.</p>
+      </div>
+    </figure>
+    <div class="wrap two">
+      <div><h4 class="d-s">The planned approach</h4><p>A simple method places every lecture once and gives a first timetable. Search methods such as simulated annealing then move and swap lectures, step by step, to make it better. Several of them will be compared under the same conditions, and small cases checked with an exact solver.</p></div>
+      <div><h4 class="d-s">What it doesn’t do yet</h4><p>It doesn’t produce timetables yet. Software development starts once the college’s own rules and data have been collected and confirmed, so there are no results to show.</p></div>
+    </div>
+  </article>
+</section>
 
 {{> end}}

@@ -1,10 +1,11 @@
 // node arrive.mjs [page,...] [WxH,...]   delivers every page in slow pieces, as on a weak connection, and reports what moves meanwhile
-// Needs the preview on port 4173 for styles, scripts and pictures.
+// The opening comes in small pieces, so that the page is met at every possible break. Needs the preview on port 4173 for styles, scripts and pictures.
 import http from 'node:http'; import { readFileSync } from 'node:fs'; import { chromium } from 'playwright-core';
-const PIECE=3000, PAUSE=90, LIMIT=.02; // bytes, milliseconds, layout shift (0.1 is where it counts as bad)
+const PIECE=3000, PAUSE=90, OPENING=7000, SMALL=420, LIMIT=.02; // bytes, milliseconds, bytes, bytes, layout shift (0.1 is where it counts as bad)
 const server=http.createServer(async(q,r)=>{ const u=new URL(q.url,'http://x').pathname;
   if(!u.endsWith('.html')){ const a=await fetch('http://localhost:4173'+q.url); r.writeHead(a.status,{'content-type':a.headers.get('content-type')}); return r.end(Buffer.from(await a.arrayBuffer())); }
-  const html=readFileSync('../..'+u); r.writeHead(200,{'content-type':'text/html; charset=utf-8'}); for(let i=0;i<html.length;i+=PIECE){ r.write(html.subarray(i,i+PIECE)); await new Promise(z=>setTimeout(z,PAUSE)); } r.end(); }).listen(0);
+  const html=readFileSync('../..'+u); r.writeHead(200,{'content-type':'text/html; charset=utf-8'}); const main=html.indexOf('<main'); let i=0;
+  while(i<html.length){ const n=i<main?Math.min(PIECE,main-i):i<main+OPENING?SMALL:PIECE; r.write(html.subarray(i,i+n)); i+=n; await new Promise(z=>setTimeout(z,n===SMALL?60:PAUSE)); } r.end(); }).listen(0);
 await new Promise(z=>server.on('listening',z)); const at='http://localhost:'+server.address().port+'/';
 const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
 const pages=(process.argv[2]||'index,engineering,work,technology,about,assistant,contact').split(','), sizes=(process.argv[3]||'1440x900,820x1180,390x844').split(','), jobs=sizes.flatMap(z=>pages.map(p=>({p,z}))), n=jobs.length; let moving=0;

@@ -26,4 +26,5 @@ const T=[
  async()=>{ const p=await open('/contact.html'); await p.evaluate(()=>scrollTo(0,1600)); await p.click('[data-pick]'); ok('A  Request a pilot chooses it and moves up',await comes(p,()=>document.querySelector('[data-topic="pilot"]').checked&&document.activeElement.id==='f-message'&&scrollY<400)); },
  async()=>{ const p=await open('/contact.html',null,{key:1,nojs:true}); await p.check('[data-topic="other"]',{force:true}); await p.fill('#f-message','Hello'); await p.fill('#f-name','A'); await p.fill('#f-email','a@example.com'); await p.click(B); for(let i=0;i<50&&!p.sent.length;i++) await p.waitForTimeout(100); ok('B  without JavaScript it is an ordinary POST',p.sent[0]?.method==='POST'&&p.sent[0].url==='https://api.web3forms.com/submit'&&p.sent[0].body.includes('access_key=1111')&&p.sent[0].body.includes('message-sent.html')); },
 ];
-await Promise.all(T.map(t=>t().catch(e=>{bad++;console.log('FAIL '+e.message.slice(0,200))}))); await b.close(); console.log(bad?bad+' FAILED':'ALL PASSED');
+// four at a time: with all ten pages at once, the browser is so busy next to other tests that a page may not load in time
+await Promise.all(Array.from({length:4},async()=>{ while(T.length) await T.shift()().catch(e=>{bad++;console.log('FAIL '+e.message.slice(0,200))}); })); await b.close(); console.log(bad?bad+' FAILED':'ALL PASSED');

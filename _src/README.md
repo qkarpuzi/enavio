@@ -14,7 +14,7 @@ Node 18 or newer, nothing to install. To preview the site at http://localhost:41
 | Header, footer and shared parts | `_src/partials/*.html` |
 | Email, LinkedIn, legal name, form, repositories | `_src/site.json` |
 | Styles | `style.css`, plus `assistant.css` for the product page |
-| Behaviour | `script.js`, `assistant.js`, `assets/js/` |
+| Behavior | `script.js`, `assistant.js`, `assets/js/` |
 | The Intelligence Core (3D) | `assets/js/core/` |
 | Preview server, checks and picture scripts | `_src/tools/` |
 
@@ -28,13 +28,15 @@ Styles and scripts are edited directly. Run the build afterwards as well, so bro
 
 **GitHub links.** Set `public` to `true` for a repository in `site.json` once it is really public. The Work page then links to it.
 
+**University projects.** They are collaborations with AAB College, not Enavio products. On the Work page they stand in their own section (`#independent`), on About under “Outside Enavio”. They are left out of the menu, the footer, the page description and the data for search engines on purpose. If the status of one changes, change it on both pages. In the timetable drawing the numbers in the key have to match the cells: 5 lecturer, 6 students, 5 rooms, 4 still possible.
+
 **Closing picture of a page.** `endArt` in the page's JSON names a picture in `assets/core/`; without it the page gets `end-about`. `endAt` (for example `"88%"`) moves the crop on phones and tablets. `"endSign": true` adds the line that says who the message goes to.
 
 **The section on the model (home page).** The five names are the list `axis-parts` in `_src/pages/index.html`. `--a` and `--b` on each name say which stretch of the object it covers, as a share of its length.
 
 **The integration diagram (home page).** `schematic.html` holds three drawings of the same thing: `schem-l` for laptops, `schem-m` for tablets, `schem-p` for phones. Change all three.
 
-**New page.** Copy a file in `_src/pages/`, change the JSON at the top and build. It is added to the sitemap by itself.
+**New page.** Copy a file in `_src/pages/`, change the JSON at the top and build. It is added to the sitemap by itself. `openingEnds` names the section that follows the opening: Chrome and Edge then show the page once everything above that section has arrived, so nothing moves on a slow connection.
 
 ## Testing
 

@@ -27,8 +27,9 @@
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/assistant/02_ask_answer-1600.webp" imagesrcset="assets/assistant/02_ask_answer-800.webp 800w, assets/assistant/02_ask_answer-1600.webp 1600w" imagesizes="(max-width: 819px) 100vw, 88vw" type="image/webp">
-<link rel="stylesheet" href="/style.css?v=4073df8d">
-<link rel="stylesheet" href="/assistant.css?v=44dd4b92">
+<link rel="expect" href="#on-this-page" blocking="render">
+<link rel="stylesheet" href="/style.css?v=a9eba072">
+<link rel="stylesheet" href="/assistant.css?v=519b8eb7">
 <noscript><style>.menu-btn,.panel-btn,.menu{display:none!important}.has-panel>a{padding-right:13px!important}.has-panel:hover .panel,.has-panel:focus-within .panel{opacity:1;visibility:visible;transform:none}.still-photo{opacity:1!important}[role=tablist]{display:none!important}[role=tabpanel][hidden]{display:block!important}[role=tabpanel]+[role=tabpanel]{margin-top:48px}@media(max-width:1019px){.has-panel .panel{display:none}.head{position:absolute}.head-in{flex-wrap:wrap;height:auto;padding-block:16px 0;row-gap:8px}.nav{display:block!important;order:3;width:100%;margin:0}.nav>ul{flex-wrap:wrap}.nav>ul>li>a,.has-panel>a{padding:8px 18px 8px 0!important}.ph,.hero{margin-top:60px}}</style></noscript>
 <script>document.documentElement.classList.add("js")</script>
 <script type="module" src="/script.js?v=a4fbee3b"></script>
@@ -201,14 +202,14 @@
   </ul>
 </section>
 
-<nav class="as-nav" aria-label="On this page" data-spy>
+<nav class="as-nav" id="on-this-page" aria-label="On this page" data-spy>
   <ul class="wrap">
     <li><a href="#how-it-works">How it works</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#security">Security</a></li>
     <li><a href="#deployment">Deployment</a></li>
     <li><a href="#who">Who it is for</a></li>
-    <li><a href="#pilot">Pilot programme</a></li>
+    <li><a href="#pilot">Pilot program</a></li>
   </ul>
 </nav>
 
@@ -249,12 +250,12 @@
   <div class="wrap">
     <div class="blocks-head">
       <h2 class="d-l" id="how-title">Three steps from document to answer.</h2>
-      <p class="lead">The company decides what Enavio may use. Technicians ask. Every answer points back to the passage it came from.</p>
+      <p class="lead">The company decides what the assistant may use. Technicians ask. Every answer points back to the passage it came from.</p>
     </div>
     <ol class="process-list as-steps">
       <li><h3 class="d-s">Upload your documents</h3><p>Add your approved manuals, service reports and checklists as Word, PDF, text or Markdown files. Set the type, machine, date and who may see each one.</p><p class="note">Done by an owner, admin or manager</p></li>
       <li><h3 class="d-s">Ask in plain words</h3><p>Technicians type the question the way they would say it. Typos and short words are fine: “how ofen bearrings PM 200” still works.</p><p class="note">Done by any technician</p></li>
-      <li><h3 class="d-s">Get a sourced answer</h3><p>A short answer written only from your documents, with the exact passage it came from. If the documents don’t cover it, Enavio says so.</p><p class="note">Checked against its sources before it is shown</p></li>
+      <li><h3 class="d-s">Get a sourced answer</h3><p>A short answer written only from your documents, with the exact passage it came from. If the documents don’t cover it, the assistant says so.</p><p class="note">Checked against its sources before it is shown</p></li>
     </ol>
   </div>
 </section>
@@ -267,7 +268,7 @@
     </div>
     <div class="inside-in s1 s2 s3 s4 s5 s6" data-inside data-step="6">
       <div class="stagebox" aria-hidden="true">
-        <p class="stage-q"><span>Johan Berg, technician, asks</span>How often do I replace the mechanical seal on the PM-200, and what torque do the gland bolts need?</p>
+        <p class="stage-q"><span>Johan Berg, technician, asks</span>How often do I replace the mechanical seal on the <span class="nb">PM-200</span>, and what torque do the gland bolts need?</p>
         <ul class="docs">
           <li>Service Report Pump <span class="nb">P-204</span>, March 2026</li>
           <li data-hit="4">Service Report Pump <span class="nb">P-204</span>, November 2025</li>
@@ -297,7 +298,7 @@
       <ol class="inside-steps">
         <li><h3 class="d-s">Check who is asking</h3><p>Company and permissions come first. Johan is a technician, so 14 of the 15 documents are open to him. “Service Prices and Warranty Terms” is for managers only, and it is never searched.</p></li>
         <li><h3 class="d-s">Search</h3><p>Every passage is compared with the question: exact words, machine codes and near spellings. “P 204” and “P-204” are the same pump. A question about one machine is never answered from another machine’s manual. One document is a scan without text, so it can’t be searched and is marked for someone to look at.</p></li>
-        <li><h3 class="d-s">Set old editions aside</h3><p>Both editions of the seal procedure match. The replaced one is labelled and set aside. It would only be used if nothing current matched.</p></li>
+        <li><h3 class="d-s">Set old editions aside</h3><p>Both editions of the seal procedure match. The replaced one is labeled and set aside. It would only be used if nothing current matched.</p></li>
         <li><h3 class="d-s">Write</h3><p>A local model gets the question and the current passages, nothing else. It writes one to three short sentences and names the passage behind each of them.</p></li>
         <li><h3 class="d-s">Check every sentence</h3><p>Each number and code has to match the passage exactly, and most of the words have to be there too. Had the draft said 22&nbsp;Nm, that sentence would have been removed. If no sentence passes, or the model isn’t available, the assistant quotes the passage word for word.</p></li>
         <li><h3 class="d-s">Answer, with the source</h3><p>Johan sees the answer, the passages behind it, and a warning that one of the matching documents has been replaced. If no passage had answered his question, he would have read: “The approved documents do not say.”</p></li>
@@ -309,7 +310,7 @@
 <section class="as-rules" aria-labelledby="rules-title">
   <div class="wrap">
     <h2 class="d-l" id="rules-title">Built around three simple rules.</h2>
-    <p class="lead">Enavio is not a general chatbot. It is an assistant for your company’s own approved knowledge.</p>
+    <p class="lead">This is not a general chatbot. It is an assistant for your company’s own approved knowledge.</p>
     <div class="as-three">
       <div><h3 class="d-s">Only your documents</h3><p>Answers are written only from the manuals, reports and checklists your company has approved. Nothing from the open internet.</p></div>
       <div><h3 class="d-s">Always with sources</h3><p>Every answer lists its sources with the exact passage, so anyone can check where it came from in a few seconds.</p></div>
@@ -347,7 +348,7 @@
         </div>
         <div role="tabpanel" id="p-notfound" aria-labelledby="t-notfound" hidden>
           <button type="button" class="as-shot" data-full="assets/assistant/04_ask_not_found-1600.webp"><img src="assets/assistant/04_ask_not_found-1600.webp" srcset="assets/assistant/04_ask_not_found-800.webp 800w, assets/assistant/04_ask_not_found-1600.webp 1600w" sizes="(max-width: 819px) 84vw, 62vw" width="1600" height="1000" loading="lazy" decoding="async" alt="A question about the weather. The answer reads: The approved documents do not say. Below it, an earlier question with its answer and sources."></button>
-          <div class="tour-text"><h4>Honest “not found”</h4><p>When your documents don’t contain the answer, Enavio doesn’t invent one.</p><ul><li>Clear reply: “The approved documents do not say.”</li><li>The closest passages are still shown when there are any, so the person can look further</li></ul></div>
+          <div class="tour-text"><h4>Honest “not found”</h4><p>When your documents don’t contain the answer, the assistant doesn’t invent one.</p><ul><li>Clear reply: “The approved documents do not say.”</li><li>The closest passages are still shown when there are any, so the person can look further</li></ul></div>
         </div>
       </div>
     </div>
@@ -428,16 +429,16 @@
     <figure class="apart">
       <p class="apart-q">How often do I replace the mechanical seal on the PM-200?</p>
       <div class="apart-in">
-        <div><h3>Asked at Nordhamn Service</h3><p class="apart-a">Replace the mechanical seal of the PM-200 every 3000 operating hours.</p><p class="note">Source: Seal Replacement Procedure, 2025 edition</p></div>
+        <div><h3>Asked at Nordhamn Service</h3><p class="apart-a">Replace the mechanical seal of the <span class="nb">PM-200</span> every 3000 operating hours.</p><p class="note">Source: Seal Replacement Procedure, 2025 edition</p></div>
         <div><h3>Asked at Kallvik Maskin</h3><p class="apart-a">The approved documents do not say.</p><p class="note">Only Kallvik’s own three documents were searched. Nothing hints that another company has the answer.</p></div>
       </div>
       <figcaption>The same question at two fictional companies on the same system.</figcaption>
     </figure>
     <dl class="as-locks">
-      <div><dt>Company separation</dt><dd>One company can never see another company’s documents, questions or answers. The code checks it, and the database enforces it a second time.</dd></div>
+      <div><dt>Company separation</dt><dd>One company can’t see another company’s documents, questions or answers. The code checks it, and the database enforces it a second time.</dd></div>
       <div><dt>Permissions before any search</dt><dd>Document permissions are applied before the search starts. A document a person may not see is never used for their answer.</dd></div>
       <div><dt>Checked against its sources</dt><dd>Every answer is checked against the passages it cites before it is shown to the person who asked.</dd></div>
-      <div><dt>Local AI model</dt><dd>Enavio runs on a local AI model, so your company documents do not have to leave your company’s machine.</dd></div>
+      <div><dt>Local AI model</dt><dd>The assistant runs on a local AI model, so your company documents do not have to leave your company’s machine.</dd></div>
       <div><dt>Careful sign-in</dt><dd>Owners and admins need a code from their phone as well as a password. Five wrong passwords pause the account for 15 minutes.</dd></div>
       <div><dt>Activity log</dt><dd>A read-only log of logins and actions, so owners and admins can see who did what and when.</dd></div>
     </dl>
@@ -483,14 +484,14 @@
 <section class="as-pilot wrap" id="pilot" aria-labelledby="pilot-title">
   <div class="blocks-head">
     <h2 class="d-l" id="pilot-title">We are onboarding pilot partners.</h2>
-    <p class="lead">Try Enavio on a small set of your own documents, with a few of your technicians asking real questions from their work.</p>
+    <p class="lead">Try the assistant on a small set of your own documents, with a few of your technicians asking real questions from their work.</p>
   </div>
   <ol class="process-list as-steps">
     <li><h3 class="d-s">Pick a small set of documents</h3><p>A handful of approved manuals, service reports and checklists for the machines you work on most.</p></li>
     <li><h3 class="d-s">Let a few technicians ask</h3><p>They ask the questions they really have on the job, in their own words.</p></li>
     <li><h3 class="d-s">Look at the results together</h3><p>Every answer shows its sources, so you can see what was answered, what was not, and why.</p></li>
   </ol>
-  <p class="as-mail" id="assistant-contact">Questions about Enavio or a pilot? Write to Qefser Karpuzi, Founder &amp; AI Engineer: <a class="inline" href="mailto:info@enavioai.com?subject=Enquiry%3A%20Enavio%20Industrial%20AI%20Assistant">info@enavioai.com</a></p>
+  <p class="as-mail" id="assistant-contact">Questions about the assistant or a pilot? Write to Qefser Karpuzi, Founder &amp; AI Engineer: <a class="inline" href="mailto:info@enavioai.com?subject=Inquiry%3A%20Enavio%20Industrial%20AI%20Assistant">info@enavioai.com</a></p>
 </section>
 
 <section class="end" aria-labelledby="end-title">

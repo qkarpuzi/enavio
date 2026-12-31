@@ -587,7 +587,6 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .know-panel { min-height: 0; }
   .cap-data { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 48px; }
   .cap-data .cap-copy { padding: 0; }
-  .budget li p:first-child { flex-wrap: wrap; gap: 0 14px; }
   .cap-copy-wide > div { margin-top: 20px; }
   .schem-l { display: none; }
   .schem-p { display: block; }
@@ -638,8 +637,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .cta-stage { height: 104vw; inset: 0 0 auto; }
   .cta-frame { right: auto; left: 50%; top: 4vw; width: 96vw; transform: translateX(-50%); }
 
-  .foot-nav { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .foot-nav { grid-template-columns: repeat(3, 1fr); justify-content: stretch; }
 }
+@media (max-width: 559px) { .foot-nav { grid-template-columns: 1fr 1fr; } .foot-nav > :last-child { grid-column: 1 / -1; } }
 
 /* A phone on its side: words and object share one screen */
 @media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
@@ -795,6 +795,12 @@ p, li, dd, figcaption { text-wrap: pretty; }
 @media (min-width: 820px) and (max-width: 1239px) {
   .end-art::after { background: linear-gradient(90deg, var(--bg-2) 40%, rgba(13, 17, 22, .8) 54%, transparent 84%); }
 }
+/* The picture beside it leaves this column narrow, so each step has its example below, not next to it */
+@media (min-width: 1020px) and (max-width: 1239px) {
+  .steps li { display: block; }
+  .state { margin-top: 10px; }
+  .state-bars { max-width: 240px; }
+}
 @media (min-width: 820px) and (max-width: 1019px) {
   .end-art::after { background: linear-gradient(90deg, var(--bg-2) 50%, rgba(13, 17, 22, .8) 60%, transparent 88%); }
 }
@@ -812,8 +818,6 @@ p, li, dd, figcaption { text-wrap: pretty; }
 }
 @media (max-width: 819px) {
   .d-h { font-size: clamp(38px, 11.4vw, 84px); }
-  .index ul { grid-template-columns: 1fr; row-gap: 0; }
-  .index a { padding-block: 16px 18px; }
   .row { display: block; }
   .row h3 { margin-bottom: 10px; }
   .steps li { display: block; }
@@ -834,10 +838,14 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .matrix td { display: flex; align-items: center; gap: 9px; margin-top: 8px; color: var(--ink-2); font-size: 14.5px; }
   .matrix td::after { content: attr(data-in); }
   .matrix td i { width: 18px; height: 6px; }
-  .process-list { grid-template-columns: 1fr; }
 }
 /* Up to tablet width the closing picture stands above the words, never behind them, and takes one screen at most.
    A phone on its side has the width but not the height: there they stay next to each other */
+@media (max-width: 559px) {
+  .index ul { grid-template-columns: 1fr; row-gap: 0; }
+  .index a { padding-block: 16px 18px; }
+  .process-list { grid-template-columns: 1fr; }
+}
 @media (max-width: 819px), (max-width: 1019px) and (min-height: 600px) {
   .end { padding-top: min(88vw, 74svh); }
   .end-art { inset: 0 0 auto; height: min(96vw, 88svh); }
@@ -886,6 +894,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .stages li { align-items: center; border-top: 1px solid var(--line-2); }
 .stages li:last-child { border-bottom: 1px solid var(--line-2); }
 .stages a { grid-column: 1 / 6; padding-block: 24px; }
+.stages-also { margin-top: 20px; color: var(--ink-2); font-size: 15.5px; }
+.stages .stages-also a { display: inline; padding: 0; }
 .stages strong { display: block; font: 500 clamp(21px, 1.65vw, 28px)/1.25 var(--head); letter-spacing: -.018em; transition: color .2s; }
 .stages a span { display: block; margin-top: 5px; color: var(--ink-2); font-size: 15.5px; }
 @media (hover: hover) { .stages a:hover strong { color: var(--accent-2); } }
@@ -943,6 +953,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .draw figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; }
 .sch { --g: clamp(12px, 1.25vw, 22px); --v: 12px; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: calc(2 * var(--g)); margin-top: 32px; }
 .sch-5 { grid-template-columns: 1fr 1.25fr 1.15fr 1fr .85fr; }
+.sch-4 { grid-template-columns: 1fr 1.15fr 1.1fr 1.15fr; }
 .sch > li { display: flex; flex-direction: column; justify-content: center; gap: calc(2 * var(--v)); }
 .n { position: relative; display: flex; flex-direction: column; min-height: 116px; padding: 17px 16px 20px; isolation: isolate; }
 .n::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--raise); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%); }
@@ -950,9 +961,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .n b { font: 600 16px/1.35 var(--head); letter-spacing: -.01em; }
 .n p { margin-top: 6px; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
 .n-on::before { background: #1D3836 !important; }
-.sch:not(.sch-5) .n:only-child { min-height: max(172px, calc(302px - 9vw)); }
-.sch:not(.sch-5) .n:not(:only-child) { min-height: 0; }
-.sch-5 > li:last-child .n { min-height: 0; padding-block: 14px; }
+.sch:not(.sch-5, .sch-4) .n:only-child { min-height: max(172px, calc(302px - 9vw)); }
+.sch:not(.sch-5, .sch-4) .n:not(:only-child) { min-height: 0; }
+.sch-5 > li:last-child .n, .sch-4 > li:nth-child(3) .n { min-height: 0; padding-block: 14px; }
 /* Each plate draws its own share of the line on either side */
 .n::after { content: ""; position: absolute; top: calc(-1 * var(--v)); bottom: calc(-1 * var(--v)); left: calc(-1 * var(--g)); right: calc(-1 * var(--g)); z-index: -2; pointer-events: none; --l: linear-gradient(var(--line-2), var(--line-2));
   background: var(--l) 0 50% / var(--g) 1px no-repeat, var(--l) 100% 50% / var(--g) 1px no-repeat, var(--l) 0 var(--y, 50%) / 1px var(--h, 0%) no-repeat, var(--l) 100% var(--y, 50%) / 1px var(--h, 0%) no-repeat; }
@@ -989,11 +1000,53 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .does li:first-child { border-top: 0; }
 .case-end > .actions { grid-column: 1 / -1; }
 
+/* University projects: a chapter of their own. The band closes the company's work before it begins */
+.unis-open { padding-block: clamp(80px, 8.6vw, 150px); background: var(--bg-2); }
+.unis-open .case-head { align-items: start; }
+.unis-intro { grid-column: 8 / 13; }
+.unis-intro .lead { color: var(--ink); }
+.unis-by { margin-top: 14px; }
+.unis-note { margin-top: clamp(28px, 2.8vw, 48px); padding-top: 18px; border-top: 1px solid var(--line-2); color: var(--ink-2); font-size: 15.5px; }
+.uni { padding-block: clamp(88px, 9.6vw, 166px); }
+.uni + .uni { padding-top: 0; }
+.uni-label { margin-bottom: 14px; color: var(--ink-2); font: 500 15px/1.5 var(--head); }
+.case-head > div:first-child { grid-column: 1 / 8; }
+
+/* One lecture and the times it could take: hatched, dark and outlined ones are closed, each by another rule */
+.fit { --shut: #2D3944; --edge: #55636F; --dark: #1B252E; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); }
+.fit figcaption { grid-column: 1 / -1; }
+.week { grid-column: 1 / 9; display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); align-items: center; gap: clamp(8px, .85vw, 15px); margin-top: 32px; padding: clamp(18px, 2.2vw, 40px) clamp(18px, 2.4vw, 44px) clamp(24px, 2.8vw, 50px); background: var(--raise); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+.week b { padding-right: 10px; color: var(--ink-3); font: 500 14.5px/1.4 var(--head); }
+.week i { height: clamp(30px, 3.3vw, 56px); }
+.week i, .week-key i { --cut: 10px; position: relative; background: var(--accent); clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+.week [data-by="students"], .week-key [data-by="students"] { background: var(--shut); }
+.week [data-by="lecturer"], .week-key [data-by="lecturer"] { background: repeating-linear-gradient(116deg, var(--edge) 0 1.5px, var(--dark) 1.5px 8px); }
+.week [data-by="rooms"], .week-key [data-by="rooms"] { background: var(--edge); }
+.week [data-by="rooms"]::before, .week-key [data-by="rooms"]::before { content: ""; position: absolute; inset: 1.5px 2px 1.5px 1.5px; background: var(--raise); clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+.week-key { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; margin-top: 32px; }
+.week-key li { display: grid; grid-template-columns: 38px 1.6em 1fr; align-items: baseline; padding-block: 13px; border-top: 1px solid var(--line); color: var(--ink-2); line-height: 1.45; }
+.week-key li:first-child { border-color: var(--line-2); }
+.week-key i { --cut: 4px; width: 24px; height: 12px; transform: translateY(1px); }
+.week-key b { color: var(--ink); font-family: var(--head); }
+.week-key p { color: var(--ink-2); font-size: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  /* While the week comes into view every time is still open, and the rules close theirs, one rule after the other.
+     All are done once the whole week is on screen. Before and after there is no cover, so it is also right on paper */
+  @supports (animation-timeline: view()) {
+    .week { view-timeline: --week block; }
+    .week [data-by]::after { content: ""; position: absolute; inset: 0; background: var(--accent); opacity: 0; animation: open linear, shut linear; animation-timeline: --week; animation-range: entry 0% entry 48%, entry 34% entry 56%; }
+    .week [data-by="students"]::after { animation-range: entry 0% entry 70%, entry 56% entry 78%; }
+    .week [data-by="rooms"]::after { animation-range: entry 0% entry 90%, entry 78% entry 99%; }
+  }
+}
+@keyframes open { from, to { opacity: 1; } }
+@keyframes shut { from { opacity: 1; } to { opacity: 0; } }
+
 @media (max-width: 1179px) {
-  .sch:not(.sch-5) { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
-  .sch:not(.sch-5) .n:only-child { min-height: 136px; }
-  .sch:not(.sch-5) > li:nth-child(3) .n::after { background: var(--l) 0 50% / var(--g) 1px no-repeat; }
-  .sch:not(.sch-5) > li:nth-child(4) .n::after { background: var(--l) 100% 50% / var(--g) 1px no-repeat; }
+  .sch:not(.sch-5, .sch-4) { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+  .sch:not(.sch-5, .sch-4) .n:only-child { min-height: 136px; }
+  .sch:not(.sch-5, .sch-4) > li:nth-child(3) .n::after { background: var(--l) 0 50% / var(--g) 1px no-repeat; }
+  .sch:not(.sch-5, .sch-4) > li:nth-child(4) .n::after { background: var(--l) 100% 50% / var(--g) 1px no-repeat; }
 }
 @media (max-width: 1019px) {
   .facts { grid-template-columns: 1fr 1fr; row-gap: 28px; }
@@ -1001,6 +1054,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .case-head .lead { max-width: 36em; margin-top: 20px; }
   .case-end > .does { grid-column: 1 / -1; padding: 0; }
   .case-end > div { grid-column: span 6; }
+  .unis-intro { margin-top: 28px; }
+  .week, .week-key { grid-column: 1 / -1; }
 }
 @media (max-width: 819px) {
   .wk .lead { max-width: none; }
@@ -1023,7 +1078,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .two { display: block; }
   .two > div { padding: 0; }
   .two > div + div { margin-top: 40px; }
-  .sch, .sch-5, .sch:not(.sch-5) { display: block; }
+  .sch, .sch-5, .sch:not(.sch-5, .sch-4) { display: block; }
+  .uni { padding-block: 84px; }
   .sch > li { gap: 8px; }
   .sch > li + li { position: relative; margin-top: 26px; }
   .sch > li + li::before { content: ""; position: absolute; left: 24px; top: -26px; width: 1px; height: 26px; background: var(--line-2); }
@@ -1040,7 +1096,10 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .case-end { display: block; }
   .case-end > div + div, .case-end > .actions { margin-top: 44px; }
 }
-@media (max-width: 479px) { .facts { grid-template-columns: 1fr; row-gap: 20px; } }
+@media (max-width: 479px) {
+  .facts { grid-template-columns: 1fr; row-gap: 20px; }
+  .budget li p:first-child { flex-direction: column; gap: 1px; } /* name and amount don't always fit in one line, so no row tries */
+}
 
 /* ---------- Technology ---------- */
 
@@ -1228,6 +1287,11 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .built p { grid-column: 5 / 10; color: var(--ink-2); }
 .built .status { grid-column: 10 / 13; align-items: baseline; color: var(--ink); }
 .built .status i { transform: translateY(-1px); }
+.built .inline { white-space: nowrap; }
+.built + .built { margin-top: clamp(64px, 6.2vw, 108px); }
+.built-out { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--col); align-items: baseline; }
+.built-out h3 { grid-column: 1 / 5; }
+.built-out ul { grid-column: 1 / -1; }
 
 .held { padding-top: var(--sec); }
 .held h2 { max-width: 8em; }
@@ -1270,6 +1334,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .built strong { grid-column: 1 / 9; }
   .built p { grid-column: 1 / 9; margin-top: 6px; }
   .built .status { grid-column: 9 / 13; grid-row: 1; margin: 0; }
+  .built-out h3 { grid-column: 1 / -1; }
+  .built-out h3 + p { margin-top: 12px; }
   .held ul { margin-top: 48px; }
   .reg dl { margin-top: 32px; }
 }
@@ -1284,7 +1350,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .who-side { margin-top: -10px; }
   .who-photo { width: min(100vw, 520px); margin-left: calc(-1 * var(--gut)); }
   .who-story { padding: 40px 0 0; }
-  .built li { display: block; }
+  .built li, .built-out { display: block; }
   .built p { margin-top: 6px; }
   .built .status { margin-top: 12px; }
   .aim-text { display: block; }
@@ -1313,11 +1379,15 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .ct-sheet { --paper-ink: #171C1F; --paper-soft: #3A444A; --paper-line: rgba(23, 28, 31, .34); --bad: #7E2A10; grid-column: 7 / 13; position: relative; isolation: isolate; margin-left: clamp(0px, 2.6vw, 56px); padding: clamp(24px, 2.5vw, 46px) clamp(20px, 2.7vw, 50px) clamp(26px, 2.7vw, 48px); color: var(--paper-ink); color-scheme: light; filter: drop-shadow(0 50px 60px rgba(0, 0, 0, .7)); }
 .ct-sheet::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(160deg, #DCE1E0, #C6CECD 70%, #B4BDBC); clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); }
 .ct-sheet a { text-decoration: underline; text-underline-offset: .18em; }
+.ct-sheet a:hover, .sent-more > :hover { text-decoration-thickness: 2px; }
 .ct-sheet :focus-visible { outline: 2px solid #14302D; outline-offset: 2px; }
 .ask { display: grid; gap: clamp(22px, 1.9vw, 32px); }
 .ask-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 14px; padding-right: 26px; border-bottom: 1.5px solid var(--paper-ink); }
 .ask-head h2 { font: 600 clamp(20px, 1.6vw, 26px)/1.2 var(--head); letter-spacing: -.02em; }
 .ask-head span { color: var(--paper-soft); font-size: 14.5px; }
+.ask-head > * { white-space: nowrap; }
+/* Too narrow for both in one line. The script fills in the date, so its line is there from the start */
+@media (max-width: 374px) { .ask-head { display: block; } .js .ask-head span { display: block; min-height: 1lh; margin-top: 2px; } }
 .ask fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .ask legend, .ask label { padding: 0; font: 600 16px/1.4 var(--head); letter-spacing: -.008em; }
 .ask label span { font-weight: 500; }
@@ -1468,6 +1538,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 @media (forced-colors: active) {
   .btn { border: 1px solid ButtonText; color: ButtonText; }
   .js .hero h1 span, .js [data-lit], .is-dim { color: CanvasText; background: none; }
+  .week i, .week-key i, .meter i, .stage i, .status i, .shown i { forced-color-adjust: none; } /* drawn with a background color, which this mode takes away */
 }
 @media print {
   @page { margin: 15mm 14mm; }
@@ -1499,11 +1570,12 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .who-photo img { -webkit-mask: none; mask: none; }
   .who-name { margin-left: 0; }
   .founder-name { margin-bottom: 24px; }
+  .fit { --shut: #B4BCC4; --edge: #75808A; --dark: #fff; }
   .paper, .deck, .job-shot img, .ct-sheet { box-shadow: none !important; filter: none !important; }
   .paper, .deck { outline: 1px solid var(--line-2); break-inside: avoid; }
   .arch .arch-list { margin-top: 24px; }
   main i, .process-list li::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; } /* marks and bars are backgrounds */
   main img { filter: none !important; }
-  h1, h2, h3 { break-after: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
   figure, li, .facts, dl > div { break-inside: avoid; }
 }
